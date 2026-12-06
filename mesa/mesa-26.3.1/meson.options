@@ -36,6 +36,14 @@ option(
 )
 
 option(
+  'panfrost-kbase',
+  type : 'boolean',
+  value : false,
+  description : 'Build the experimental KBase JM backend; runtime support ' +
+                'is not yet validated',
+)
+
+option(
   'android-strict',
   type : 'boolean',
   value : true,

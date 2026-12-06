@@ -14,6 +14,9 @@
 
 extern const struct pan_kmod_ops panfrost_kmod_ops;
 extern const struct pan_kmod_ops panthor_kmod_ops;
+#ifdef HAVE_PAN_KMOD_KBASE
+extern const struct pan_kmod_ops kbase_kmod_ops;
+#endif
 #ifdef HAVE_PANFROST_VDRM
 extern const struct pan_kmod_ops panfrost_virtio_gpu_ops;
 extern const struct pan_kmod_ops panfrost_vpipe_ops;
@@ -31,6 +34,12 @@ static const struct backend {
       "panthor",
       &panthor_kmod_ops,
    },
+#ifdef HAVE_PAN_KMOD_KBASE
+   {
+      "kbase",
+      &kbase_kmod_ops,
+   },
+#endif
 #ifdef HAVE_PANFROST_VDRM
    {
       "panfrost_virtio_gpu",

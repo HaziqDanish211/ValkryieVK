@@ -37,6 +37,7 @@
 #include "pan_afbc.h"
 #include "pan_compiler.h"
 #include "pan_props.h"
+#include "kmod/kbase_kmod.h"
 
 #include "genxml/gen_macros.h"
 
@@ -66,6 +67,7 @@
 
 PER_ARCH_FUNCS(6);
 PER_ARCH_FUNCS(7);
+PER_ARCH_FUNCS(9);
 PER_ARCH_FUNCS(10);
 PER_ARCH_FUNCS(11);
 PER_ARCH_FUNCS(12);
@@ -74,9 +76,11 @@ PER_ARCH_FUNCS(14);
 
 static VkResult
 create_kmod_dev(struct panvk_physical_device *device,
-                const struct panvk_instance *instance, drmDevicePtr drm_device)
+                const struct panvk_instance *instance, drmDevicePtr drm_device,
+                const char *kbase_path)
 {
-   const char *path = drm_device->nodes[DRM_NODE_RENDER];
+   const char *path = kbase_path ? kbase_path
+                                 : drm_device->nodes[DRM_NODE_RENDER];
    int fd = open(path, O_RDWR | O_CLOEXEC);
    if (fd < 0) {
       return panvk_errorf(instance, VK_ERROR_INCOMPATIBLE_DRIVER,
@@ -108,16 +112,21 @@ create_kmod_dev(struct panvk_physical_device *device,
 static VkResult
 get_drm_device_ids(struct panvk_physical_device *device,
                    const struct panvk_instance *instance,
-                   drmDevicePtr drm_device)
+                   drmDevicePtr drm_device, const char *kbase_path)
 {
    struct stat st;
 
-   if (stat(drm_device->nodes[DRM_NODE_RENDER], &st)) {
+   const char *render_path =
+      kbase_path ? kbase_path : drm_device->nodes[DRM_NODE_RENDER];
+   if (stat(render_path, &st)) {
       return vk_errorf(instance, VK_ERROR_INITIALIZATION_FAILED,
-                       "failed to query render node stat");
+                       "failed to query device node stat");
    }
 
    device->drm.render_rdev = st.st_rdev;
+
+   if (kbase_path)
+      return VK_SUCCESS;
 
    if (drm_device->available_nodes & (1 << DRM_NODE_PRIMARY)) {
       if (stat(drm_device->nodes[DRM_NODE_PRIMARY], &st)) {
@@ -216,6 +225,10 @@ get_core_masks(struct panvk_physical_device *device,
 
 static simple_mtx_t heap_budgets_mutex = SIMPLE_MTX_INITIALIZER;
 static struct list_head heap_budgets = {&heap_budgets, &heap_budgets};
+
+static VkResult panvk_physical_device_init_node(
+   struct panvk_physical_device *device, struct panvk_instance *instance,
+   drmDevicePtr drm_device, const char *kbase_path);
 
 static struct panvk_heap_budget *
 get_memory_budget(dev_t rdev)
@@ -377,6 +390,9 @@ get_device_sync_types(struct panvk_physical_device *device,
                        "failed to query syncobj features");
    }
 
+   if (kbase_kmod_is_device(device->kmod.dev))
+      device->drm_syncobj_type.features &= ~VK_SYNC_FEATURE_WAIT_PENDING;
+
    device->sync_types[sync_type_count++] = &device->drm_syncobj_type;
 
    if (arch >= 10) {
@@ -428,9 +444,26 @@ panvk_physical_device_init(struct panvk_physical_device *device,
                            struct panvk_instance *instance,
                            drmDevicePtr drm_device)
 {
+   return panvk_physical_device_init_node(device, instance, drm_device, NULL);
+}
+
+VkResult
+panvk_physical_device_init_kbase(struct panvk_physical_device *device,
+                                 struct panvk_instance *instance,
+                                 const char *path)
+{
+   return panvk_physical_device_init_node(device, instance, NULL, path);
+}
+
+static VkResult
+panvk_physical_device_init_node(struct panvk_physical_device *device,
+                                struct panvk_instance *instance,
+                                drmDevicePtr drm_device,
+                                const char *kbase_path)
+{
    VkResult result;
 
-   result = create_kmod_dev(device, instance, drm_device);
+   result = create_kmod_dev(device, instance, drm_device, kbase_path);
    if (result != VK_SUCCESS)
       return result;
 
@@ -465,6 +498,15 @@ panvk_physical_device_init(struct panvk_physical_device *device,
       }
       break;
 
+   case 9:
+      if (!kbase_kmod_is_device(device->kmod.dev)) {
+         result = panvk_errorf(instance, VK_ERROR_INCOMPATIBLE_DRIVER,
+                               "%s requires the KBase JM backend",
+                               device->model->name);
+         goto fail;
+      }
+      break;
+
    case 10:
    case 12:
    case 13:
@@ -476,7 +518,7 @@ panvk_physical_device_init(struct panvk_physical_device *device,
       goto fail;
    }
 
-   result = get_drm_device_ids(device, instance, drm_device);
+   result = get_drm_device_ids(device, instance, drm_device, kbase_path);
    if (result != VK_SUCCESS)
       goto fail;
 

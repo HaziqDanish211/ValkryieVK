@@ -16,6 +16,11 @@ if with_panfrost_vdrm
   libpankmod_lib_link_with += libvdrm
 endif
 
+if get_option('panfrost-kbase')
+  libpankmod_lib_code += 'kbase_kmod.c'
+  libpankmod_lib_args += '-DHAVE_PAN_KMOD_KBASE'
+endif
+
 libpankmod_lib_files = files(libpankmod_lib_code)
 
 libpankmod_lib = static_library(

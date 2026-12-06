@@ -631,4 +631,67 @@ panlib_draw_index_minmax_search_helper(global uint8_t *index_buffer_ptr,
    atomic_fetch_min(min_ptr, local_min);
    atomic_fetch_max(max_ptr, local_max);
 }
+#elif PAN_ARCH == 9
+
+KERNEL(1)
+panlib_v9_draw_indirect_patch(global uint32_t *cmd, global uint8_t *job,
+                              uint64_t index_base,
+                              global uint32_t *first_vertex_sysval,
+                              global uint32_t *base_instance_sysval,
+                              uint32_t index_size)
+{
+   const bool indexed = index_size != 0;
+   const uint32_t vertex_count = cmd[0];
+   const uint32_t instance_count = cmd[1];
+   const uint32_t first_index = indexed ? cmd[2] : 0;
+   const int32_t vertex_base =
+      indexed ? (int32_t)cmd[3] : (int32_t)cmd[2];
+   const uint32_t first_instance = indexed ? cmd[4] : cmd[3];
+
+   global struct mali_job_header_packed *header =
+      (global struct mali_job_header_packed *)job;
+   pan_unpack(header, JOB_HEADER, unpacked_header)
+      ;
+   pan_pack(header, JOB_HEADER, cfg) {
+      memcpy(&cfg, &unpacked_header, sizeof(cfg));
+      cfg.type = (vertex_count == 0 || instance_count == 0)
+                    ? MALI_JOB_TYPE_NULL
+                    : MALI_JOB_TYPE_MALLOC_VERTEX;
+   }
+
+   if (vertex_count == 0 || instance_count == 0)
+      return;
+
+   global struct mali_primitive_packed *primitive =
+      (global struct mali_primitive_packed *)(
+         job + pan_section_offset(MALLOC_VERTEX_JOB, PRIMITIVE));
+   pan_unpack(primitive, PRIMITIVE, unpacked_primitive)
+      ;
+   pan_pack(primitive, PRIMITIVE, cfg) {
+      memcpy(&cfg, &unpacked_primitive, sizeof(cfg));
+      cfg.index_count = vertex_count;
+      cfg.base_vertex_offset = vertex_base;
+   }
+
+   global struct mali_count_packed *instance =
+      (global struct mali_count_packed *)(
+         job + pan_section_offset(MALLOC_VERTEX_JOB, INSTANCE_COUNT));
+   pan_pack(instance, COUNT, cfg) {
+      cfg.count = instance_count;
+   }
+
+   if (indexed) {
+      global struct mali_indices_packed *indices =
+         (global struct mali_indices_packed *)(
+            job + pan_section_offset(MALLOC_VERTEX_JOB, INDICES));
+      pan_pack(indices, INDICES, cfg) {
+         cfg.address = index_base + (uint64_t)first_index * index_size;
+      }
+   }
+
+   if (first_vertex_sysval)
+      *first_vertex_sysval = vertex_base;
+   if (base_instance_sysval)
+      *base_instance_sysval = first_instance;
+}
 #endif

@@ -43,7 +43,7 @@ struct panvk_batch {
       uint32_t bo_count;
 
       /* One slot per color, two more slots for the depth/stencil buffers. */
-      struct pan_kmod_bo *bos[MAX_RTS + 2];
+      struct pan_kmod_bo *bos[(MAX_RTS * PANVK_MAX_PLANES) + 2];
       uint32_t layer_count;
    } fb;
    struct {

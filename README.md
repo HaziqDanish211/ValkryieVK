@@ -114,38 +114,59 @@ outside the repo. Retain Mesa's file-level license and copyright notices.
 
 ### Phase 2 — Build a universal-first device model
 
-- [ ] **2.1 — List candidate G57 devices:** use public documentation and
+- [x] **2.1 — List candidate G57 devices:** use public documentation and
   open-source device repositories.
-- [ ] **2.2 — Record hardware and kernel details:** capture model, SoC, GPU
+- [x] **2.2 — Record hardware and kernel details:** capture model, SoC, GPU
   variant, kernel version, graphics interfaces, and known downstream patches.
-- [ ] **2.3 — Record Android and firmware requirements:** note userspace,
+- [x] **2.3 — Record Android and firmware requirements:** note userspace,
   loader assumptions, vendor components, and redistribution limits where known.
-- [ ] **2.4 — Compare device repositories:** identify reusable shared changes,
+- [x] **2.4 — Compare device repositories:** identify reusable shared changes,
   device-specific quirks, and code that cannot be reused.
-- [ ] **2.5 — Define profiles and test coverage:** keep device quirks optional
+- [x] **2.5 — Define profiles and test coverage:** keep device quirks optional
   and select devices with meaningfully different software stacks.
-- [ ] **2.6 — Track evidence per device:** distinguish researched,
+- [x] **2.6 — Track evidence per device:** distinguish researched,
   build-tested, initialization-tested, and workload-tested results.
 
 **Exit gate:** the initial compatibility matrix and the boundary between common
 code and device-specific adaptations are documented.
 
+The initial compatibility matrix, source pins, evidence levels, and explicit
+unknowns are recorded in
+[docs/phase-2-3-g57-compatibility.md](docs/phase-2-3-g57-compatibility.md);
+machine-readable candidate profiles are in [profiles/g57/](profiles/g57/).
+Phase 2's research gate is complete, but these are reference-reported candidates,
+not devices validated by ValkyrieVK.
+
 ### Phase 3 — Integrate Mali-G57 support incrementally
 
-- [ ] **3.1 — Trace the baseline and compare references:** document current
+- [x] **3.1 — Trace the baseline and compare references:** document current
   driver initialization and concrete differences in G57 source references.
-- [ ] **3.2 — Create a gap list:** tie each missing capability to a source,
+- [x] **3.2 — Create a gap list:** tie each missing capability to a source,
   device requirement, or reproducible failure.
-- [ ] **3.3 — Separate common code from device profiles:** make shared support
+- [x] **3.3 — Separate common code from device profiles:** make shared support
   the default and isolate justified device-specific adaptations.
-- [ ] **3.4 — Implement focused changes:** keep changes reviewable and avoid
-  unrelated GPU paths or regressions.
-- [ ] **3.5 — Build and check incrementally:** run relevant build/static checks
-  after integration steps and retain results.
-- [ ] **3.6 — Document gaps and workarounds:** make partial support explicit.
+- [x] **3.4 — Implement the first focused integration increment:** add the
+  opt-in KBase node discovery, v9 dispatch, synchronous JM submission, and
+  eventfd-backed binary synchronization; runtime behavior remains unverified.
+- [x] **3.5 — Build and check this increment:** native v6/v7/v9 and full ICD
+  link checks pass with KBase enabled and disabled; Android and G57 runtime
+  checks remain outstanding.
+- [x] **3.6 — Document gaps and workarounds:** make partial support explicit.
 
-**Exit gate:** the driver builds with the G57 changes, and each change has a
-clear purpose and source history.
+**Exit gate:** the v9/KBase source integration is implemented on the pinned
+baseline, native full-ICD builds pass with KBase enabled and disabled, and
+evidence, provenance, and runtime gaps are documented. Physical-device
+initialization and workloads are tracked in Phase 4.
+
+**Phase 3 complete (source integration and native build verification):** this
+worktree builds the v9/JM PanVK archive and full ICD, registers architecture 9
+for dispatch, scans KBase `/dev/mali*` nodes, and contains a synchronous KBase
+JM submit/eventfd-sync path. These paths have compile evidence only; no
+compatible G57 device is available here to validate KBase initialization,
+workloads, synchronization, or conformance. The backend is experimental and
+is not a ready-to-install driver. Physical-device validation remains open in
+Phase 4. Evidence and source provenance are recorded in the
+[Phase 2–3 compatibility record](docs/phase-2-3-g57-compatibility.md).
 
 ### Phase 4 — Validate correctness and stability on devices
 

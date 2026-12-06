@@ -19,6 +19,7 @@
 
 #pragma once
 
+#include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
 #include <unistd.h>
@@ -448,6 +449,21 @@ struct pan_kmod_perf_session {
    struct pan_kmod_perf_caps caps;
 };
 
+enum pan_kmod_jm_job_type {
+   PAN_KMOD_JM_JOB_TYPE_VERTEX_TILER,
+   PAN_KMOD_JM_JOB_TYPE_FRAGMENT,
+};
+
+struct pan_kmod_jm_submit {
+   const uint32_t *bo_handles;
+   uint32_t bo_handle_count;
+   const uint32_t *in_syncs;
+   uint32_t in_sync_count;
+   uint32_t out_sync;
+   uint64_t job_chain;
+   enum pan_kmod_jm_job_type type;
+};
+
 /* KMD backend vtable.
  *
  * All methods described there are mandatory, unless explicitly flagged as
@@ -462,6 +478,10 @@ struct pan_kmod_ops {
 
    /* Destroy a pan_kmod_dev object. */
    void (*dev_destroy)(struct pan_kmod_dev *dev);
+
+   /* Submit a Job Manager job. This method is optional for non-JM backends. */
+   int (*submit_jm_job)(struct pan_kmod_dev *dev,
+                        const struct pan_kmod_jm_submit *submit);
 
    /* Query the maxium user VA range.
     * Users are free to use a subset of this range if they need less VA space.
@@ -491,6 +511,11 @@ struct pan_kmod_ops {
 
    /* Map the buffer object to device memory. */
    void *(*bo_mmap)(struct pan_kmod_bo *bo, int prot, int flags, void *host_addr);
+
+   /* Release a CPU mapping. This method is optional for backends that retain
+    * the mapping for the lifetime of the BO.
+    */
+   int (*bo_munmap)(struct pan_kmod_bo *bo, void *host_addr, size_t size);
 
    /* Flush the pending BO map syncs. */
    int (*flush_bo_map_syncs)(struct pan_kmod_dev *dev);
@@ -592,7 +617,7 @@ struct pan_kmod_dev {
    /* KMD-agnostic device properties. */
    struct pan_kmod_dev_props props;
 
-   /* Kmod sync operations */
+   /* DRM sync operations; non-DRM backends may use their own sync model. */
    struct util_sync_provider *sync_ops;
 
    /* kmod backend ops assigned at device creation. */
@@ -634,6 +659,18 @@ pan_kmod_dev_create(int fd, uint32_t flags,
                     const struct pan_kmod_allocator *allocator);
 
 void pan_kmod_dev_destroy(struct pan_kmod_dev *dev);
+
+static inline int
+pan_kmod_submit_jm_job(struct pan_kmod_dev *dev,
+                       const struct pan_kmod_jm_submit *submit)
+{
+   if (!dev->ops->submit_jm_job) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
+   return dev->ops->submit_jm_job(dev, submit);
+}
 
 static inline struct pan_kmod_va_range
 pan_kmod_dev_query_user_va_range(const struct pan_kmod_dev *dev)
@@ -747,6 +784,15 @@ pan_kmod_bo_mmap(struct pan_kmod_bo *bo, int prot, int flags, void *host_addr)
                 bo->size, prot, flags, strerror(errno));
 
    return host_addr;
+}
+
+static inline int
+pan_kmod_bo_munmap(struct pan_kmod_bo *bo, void *host_addr, size_t size)
+{
+   if (bo->dev->ops->bo_munmap)
+      return bo->dev->ops->bo_munmap(bo, host_addr, size);
+
+   return os_munmap(host_addr, size);
 }
 
 static inline bool
@@ -1044,7 +1090,26 @@ pan_kmod_sync_reset(const struct pan_kmod_dev *dev, const uint32_t *handles,
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
 
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
    return sync_ops->reset(sync_ops, handles, handle_count);
+}
+
+static inline int
+pan_kmod_sync_signal(const struct pan_kmod_dev *dev, const uint32_t *handles,
+                     uint32_t handle_count)
+{
+   struct util_sync_provider *sync_ops = dev->sync_ops;
+
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
+   return sync_ops->signal(sync_ops, handles, handle_count);
 }
 
 static inline int
@@ -1052,6 +1117,11 @@ pan_kmod_sync_fd_to_handle(const struct pan_kmod_dev *dev, int obj_fd,
                            uint32_t *handle)
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
+
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
 
    return sync_ops->fd_to_handle(sync_ops, obj_fd, handle);
 }
@@ -1062,6 +1132,11 @@ pan_kmod_sync_create(const struct pan_kmod_dev *dev, uint32_t flags,
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
 
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
    return sync_ops->create(sync_ops, flags, handle);
 }
 
@@ -1069,6 +1144,11 @@ static inline int
 pan_kmod_sync_destroy(const struct pan_kmod_dev *dev, uint32_t handle)
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
+
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
 
    return sync_ops->destroy(sync_ops, handle);
 }
@@ -1080,6 +1160,11 @@ pan_kmod_sync_wait(const struct pan_kmod_dev *dev, uint32_t *handles,
 {
    PAN_TRACE_FUNC(PAN_TRACE_LIB_KMOD);
    struct util_sync_provider *sync_ops = dev->sync_ops;
+
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
 
    return sync_ops->wait(sync_ops, handles, num_handles, timeout_nsec, flags,
                          first_signaled);
@@ -1094,6 +1179,11 @@ pan_kmod_sync_timeline_wait(const struct pan_kmod_dev *dev, uint32_t *handles,
    PAN_TRACE_FUNC(PAN_TRACE_LIB_KMOD);
    struct util_sync_provider *sync_ops = dev->sync_ops;
 
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
    return sync_ops->timeline_wait(sync_ops, handles, points, num_handles,
                                   timeout_nsec, flags, first_signaled);
 }
@@ -1105,6 +1195,11 @@ pan_kmod_sync_transfer(const struct pan_kmod_dev *dev, uint32_t dst_handle,
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
 
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
    return sync_ops->transfer(sync_ops, dst_handle, dst_point, src_handle,
                              src_point, flags);
 }
@@ -1115,6 +1210,11 @@ pan_kmod_sync_import_file(const struct pan_kmod_dev *dev,
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
 
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
    return sync_ops->import_sync_file(sync_ops, handle, sync_file_fd);
 }
 
@@ -1124,6 +1224,11 @@ pan_kmod_sync_export_file(const struct pan_kmod_dev *dev,
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
 
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return -1;
+   }
+
    return sync_ops->export_sync_file(sync_ops, handle, sync_file_fd);
 }
 
@@ -1131,6 +1236,11 @@ static inline struct util_sync_provider *
 pan_kmod_sync_clone(const struct pan_kmod_dev *dev)
 {
    struct util_sync_provider *sync_ops = dev->sync_ops;
+
+   if (!sync_ops) {
+      errno = ENOTSUP;
+      return NULL;
+   }
 
    return sync_ops->clone(sync_ops);
 }

@@ -350,6 +350,36 @@ panfrost_kmod_submit_job(const struct pan_kmod_dev *dev,
    return pan_kmod_ioctl(dev->fd, DRM_IOCTL_PANFROST_SUBMIT, submit_info);
 }
 
+static int
+panfrost_kmod_submit_jm_job(struct pan_kmod_dev *dev,
+                            const struct pan_kmod_jm_submit *submit)
+{
+   uint32_t requirements;
+   switch (submit->type) {
+   case PAN_KMOD_JM_JOB_TYPE_VERTEX_TILER:
+      requirements = 0;
+      break;
+   case PAN_KMOD_JM_JOB_TYPE_FRAGMENT:
+      requirements = PANFROST_JD_REQ_FS;
+      break;
+   default:
+      errno = EINVAL;
+      return -1;
+   }
+
+   struct drm_panfrost_submit drm_submit = {
+      .bo_handles = (uintptr_t)submit->bo_handles,
+      .bo_handle_count = submit->bo_handle_count,
+      .in_syncs = (uintptr_t)submit->in_syncs,
+      .in_sync_count = submit->in_sync_count,
+      .out_sync = submit->out_sync,
+      .jc = submit->job_chain,
+      .requirements = requirements,
+   };
+
+   return panfrost_kmod_submit(dev, &drm_submit);
+}
+
 static struct pan_kmod_dev *
 panfrost_kmod_dev_create(int fd, uint32_t flags,
                          const struct pan_kmod_allocator *allocator)
@@ -1105,6 +1135,7 @@ panfrost_kmod_perf_dump(struct pan_kmod_perf_session *session,
 const struct pan_kmod_ops panfrost_kmod_ops = {
    .dev_create = panfrost_kmod_dev_create,
    .dev_destroy = panfrost_kmod_dev_destroy,
+   .submit_jm_job = panfrost_kmod_submit_jm_job,
    .dev_query_user_va_range = panfrost_kmod_dev_query_user_va_range,
    .bo_alloc = panfrost_kmod_bo_alloc,
    .bo_free = panfrost_kmod_bo_free,
@@ -1490,6 +1521,7 @@ panfrost_virtio_gpu_bo_make_unevictable(UNUSED struct pan_kmod_bo *bo)
 const struct pan_kmod_ops panfrost_virtio_gpu_ops = {
    .dev_create = panfrost_virtio_gpu_dev_create,
    .dev_destroy = panfrost_vdrm_dev_destroy,
+   .submit_jm_job = panfrost_kmod_submit_jm_job,
    .dev_query_user_va_range = panfrost_kmod_dev_query_user_va_range,
    .bo_alloc = panfrost_vdrm_bo_alloc,
    .bo_free = panfrost_vdrm_bo_free,
@@ -1592,6 +1624,7 @@ panfrost_vpipe_bo_make_unevictable(struct pan_kmod_bo *bo)
 const struct pan_kmod_ops panfrost_vpipe_ops = {
    .dev_create = panfrost_vpipe_dev_create,
    .dev_destroy = panfrost_vdrm_dev_destroy,
+   .submit_jm_job = panfrost_kmod_submit_jm_job,
    .dev_query_user_va_range = panfrost_kmod_dev_query_user_va_range,
    .bo_alloc = panfrost_vdrm_bo_alloc,
    .bo_free = panfrost_vdrm_bo_free,

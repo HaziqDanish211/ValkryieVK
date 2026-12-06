@@ -616,7 +616,9 @@ cmd_emit_dcd(struct panvk_cmd_buffer *cmdbuf,
       return result;
 
    uint32_t locations_written = key_locations_written(key);
+#if PAN_ARCH >= 10
    uint32_t locations_read = key_locations_read(key);
+#endif
    bool preload_color =
       locations_written & BITFIELD_RANGE(FRAG_RESULT_DATA0, PAN_MAX_RTS);
    bool preload_z = locations_written & BITFIELD_BIT(FRAG_RESULT_DEPTH);
@@ -647,10 +649,12 @@ cmd_emit_dcd(struct panvk_cmd_buffer *cmdbuf,
 
    fill_textures(cmdbuf, iviews, key, descs.cpu + PANVK_DESCRIPTOR_SIZE);
 
+#if PAN_ARCH >= 10
    uint32_t rt_written =
       (locations_written >> FRAG_RESULT_DATA0) & BITFIELD_MASK(PAN_MAX_RTS);
    uint32_t rt_read =
       (locations_read >> FRAG_RESULT_DATA0) & BITFIELD_MASK(PAN_MAX_RTS);
+#endif
 
    if (preload_color)
       fill_bds(fb, key, bds.cpu);
@@ -714,6 +718,18 @@ cmd_emit_dcd(struct panvk_cmd_buffer *cmdbuf,
    };
    memcpy(faus.cpu, &sysvals, sizeof(sysvals));
 
+#if PAN_ARCH == 9
+   struct panvk_batch *batch = cmdbuf->cur_batch;
+   assert(batch);
+   if (!batch->tls.cpu) {
+      result = panvk_per_arch(cmd_alloc_tls_desc)(cmdbuf, true);
+      if (result != VK_SUCCESS)
+         return result;
+
+      GENX(pan_emit_tls)(&batch->tlsinfo, batch->tls.cpu);
+   }
+#endif
+
    pan_pack(&(*dcds)[dcd_idx], DRAW, cfg) {
       if (preload_z || preload_s) {
          /* ZS_EMIT requires late update/kill */
@@ -757,12 +773,18 @@ cmd_emit_dcd(struct panvk_cmd_buffer *cmdbuf,
       cfg.maximum_z = 1.0;
       cfg.shader.resources = res_table.gpu | res_table_size;
       cfg.shader.shader = panvk_priv_mem_dev_addr(shader->spd);
+#if PAN_ARCH >= 10
       cfg.shader.thread_storage = cmdbuf->state.gfx.tsd;
+#else
+      cfg.shader.thread_storage = batch->tls.gpu;
+#endif
       cfg.shader.fau_count = sizeof(struct panvk_fb_sysvals) / FAU_WORD_SIZE;
       cfg.shader.fau = faus.gpu;
 #endif
+#if PAN_ARCH >= 10
       cfg.flags_2.write_mask = rt_written;
       cfg.flags_2.read_mask = rt_read;
+#endif
 #if PAN_ARCH >= 11
       cfg.flags_2.no_shader_depth_read =
          !(locations_read & BITFIELD_BIT(FRAG_RESULT_DEPTH));

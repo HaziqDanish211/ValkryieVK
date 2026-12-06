@@ -9,6 +9,9 @@
  * SPDX-License-Identifier: MIT
  */
 
+#include <errno.h>
+#include <string.h>
+
 #include "genxml/gen_macros.h"
 
 #include "decode.h"
@@ -27,11 +30,10 @@
 #include "vk_drm_syncobj.h"
 #include "vk_framebuffer.h"
 
+#include "kmod/kbase_kmod.h"
 #include "kmod/pan_kmod.h"
 
-#include "drm-uapi/panfrost_drm.h"
-
-static void
+static VkResult
 panvk_queue_submit_batch(struct panvk_gpu_queue *queue,
                          struct panvk_cmd_buffer *cmdbuf,
                          struct panvk_batch *batch, uint32_t *bos,
@@ -41,7 +43,7 @@ panvk_queue_submit_batch(struct panvk_gpu_queue *queue,
    struct panvk_device *dev = to_panvk_device(queue->vk.base.device);
    struct panvk_physical_device *phys_dev =
       to_panvk_physical_device(dev->vk.physical);
-   ASSERTED int ret;
+   int ret;
 
    /* Reset the batch if it's already been issued */
    if (batch->issued) {
@@ -69,22 +71,29 @@ panvk_queue_submit_batch(struct panvk_gpu_queue *queue,
    pan_kmod_flush_bo_map_syncs(dev->kmod.dev);
 
    if (batch->vtc_jc.first_job) {
-      struct drm_panfrost_submit submit = {
-         .bo_handles = (uintptr_t)bos,
+      struct pan_kmod_jm_submit submit = {
+         .bo_handles = bos,
          .bo_handle_count = nr_bos,
-         .in_syncs = (uintptr_t)in_fences,
+         .in_syncs = in_fences,
          .in_sync_count = nr_in_fences,
          .out_sync = queue->sync,
-         .jc = batch->vtc_jc.first_job,
+         .job_chain = batch->vtc_jc.first_job,
+         .type = PAN_KMOD_JM_JOB_TYPE_VERTEX_TILER,
       };
 
-      ret = pan_kmod_ioctl(dev->drm_fd, DRM_IOCTL_PANFROST_SUBMIT, &submit);
-      assert(!ret);
+      ret = pan_kmod_submit_jm_job(dev->kmod.dev, &submit);
+      if (ret)
+         return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                             "JM vertex/tiler submission failed: %s",
+                             strerror(errno));
 
       if (PANVK_DEBUG(TRACE) || PANVK_DEBUG(SYNC)) {
          ret = pan_kmod_sync_wait(dev->kmod.dev, &submit.out_sync, 1,
                                   INT64_MAX, 0, NULL);
-         assert(!ret);
+         if (ret)
+            return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                                "JM vertex/tiler wait failed: %s",
+                                strerror(errno));
 
          /* If we want to read the descriptors back, we need to invalidate the
           * whole desc pool, otherwise we might end up with stale data. */
@@ -93,7 +102,7 @@ panvk_queue_submit_batch(struct panvk_gpu_queue *queue,
       }
 
       if (PANVK_DEBUG(TRACE)) {
-         pandecode_jc(dev->debug.decode_ctx, batch->vtc_jc.first_job,
+         pandecode_jc(dev->debug.decode_ctx, submit.job_chain,
                       phys_dev->kmod.dev->props.gpu_id);
       }
 
@@ -101,33 +110,39 @@ panvk_queue_submit_batch(struct panvk_gpu_queue *queue,
          pandecode_dump_mappings(dev->debug.decode_ctx);
 
       if (PANVK_DEBUG(SYNC))
-         pandecode_abort_on_fault(dev->debug.decode_ctx, submit.jc,
+         pandecode_abort_on_fault(dev->debug.decode_ctx, submit.job_chain,
                                   phys_dev->kmod.dev->props.gpu_id);
    }
 
    if (batch->frag_jc.first_job) {
-      struct drm_panfrost_submit submit = {
-         .bo_handles = (uintptr_t)bos,
+      struct pan_kmod_jm_submit submit = {
+         .bo_handles = bos,
          .bo_handle_count = nr_bos,
          .out_sync = queue->sync,
-         .jc = batch->frag_jc.first_job,
-         .requirements = PANFROST_JD_REQ_FS,
+         .job_chain = batch->frag_jc.first_job,
+         .type = PAN_KMOD_JM_JOB_TYPE_FRAGMENT,
       };
 
       if (batch->vtc_jc.first_job) {
-         submit.in_syncs = (uintptr_t)(&queue->sync);
+         submit.in_syncs = &queue->sync;
          submit.in_sync_count = 1;
       } else {
-         submit.in_syncs = (uintptr_t)in_fences;
+         submit.in_syncs = in_fences;
          submit.in_sync_count = nr_in_fences;
       }
 
-      ret = pan_kmod_ioctl(dev->drm_fd, DRM_IOCTL_PANFROST_SUBMIT, &submit);
-      assert(!ret);
+      ret = pan_kmod_submit_jm_job(dev->kmod.dev, &submit);
+      if (ret)
+         return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                             "JM fragment submission failed: %s",
+                             strerror(errno));
       if (PANVK_DEBUG(TRACE) || PANVK_DEBUG(SYNC)) {
          ret = pan_kmod_sync_wait(dev->kmod.dev, &submit.out_sync, 1,
                                   INT64_MAX, 0, NULL);
-         assert(!ret);
+         if (ret)
+            return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                                "JM fragment wait failed: %s",
+                                strerror(errno));
 
          /* If we want to read the descriptors back, we need to invalidate the
           * whole desc pool, otherwise we might end up with stale data. */
@@ -136,14 +151,14 @@ panvk_queue_submit_batch(struct panvk_gpu_queue *queue,
       }
 
       if (PANVK_DEBUG(TRACE))
-         pandecode_jc(dev->debug.decode_ctx, batch->frag_jc.first_job,
+         pandecode_jc(dev->debug.decode_ctx, submit.job_chain,
                       phys_dev->kmod.dev->props.gpu_id);
 
       if (PANVK_DEBUG(DUMP))
          pandecode_dump_mappings(dev->debug.decode_ctx);
 
       if (PANVK_DEBUG(SYNC))
-         pandecode_abort_on_fault(dev->debug.decode_ctx, submit.jc,
+         pandecode_abort_on_fault(dev->debug.decode_ctx, submit.job_chain,
                                   phys_dev->kmod.dev->props.gpu_id);
    }
 
@@ -151,29 +166,44 @@ panvk_queue_submit_batch(struct panvk_gpu_queue *queue,
       pandecode_next_frame(dev->debug.decode_ctx);
 
    batch->issued = true;
+   return VK_SUCCESS;
 }
 
-static void
+static VkResult
 panvk_queue_transfer_sync(struct panvk_gpu_queue *queue, uint32_t syncobj)
 {
    struct panvk_device *dev = to_panvk_device(queue->vk.base.device);
-   ASSERTED int ret;
 
-   struct drm_syncobj_handle handle = {
-      .handle = queue->sync,
-      .flags = DRM_SYNCOBJ_HANDLE_TO_FD_FLAGS_EXPORT_SYNC_FILE,
-      .fd = -1,
-   };
+   if (kbase_kmod_is_device(dev->kmod.dev)) {
+      int ret = pan_kmod_sync_wait(dev->kmod.dev, &queue->sync, 1, INT64_MAX,
+                                   DRM_SYNCOBJ_WAIT_FLAGS_WAIT_ALL, NULL);
+      if (ret)
+         return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                             "KBase synchronous queue wait failed: %s",
+                             strerror(errno));
 
-   ret = pan_kmod_ioctl(dev->drm_fd, DRM_IOCTL_SYNCOBJ_HANDLE_TO_FD, &handle);
-   assert(!ret);
-   assert(handle.fd >= 0);
+      ret = pan_kmod_sync_signal(dev->kmod.dev, &syncobj, 1);
+      if (ret)
+         return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                             "KBase sync signal failed: %s", strerror(errno));
 
-   handle.handle = syncobj;
-   ret = pan_kmod_ioctl(dev->drm_fd, DRM_IOCTL_SYNCOBJ_FD_TO_HANDLE, &handle);
-   assert(!ret);
+      return VK_SUCCESS;
+   }
 
-   close(handle.fd);
+   int sync_file_fd;
+   int ret =
+      pan_kmod_sync_export_file(dev->kmod.dev, queue->sync, &sync_file_fd);
+   if (ret)
+      return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                          "JM sync-file export failed: %s", strerror(errno));
+
+   ret = pan_kmod_sync_import_file(dev->kmod.dev, syncobj, sync_file_fd);
+   close(sync_file_fd);
+   if (ret)
+      return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                          "JM sync-file import failed: %s", strerror(errno));
+
+   return VK_SUCCESS;
 }
 
 static void
@@ -197,7 +227,7 @@ panvk_add_wait_event_syncobjs(struct panvk_batch *batch, uint32_t *in_fences,
    }
 }
 
-static void
+static VkResult
 panvk_signal_event_syncobjs(struct panvk_gpu_queue *queue,
                             struct panvk_batch *batch)
 {
@@ -206,19 +236,19 @@ panvk_signal_event_syncobjs(struct panvk_gpu_queue *queue,
    util_dynarray_foreach(&batch->event_ops, struct panvk_cmd_event_op, op) {
       switch (op->type) {
       case PANVK_EVENT_OP_SET: {
-         panvk_queue_transfer_sync(queue, op->event->syncobj);
+         VkResult result =
+            panvk_queue_transfer_sync(queue, op->event->syncobj);
+         if (result != VK_SUCCESS)
+            return result;
          break;
       }
       case PANVK_EVENT_OP_RESET: {
          struct panvk_event *event = op->event;
 
-         struct drm_syncobj_array objs = {
-            .handles = (uint64_t)(uintptr_t)&event->syncobj,
-            .count_handles = 1};
-
-         ASSERTED int ret = pan_kmod_ioctl(dev->drm_fd,
-                                  DRM_IOCTL_SYNCOBJ_RESET, &objs);
-         assert(!ret);
+         int ret = pan_kmod_sync_reset(dev->kmod.dev, &event->syncobj, 1);
+         if (ret)
+            return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                                "JM event reset failed: %s", strerror(errno));
          break;
       }
       case PANVK_EVENT_OP_WAIT:
@@ -228,6 +258,8 @@ panvk_signal_event_syncobjs(struct panvk_gpu_queue *queue,
          UNREACHABLE("bad panvk_cmd_event_op type\n");
       }
    }
+
+   return VK_SUCCESS;
 }
 
 VkResult
@@ -306,10 +338,15 @@ panvk_per_arch(gpu_queue_submit)(struct vk_queue *vk_queue, struct vk_queue_subm
 
          panvk_add_wait_event_syncobjs(batch, in_fences, &nr_in_fences);
 
-         panvk_queue_submit_batch(queue, cmdbuf, batch, bos, nr_bos, in_fences,
-                                  nr_in_fences);
+         VkResult result =
+            panvk_queue_submit_batch(queue, cmdbuf, batch, bos, nr_bos,
+                                     in_fences, nr_in_fences);
+         if (result != VK_SUCCESS)
+            return result;
 
-         panvk_signal_event_syncobjs(queue, batch);
+         result = panvk_signal_event_syncobjs(queue, batch);
+         if (result != VK_SUCCESS)
+            return result;
       }
    }
 
@@ -319,7 +356,9 @@ panvk_per_arch(gpu_queue_submit)(struct vk_queue *vk_queue, struct vk_queue_subm
       struct vk_drm_syncobj *syncobj =
          vk_sync_as_drm_syncobj(submit->signals[i].sync);
 
-      panvk_queue_transfer_sync(queue, syncobj->syncobj);
+      VkResult result = panvk_queue_transfer_sync(queue, syncobj->syncobj);
+      if (result != VK_SUCCESS)
+         return result;
    }
 
    return VK_SUCCESS;
@@ -351,10 +390,16 @@ panvk_per_arch(create_gpu_queue)(struct panvk_device *device,
    if (result != VK_SUCCESS)
       goto err_free_queue;
 
-   int ret = pan_kmod_sync_create(device->kmod.dev, DRM_SYNCOBJ_CREATE_SIGNALED,
-                                  &queue->sync);
+   int ret = pan_kmod_sync_create(device->kmod.dev, 0, &queue->sync);
    if (ret) {
       result = panvk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
+      goto err_finish_queue;
+   }
+
+   ret = pan_kmod_sync_signal(device->kmod.dev, &queue->sync, 1);
+   if (ret) {
+      pan_kmod_sync_destroy(device->kmod.dev, queue->sync);
+      result = panvk_error(device, VK_ERROR_DEVICE_LOST);
       goto err_finish_queue;
    }
 
@@ -401,10 +446,11 @@ panvk_per_arch(QueueWaitIdle)(VkQueue _queue)
       return VK_ERROR_DEVICE_LOST;
    }
 
-   ASSERTED int ret = pan_kmod_sync_wait(dev->kmod.dev, &queue->sync, 1,
-                                         INT64_MAX,
-                                         DRM_SYNCOBJ_WAIT_FLAGS_WAIT_ALL, NULL);
-   assert(!ret);
+   int ret = pan_kmod_sync_wait(dev->kmod.dev, &queue->sync, 1, INT64_MAX,
+                                DRM_SYNCOBJ_WAIT_FLAGS_WAIT_ALL, NULL);
+   if (ret)
+      return panvk_errorf(dev, VK_ERROR_DEVICE_LOST,
+                          "JM queue wait failed: %s", strerror(errno));
 
    return VK_SUCCESS;
 }

@@ -103,6 +103,9 @@ float panvk_get_gpu_system_timestamp_period(
 VkResult panvk_physical_device_init(struct panvk_physical_device *device,
                                     struct panvk_instance *instance,
                                     drmDevicePtr drm_device);
+VkResult panvk_physical_device_init_kbase(struct panvk_physical_device *device,
+                                          struct panvk_instance *instance,
+                                          const char *path);
 
 void panvk_physical_device_finish(struct panvk_physical_device *device);
 

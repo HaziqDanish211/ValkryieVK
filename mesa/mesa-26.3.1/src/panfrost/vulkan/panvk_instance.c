@@ -10,6 +10,9 @@
  * SPDX-License-Identifier: MIT
  */
 
+#include <stdio.h>
+#include <sys/stat.h>
+
 #include "util/build_id.h"
 #include "panvk_drirc.h"
 #include "util/mesa-blake3.h"
@@ -163,6 +166,47 @@ panvk_destroy_physical_device(struct vk_physical_device *device)
    vk_free(&device->instance->alloc, device);
 }
 
+static VkResult
+panvk_enumerate_kbase_devices(struct vk_instance *vk_instance)
+{
+#ifdef HAVE_PAN_KMOD_KBASE
+   struct panvk_instance *instance =
+      container_of(vk_instance, struct panvk_instance, vk);
+
+   for (unsigned i = 0; i < 64; i++) {
+      char path[32];
+      snprintf(path, sizeof(path), "/dev/mali%u", i);
+
+      struct stat st;
+      if (stat(path, &st) || !S_ISCHR(st.st_mode))
+         continue;
+
+      struct panvk_physical_device *device =
+         vk_zalloc(&instance->vk.alloc, sizeof(*device), 8,
+                   VK_SYSTEM_ALLOCATION_SCOPE_INSTANCE);
+      if (!device)
+         return panvk_error(instance, VK_ERROR_OUT_OF_HOST_MEMORY);
+
+      VkResult result = panvk_physical_device_init_kbase(device, instance, path);
+      if (result == VK_ERROR_INCOMPATIBLE_DRIVER) {
+         vk_free(&instance->vk.alloc, device);
+         continue;
+      }
+      if (result != VK_SUCCESS) {
+         vk_free(&instance->vk.alloc, device);
+         return result;
+      }
+
+      list_addtail(&device->vk.link, &vk_instance->physical_devices.list);
+      if (PANVK_DEBUG(STARTUP))
+         mesa_logi("Found compatible KBase device '%s'.", path);
+   }
+#endif
+
+   /* Fall back to the common DRM render-node enumeration as well. */
+   return VK_ERROR_INCOMPATIBLE_DRIVER;
+}
+
 static void *
 panvk_kmod_zalloc(const struct pan_kmod_allocator *allocator, size_t size,
                   bool transient)
@@ -257,6 +301,8 @@ panvk_CreateInstance(const VkInstanceCreateInfo *pCreateInfo,
 
    instance->vk.physical_devices.try_create_for_drm =
       panvk_physical_device_try_create;
+   instance->vk.physical_devices.enumerate =
+      panvk_enumerate_kbase_devices;
    instance->vk.physical_devices.destroy = panvk_destroy_physical_device;
 
    if (PANVK_DEBUG(STARTUP))

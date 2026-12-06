@@ -25,6 +25,7 @@
 #include "panvk_physical_device.h"
 #include "panvk_wsi.h"
 
+#include "kmod/kbase_kmod.h"
 #include "pan_format.h"
 #include "pan_props.h"
 
@@ -40,6 +41,8 @@ panvk_per_arch(get_physical_device_extensions)(
    struct vk_device_extension_table *ext)
 {
    bool has_gralloc = vk_android_get_ugralloc() != NULL;
+   bool has_external_memory = !kbase_kmod_is_device(device->kmod.dev);
+   bool has_external_sync = has_external_memory;
 
    *ext = (struct vk_device_extension_table){
       .KHR_8bit_storage = true,
@@ -63,12 +66,12 @@ panvk_per_arch(get_physical_device_extensions)(
       .KHR_driver_properties = true,
       .KHR_dynamic_rendering = true,
       .KHR_dynamic_rendering_local_read = true,
-      .KHR_external_fence = true,
-      .KHR_external_fence_fd = true,
-      .KHR_external_memory = true,
-      .KHR_external_memory_fd = true,
-      .KHR_external_semaphore = true,
-      .KHR_external_semaphore_fd = true,
+      .KHR_external_fence = has_external_sync,
+      .KHR_external_fence_fd = has_external_sync,
+      .KHR_external_memory = has_external_memory,
+      .KHR_external_memory_fd = has_external_memory,
+      .KHR_external_semaphore = has_external_sync,
+      .KHR_external_semaphore_fd = has_external_sync,
       .KHR_format_feature_flags2 = true,
       .KHR_get_memory_requirements2 = true,
       .KHR_global_priority = true,
@@ -121,14 +124,14 @@ panvk_per_arch(get_physical_device_extensions)(
       .KHR_spirv_1_4 = true,
       .KHR_storage_buffer_storage_class = true,
 #ifdef PANVK_USE_WSI_PLATFORM
-      .KHR_incremental_present = true,
-      .KHR_present_id = true,
-      .KHR_present_id2 = true,
-      .KHR_present_wait = true,
-      .KHR_present_wait2 = true,
-      .KHR_swapchain = true,
-      .KHR_swapchain_mutable_format = true,
-      .KHR_swapchain_maintenance1 = true,
+      .KHR_incremental_present = has_external_memory,
+      .KHR_present_id = has_external_memory,
+      .KHR_present_id2 = has_external_memory,
+      .KHR_present_wait = has_external_memory,
+      .KHR_present_wait2 = has_external_memory,
+      .KHR_swapchain = has_external_memory,
+      .KHR_swapchain_mutable_format = has_external_memory,
+      .KHR_swapchain_maintenance1 = has_external_memory,
 #endif
       .KHR_synchronization2 = true,
       .KHR_timeline_semaphore = true,
@@ -233,8 +236,10 @@ panvk_per_arch(get_physical_device_extensions)(
       .EXT_ycbcr_image_arrays = PAN_ARCH >= 10,
       .EXT_zero_initialize_device_memory = true,
       .EXT_inline_uniform_block = true,
-      .ANDROID_external_format_resolve = has_gralloc && PAN_ARCH >= 10,
-      .ANDROID_external_memory_android_hardware_buffer = has_gralloc,
+      .ANDROID_external_format_resolve =
+         has_gralloc && has_external_memory && PAN_ARCH >= 10,
+      .ANDROID_external_memory_android_hardware_buffer =
+         has_gralloc && has_external_memory,
       .ANDROID_native_buffer = has_gralloc,
       .GOOGLE_decorate_string = true,
 #ifdef PANVK_USE_WSI_PLATFORM

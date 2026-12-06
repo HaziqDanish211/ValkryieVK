@@ -1,0 +1,45 @@
+{
+  "profile": "g57-v9-jm-lenovo-tb336fu",
+  "device": {
+    "manufacturer": "Lenovo",
+    "model": "TB336FU"
+  },
+  "soc": {
+    "reportedName": "MediaTek MT6835",
+    "codenameOrCommercialName": null
+  },
+  "gpu": {
+    "model": "Mali-G57",
+    "variant": "MC2",
+    "architecture": 9,
+    "gpuId": "0x90930010"
+  },
+  "kernel": {
+    "interface": "mali_kbase",
+    "frontend": "JM",
+    "uapiReported": "11.0",
+    "release": null
+  },
+  "android": {
+    "version": null,
+    "apiLevel": null,
+    "userspace": null,
+    "wsi": null
+  },
+  "evidence": {
+    "level": "source-profiled",
+    "source": "https://github.com/zenithblue-oss/panvk-kbase-android/blob/3c82008657f3edd44cc5fbed4c2f80f8a29c90fc/profiles/g57-v9-jm.json",
+    "reportedStatus": "The pinned profile records a test driver probed on this device on 2026-10-04, an early PanProbe 1/17 result, and says it was not in the universal ICD.",
+    "independentlyVerifiedByValkyrieVK": false,
+    "conflicts": [
+      "The release's later worklog claims more successful probe/workload results than this profile records; those results are not independently reproduced here."
+    ]
+  },
+  "unknowns": [
+    "Android release and API level",
+    "Kernel release and exact kbase UAPI revision",
+    "Bootloader/firmware requirements",
+    "Loader and display path used for each reported test",
+    "Repeatability across units"
+  ]
+}

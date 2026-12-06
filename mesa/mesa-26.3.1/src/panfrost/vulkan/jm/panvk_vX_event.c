@@ -21,16 +21,12 @@ panvk_per_arch(CreateEvent)(VkDevice _device,
    if (!event)
       return panvk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
 
-   struct drm_syncobj_create create = {
-      .flags = 0,
-   };
-
-   int ret = pan_kmod_ioctl(device->drm_fd, DRM_IOCTL_SYNCOBJ_CREATE,
-                            &create);
+   uint32_t syncobj;
+   int ret = pan_kmod_sync_create(device->kmod.dev, 0, &syncobj);
    if (ret)
       return panvk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
 
-   event->syncobj = create.handle;
+   event->syncobj = syncobj;
    *pEvent = panvk_event_to_handle(event);
 
    return VK_SUCCESS;
@@ -46,8 +42,7 @@ panvk_per_arch(DestroyEvent)(VkDevice _device, VkEvent _event,
    if (!event)
       return;
 
-   struct drm_syncobj_destroy destroy = {.handle = event->syncobj};
-   pan_kmod_ioctl(device->drm_fd, DRM_IOCTL_SYNCOBJ_DESTROY, &destroy);
+   pan_kmod_sync_destroy(device->kmod.dev, event->syncobj);
 
    vk_object_free(&device->vk, pAllocator, event);
 }
@@ -59,14 +54,8 @@ panvk_per_arch(GetEventStatus)(VkDevice _device, VkEvent _event)
    VK_FROM_HANDLE(panvk_event, event, _event);
    bool signaled;
 
-   struct drm_syncobj_wait wait = {
-      .handles = (uintptr_t)&event->syncobj,
-      .count_handles = 1,
-      .timeout_nsec = 0,
-      .flags = DRM_SYNCOBJ_WAIT_FLAGS_WAIT_FOR_SUBMIT,
-   };
-
-   int ret = pan_kmod_ioctl(device->drm_fd, DRM_IOCTL_SYNCOBJ_WAIT, &wait);
+   int ret = pan_kmod_sync_wait(device->kmod.dev, &event->syncobj, 1, 0, 0,
+                                NULL);
    if (ret) {
       if (errno == ETIME)
          signaled = false;
@@ -86,17 +75,13 @@ panvk_per_arch(SetEvent)(VkDevice _device, VkEvent _event)
    VK_FROM_HANDLE(panvk_device, device, _device);
    VK_FROM_HANDLE(panvk_event, event, _event);
 
-   struct drm_syncobj_array objs = {
-      .handles = (uint64_t)(uintptr_t)&event->syncobj,
-      .count_handles = 1};
-
    /* This is going to just replace the fence for this syncobj with one that
     * is already in signaled state. This won't be a problem because the spec
     * mandates that the event will have been set before the vkCmdWaitEvents
     * command executes.
     * https://docs.vulkan.org/spec/latest/chapters/cmdbuffers.html#commandbuffers-submission-progress
     */
-   if (pan_kmod_ioctl(device->drm_fd, DRM_IOCTL_SYNCOBJ_SIGNAL, &objs))
+   if (pan_kmod_sync_signal(device->kmod.dev, &event->syncobj, 1))
       return VK_ERROR_DEVICE_LOST;
 
    return VK_SUCCESS;
@@ -108,11 +93,7 @@ panvk_per_arch(ResetEvent)(VkDevice _device, VkEvent _event)
    VK_FROM_HANDLE(panvk_device, device, _device);
    VK_FROM_HANDLE(panvk_event, event, _event);
 
-   struct drm_syncobj_array objs = {
-      .handles = (uint64_t)(uintptr_t)&event->syncobj,
-      .count_handles = 1};
-
-   if (pan_kmod_ioctl(device->drm_fd, DRM_IOCTL_SYNCOBJ_RESET, &objs))
+   if (pan_kmod_sync_reset(device->kmod.dev, &event->syncobj, 1))
       return VK_ERROR_DEVICE_LOST;
 
    return VK_SUCCESS;
