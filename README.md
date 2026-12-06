@@ -1,1 +1,260 @@
-# ValkryieVK
+<div align="center">
+
+# ValkyrieVK
+
+### A Mali-focused PanVK research and integration project
+
+**A fresh name. A clear target. One Vulkan stack to explore.**
+
+[![Mesa target](https://img.shields.io/badge/Mesa-26.x-7b68ee?style=for-the-badge)](https://gitlab.freedesktop.org/mesa/mesa)
+[![GPU target](https://img.shields.io/badge/GPU-Mali--G57-00a884?style=for-the-badge)](https://developer.arm.com/Processors/Mali-G57)
+[![Driver](https://img.shields.io/badge/Driver-PanVK-3b82f6?style=for-the-badge)](https://docs.mesa3d.org/drivers/panvk.html)
+[![Status](https://img.shields.io/badge/status-early%20stage-orange?style=for-the-badge)](#roadmap)
+
+*An independent rebrand and development effort originating from ZyqDriversMali.*
+
+</div>
+
+---
+
+> **Project status:** ValkyrieVK is an early-stage source and integration project.
+> Mali G57 support, Mesa 26 compatibility, Vulkan conformance, emulator support,
+> and performance have **not** yet been established by this repository. No
+> ready-to-install driver builds are currently provided here.
+
+## The vision
+
+ValkyrieVK explores a PanVK-based graphics driver path for **Arm Mali-G57**
+(`Valhall`, v9), with **Mesa 26.x** as its compatibility target. The project is
+a clean new home and identity for work that began under
+[ZyqDriversMali](https://github.com/HaziqDanish211/ZyqDriversMali/tree/f6f231b994f15addd40a5d40a35b522371d2e72).
+
+The long-term goal is to investigate the changes needed to bring the relevant
+Mali work forward, then evaluate it against Android devices and selected
+emulator projects. The priority is **broad, reusable support across Mali-G57
+devices**, rather than a driver fork tuned to one phone.
+
+Here, *universal* means a common driver path for compatible Mali-G57 devices
+where their kernel interfaces, firmware, and Android userspace allow it. It
+does **not** mean every Android device, every Mali GPU, or guaranteed support
+for every G57 device out of the box. Device-specific adaptations from open
+source projects should be reviewed for license and upstream compatibility,
+then kept as optional profiles or isolated fixes wherever possible—not baked
+into the shared driver path by default.
+
+## At a glance
+
+| | Target |
+|---|---|
+| **Project** | ValkyrieVK |
+| **Driver direction** | PanVK, Mesa's Vulkan driver for Panfrost GPUs |
+| **GPU** | Arm Mali-G57 |
+| **GPU architecture** | Valhall, v9 |
+| **Mesa target** | Mesa 26.x; Mesa 26.3.0 is a source reference |
+| **Focus** | Source research, porting, integration, and validation |
+| **Current state** | Early stage; hardware and emulator compatibility unverified |
+
+## Roadmap
+
+The roadmap is deliberately **stability-first**: each phase has sub-phases and
+a completion gate. Later phases should build on verified results from earlier
+ones. This is a plan, not a claim that any phase is already complete.
+
+### Phase 0 — Scope, source review, and project foundations
+
+- [ ] **0.1 — Inventory and classify references:** identify relevant G57,
+  PanVK, Mesa 26, Android, and emulator work; label sources, forks, device
+  ports, releases, and documentation.
+- [ ] **0.2 — Record revisions and provenance:** note commit IDs or release
+  tags, licenses, copyright notices, and attribution requirements.
+- [ ] **0.3 — Verify claims:** distinguish demonstrated features from
+  maintainer reports and unverified assumptions.
+- [ ] **0.4 — Define support scope:** set Mali-G57 as the initial target and
+  document excluded GPUs and configurations.
+- [ ] **0.5 — Set contribution expectations:** request source references,
+  build results, and test evidence for compatibility changes.
+
+**Exit gate:** source origins and licenses are understood; no unreviewed
+third-party code is copied into the project.
+
+### Phase 1 — Establish a reproducible Mesa 26 baseline
+
+- [ ] **1.1 — Pin Mesa 26.x:** select a source revision and document the
+  host/target architecture, Android API level, and intended userspace.
+- [ ] **1.2 — Record the toolchain:** list compiler, build system, dependencies,
+  and relevant configuration options.
+- [ ] **1.3 — Build the unmodified baseline:** follow Mesa's documented process
+  before applying ValkyrieVK changes.
+- [ ] **1.4 — Reproduce from a clean checkout:** verify no local untracked
+  files or undocumented steps are required.
+- [ ] **1.5 — Save baseline evidence:** record configuration, build output,
+  generated artifacts, and existing PanVK limitations.
+
+**Exit gate:** a clean checkout can be built using documented steps, and the
+unmodified baseline's behavior is recorded.
+
+### Phase 2 — Build a universal-first device model
+
+- [ ] **2.1 — List candidate G57 devices:** use public documentation and
+  open-source device repositories.
+- [ ] **2.2 — Record hardware and kernel details:** capture model, SoC, GPU
+  variant, kernel version, graphics interfaces, and known downstream patches.
+- [ ] **2.3 — Record Android and firmware requirements:** note userspace,
+  loader assumptions, vendor components, and redistribution limits where known.
+- [ ] **2.4 — Compare device repositories:** identify reusable shared changes,
+  device-specific quirks, and code that cannot be reused.
+- [ ] **2.5 — Define profiles and test coverage:** keep device quirks optional
+  and select devices with meaningfully different software stacks.
+- [ ] **2.6 — Track evidence per device:** distinguish researched,
+  build-tested, initialization-tested, and workload-tested results.
+
+**Exit gate:** the initial compatibility matrix and the boundary between common
+code and device-specific adaptations are documented.
+
+### Phase 3 — Integrate Mali-G57 support incrementally
+
+- [ ] **3.1 — Trace the baseline and compare references:** document current
+  driver initialization and concrete differences in G57 source references.
+- [ ] **3.2 — Create a gap list:** tie each missing capability to a source,
+  device requirement, or reproducible failure.
+- [ ] **3.3 — Separate common code from device profiles:** make shared support
+  the default and isolate justified device-specific adaptations.
+- [ ] **3.4 — Implement focused changes:** keep changes reviewable and avoid
+  unrelated GPU paths or regressions.
+- [ ] **3.5 — Build and check incrementally:** run relevant build/static checks
+  after integration steps and retain results.
+- [ ] **3.6 — Document gaps and workarounds:** make partial support explicit.
+
+**Exit gate:** the driver builds with the G57 changes, and each change has a
+clear purpose and source history.
+
+### Phase 4 — Validate correctness and stability on devices
+
+- [ ] **4.1 — Prepare safe testing and rollback:** document recovery steps
+  before replacing or testing a system driver.
+- [ ] **4.2 — Verify discovery and initialization:** confirm the intended
+  driver is selected and Vulkan initializes; capture diagnostics.
+- [ ] **4.3 — Run functional tests and workloads:** exercise supported features
+  with repeatable tests and record failures and device details.
+- [ ] **4.4 — Repeat stability and lifecycle tests:** rerun after clean starts
+  and longer sessions; test recovery where practical.
+- [ ] **4.5 — Compare distinct devices:** test different kernel/userspace
+  stacks and maintain a device/build/test matrix.
+- [ ] **4.6 — Triage regressions:** classify driver, profile, kernel, firmware,
+  userspace, or test-environment causes.
+- [ ] **4.7 — Measure performance only after correctness:** use comparable
+  conditions and do not trade stability for benchmark results.
+
+**Exit gate:** results are repeatable on multiple devices, critical issues are
+resolved or clearly documented, and no unsupported device is presented as
+validated.
+
+### Phase 5 — Evaluate emulator integration
+
+- [ ] **5.1 — Select one feasible emulator:** choose a reference project and
+  document its graphics path and prerequisites.
+- [ ] **5.2 — Test on a validated driver/device setup:** separate driver
+  bring-up issues from emulator-specific issues.
+- [ ] **5.3 — Isolate emulator integration:** keep emulator-specific changes
+  out of the shared driver path.
+- [ ] **5.4 — Record repeatable results:** include startup, workload,
+  stability, settings, and known limitations.
+- [ ] **5.5 — Expand gradually:** add targets only when their setup and tests
+  can be reproduced.
+
+**Exit gate:** the selected emulator works through a documented setup on a
+validated device; emulator compatibility is reported separately from driver
+bring-up.
+
+### Phase 6 — Prepare releases and maintain compatibility
+
+- [ ] **6.1 — Publish reproducible build and device records:** include source,
+  toolchain, tested devices, software stacks, and evidence levels.
+- [ ] **6.2 — Prepare release notes and notices:** state changes, limitations,
+  maturity, and third-party attribution.
+- [ ] **6.3 — Document installation and rollback:** explain prerequisites and
+  recovery steps for unsuccessful tests.
+- [ ] **6.4 — Rerun the regression matrix:** verify supported devices before
+  describing an update as stable.
+- [ ] **6.5 — Triage reports and Mesa updates:** collect setup details and
+  compare new Mesa revisions against the pinned baseline.
+
+**Exit gate:** users can identify exactly what was tested, reproduce the build,
+and understand its limitations before installing it.
+
+Progress will be reflected here only as phases are verified. A checked item
+or target device must be backed by recorded results; roadmap inclusion alone is
+not a compatibility claim.
+
+## Research and source references
+
+These projects and resources were supplied as research references for the
+Mali/PanVK/Mesa work. They are **not all ValkyrieVK dependencies**, and listing
+them does not imply endorsement, affiliation, or upstream support.
+
+<details>
+<summary><strong>Mesa, PanVK, and Mali driver projects</strong></summary>
+
+- [Mesa — freedesktop.org GitLab](https://gitlab.freedesktop.org/mesa/mesa)
+- [Mesa — GitHub mirror](https://github.com/mesa3d/mesa)
+- [Mesa source archive](https://archive.mesa3d.org/)
+- [Mesa 26.3.0 source browser](https://elixir.bootlin.com/mesa/mesa-26.3.0/source)
+- [mexicanbr0auth/mesa-panvk-g57](https://github.com/mexicanbr0auth/mesa-panvk-g57)
+- [Noysz/panvk-g99-jm](https://github.com/Noysz/panvk-g99-jm)
+- [FristOneRR/FristOneRR-Panvk-Driver](https://github.com/FristOneRR/FristOneRR-Panvk-Driver)
+- [FristOneRR PanVK Driver v1.2.0-beta](https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases/tag/v1.2.0-beta)
+- [FristOneRR-Admin/FristOneRR-Panvk-Source](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Source)
+- [FristOneRR PanVK Source v1.2.0-beta](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Source/releases/tag/v1.2.0-beta)
+- [Vtgamer998/PanVK-v9-Driver](https://github.com/Vtgamer998/PanVK-v9-Driver)
+- [0x8055/panvk-g52-oppo-a38](https://github.com/0x8055/panvk-g52-oppo-a38)
+- [zenithblue-oss/panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android)
+- [funnymdzz/mesa](https://github.com/funnymdzz/mesa)
+- [JimVulkan/mali-panvk](https://github.com/JimVulkan/mali-panvk)
+- [bmdhacks/malisx2](https://github.com/bmdhacks/malisx2)
+- [apexspan-svg/mesa-panvk-mali-g57](https://github.com/apexspan-svg/mesa-panvk-mali-g57)
+- [ZyqDriversMali — starting-point revision](https://github.com/HaziqDanish211/ZyqDriversMali/tree/f6f231b994f15addd40a5d40a35b522371d2e72)
+
+</details>
+
+<details>
+<summary><strong>Emulator and compatibility research targets</strong></summary>
+
+These are projects to investigate as possible testing or integration contexts;
+they are not confirmed to work with ValkyrieVK.
+
+- [Lemon Project — GitHub](https://github.com/Ghael-V/Lemon-Project)
+- [Lemon Project — official repository](https://git.lemon-emu.org/Lemon/Lemon-Project)
+- [Sakura](https://github.com/911TOAST/Sakura)
+- [peanuts-native-mali](https://github.com/Elphari97/peanuts-native-mali)
+- [peanuts-native](https://github.com/igawa6/peanuts-native)
+- [nx2android](https://github.com/shirai91/nx2android)
+- [BananaNative](https://github.com/Raphix91/BananaNative)
+- [Hokkaido](https://github.com/pavelgajdo/Hokkaido)
+- [Vita3K](https://github.com/vita3k/vita3k)
+- [Vita3K-Plus](https://github.com/nckstwrt/Vita3K-Plus/)
+- [Winlator](https://github.com/brunodev85/winlator)
+- [WinlatorMali](https://github.com/GunaCharanTeja/WinlatorMali)
+
+</details>
+
+## Credits and licensing
+
+**Project maintainer:** [@HaziqDanish211](https://github.com/HaziqDanish211)<br>
+**Previous project identity:** [ZyqDriversMali](https://github.com/HaziqDanish211/ZyqDriversMali/tree/f6f231b994f15addd40a5d40a35b522371d2e72)
+
+Thanks to the Mesa, Panfrost/PanVK, Mali driver, and emulator communities, and
+to the authors of the linked research projects. Please consult each upstream
+repository for its contributors, license, and attribution requirements.
+
+This repository's [MIT license](LICENSE) applies to ValkyrieVK-authored
+materials only. It does **not** relicense Mesa or any third-party source code.
+Any code brought in from another project must retain its applicable copyright
+notices and license terms.
+
+---
+
+<div align="center">
+
+**ValkyrieVK** · Exploring Mali graphics, one verified step at a time.
+
+</div>
