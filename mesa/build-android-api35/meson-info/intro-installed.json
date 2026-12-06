@@ -1,0 +1,9 @@
+{
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/subprojects/expat-2.5.0/libexpat.so": "/usr/local/lib/libexpat.so",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/vulkan/libvulkan_panfrost.so": "/usr/local/lib/libvulkan_panfrost.so",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/vulkan/panfrost_icd.aarch64.json": "/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/meson-private/expat.pc": "/usr/local/lib/pkgconfig/expat.pc",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/subprojects/expat-2.5.0/lib/expat.h": "/usr/local/include/expat.h",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/subprojects/expat-2.5.0/lib/expat_external.h": "/usr/local/include/expat_external.h",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/subprojects/expat-2.5.0/expat_config.h": "/usr/local/include/expat_config.h"
+}

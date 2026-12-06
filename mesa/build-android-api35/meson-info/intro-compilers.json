@@ -1,0 +1,94 @@
+{
+  "host": {
+    "c": {
+      "id": "clang",
+      "exelist": [
+        "aarch64-linux-android35-clang"
+      ],
+      "linker_exelist": [
+        "aarch64-linux-android35-clang"
+      ],
+      "file_suffixes": [
+        "c"
+      ],
+      "default_suffix": "c",
+      "version": "21.0.0",
+      "full_version": "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+      "linker_id": "ld.lld"
+    },
+    "cpp": {
+      "id": "clang",
+      "exelist": [
+        "aarch64-linux-android35-clang++"
+      ],
+      "linker_exelist": [
+        "aarch64-linux-android35-clang++"
+      ],
+      "file_suffixes": [
+        "cpp",
+        "cppm",
+        "cc",
+        "cxx",
+        "c++",
+        "hh",
+        "hpp",
+        "ipp",
+        "hxx",
+        "ino",
+        "ixx",
+        "C",
+        "H"
+      ],
+      "default_suffix": "cpp",
+      "version": "21.0.0",
+      "full_version": "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+      "linker_id": "ld.lld"
+    }
+  },
+  "build": {
+    "c": {
+      "id": "gcc",
+      "exelist": [
+        "cc"
+      ],
+      "linker_exelist": [
+        "cc"
+      ],
+      "file_suffixes": [
+        "c"
+      ],
+      "default_suffix": "c",
+      "version": "13.3.0",
+      "full_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "linker_id": "ld.lld"
+    },
+    "cpp": {
+      "id": "gcc",
+      "exelist": [
+        "c++"
+      ],
+      "linker_exelist": [
+        "c++"
+      ],
+      "file_suffixes": [
+        "cpp",
+        "cppm",
+        "cc",
+        "cxx",
+        "c++",
+        "hh",
+        "hpp",
+        "ipp",
+        "hxx",
+        "ino",
+        "ixx",
+        "C",
+        "H"
+      ],
+      "default_suffix": "cpp",
+      "version": "13.3.0",
+      "full_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "linker_id": "ld.lld"
+    }
+  }
+}

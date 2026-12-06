@@ -1,0 +1,7 @@
+
+includedir=/tmp/valkyrievk-phase1-mesa-26.3.1/build/subprojects/wayland-protocols-1.49/include
+pkgdatadir=/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/subprojects/wayland-protocols-1.49
+
+Name: Wayland Protocols
+Description: Wayland protocol files
+Version: 1.49

@@ -8,7 +8,7 @@
 
 [![Mesa target](https://img.shields.io/badge/Mesa-26.x-7b68ee?style=for-the-badge)](https://gitlab.freedesktop.org/mesa/mesa)
 [![GPU target](https://img.shields.io/badge/GPU-Mali--G57-00a884?style=for-the-badge)](https://developer.arm.com/Processors/Mali-G57)
-[![Driver](https://img.shields.io/badge/Driver-PanVK-3b82f6?style=for-the-badge)](https://docs.mesa3d.org/drivers/panvk.html)
+[![Driver](https://img.shields.io/badge/Driver-PanVK-3b82f6?style=for-the-badge)](https://docs.mesa3d.org/drivers/panfrost.html)
 [![Status](https://img.shields.io/badge/status-early%20stage-orange?style=for-the-badge)](#roadmap)
 
 *An independent rebrand and development effort originating from ZyqDriversMali.*
@@ -21,6 +21,9 @@
 > Mali G57 support, Mesa 26 compatibility, Vulkan conformance, emulator support,
 > and performance have **not** yet been established by this repository. No
 > ready-to-install driver builds are currently provided here.
+>
+> The initial source inventory and Mesa baseline record is in
+> [docs/phase-0-1-research-and-baseline.md](docs/phase-0-1-research-and-baseline.md).
 
 ## The vision
 
@@ -50,7 +53,7 @@ into the shared driver path by default.
 | **Driver direction** | PanVK, Mesa's Vulkan driver for Panfrost GPUs |
 | **GPU** | Arm Mali-G57 |
 | **GPU architecture** | Valhall, v9 |
-| **Mesa target** | Mesa 26.x; Mesa 26.3.0 is a source reference |
+| **Mesa target** | Mesa 26.x; Mesa 26.3.1 is the pinned clean baseline |
 | **Focus** | Source research, porting, integration, and validation |
 | **Current state** | Early stage; hardware and emulator compatibility unverified |
 
@@ -62,16 +65,16 @@ ones. This is a plan, not a claim that any phase is already complete.
 
 ### Phase 0 — Scope, source review, and project foundations
 
-- [ ] **0.1 — Inventory and classify references:** identify relevant G57,
+- [x] **0.1 — Inventory and classify references:** identify relevant G57,
   PanVK, Mesa 26, Android, and emulator work; label sources, forks, device
   ports, releases, and documentation.
-- [ ] **0.2 — Record revisions and provenance:** note commit IDs or release
+- [x] **0.2 — Record revisions and provenance:** note commit IDs or release
   tags, licenses, copyright notices, and attribution requirements.
-- [ ] **0.3 — Verify claims:** distinguish demonstrated features from
+- [x] **0.3 — Verify claims:** distinguish demonstrated features from
   maintainer reports and unverified assumptions.
-- [ ] **0.4 — Define support scope:** set Mali-G57 as the initial target and
+- [x] **0.4 — Define support scope:** set Mali-G57 as the initial target and
   document excluded GPUs and configurations.
-- [ ] **0.5 — Set contribution expectations:** request source references,
+- [x] **0.5 — Set contribution expectations:** request source references,
   build results, and test evidence for compatibility changes.
 
 **Exit gate:** source origins and licenses are understood; no unreviewed
@@ -79,19 +82,35 @@ third-party code is copied into the project.
 
 ### Phase 1 — Establish a reproducible Mesa 26 baseline
 
-- [ ] **1.1 — Pin Mesa 26.x:** select a source revision and document the
+- [x] **1.1 — Pin Mesa 26.x:** select a source revision and document the
   host/target architecture, Android API level, and intended userspace.
-- [ ] **1.2 — Record the toolchain:** list compiler, build system, dependencies,
+- [x] **1.2 — Record the toolchain:** list compiler, build system, dependencies,
   and relevant configuration options.
-- [ ] **1.3 — Build the unmodified baseline:** follow Mesa's documented process
+- [x] **1.3 — Build the unmodified baseline:** follow Mesa's documented process
   before applying ValkyrieVK changes.
-- [ ] **1.4 — Reproduce from a clean checkout:** verify no local untracked
+- [x] **1.4 — Reproduce from a clean checkout:** verify no local untracked
   files or undocumented steps are required.
-- [ ] **1.5 — Save baseline evidence:** record configuration, build output,
+- [x] **1.5 — Save baseline evidence:** record configuration, build output,
   generated artifacts, and existing PanVK limitations.
 
 **Exit gate:** a clean checkout can be built using documented steps, and the
 unmodified baseline's behavior is recorded.
+
+Unmodified Mesa 26.3.1 and a separate Zenithblue comparison tree both compiled
+for x86_64 and Android arm64/API 35. Build configurations, toolchain pins, and
+artifact hashes are recorded in
+[the Phase 0–1 research record](docs/phase-0-1-research-and-baseline.md).
+These compile checks do not prove driver loading, G57 runtime support, or
+Vulkan conformance; no physical-device test has been performed.
+
+The complete Mesa workspace is in [mesa/](mesa/): `mesa-26.3.1/` is the
+unmodified source extracted from the checksum-verified official release;
+`build-headless/` and `build-android-api35/` hold our successful native and
+Android builds. The release archive and earlier `build/` and `build-no-llvm/`
+configuration attempts are preserved there too. This workspace is about
+1.6 GB; its build directories contain generated outputs and are tied to the
+original build environment, while the NDK and temporary dependencies remain
+outside the repo. Retain Mesa's file-level license and copyright notices.
 
 ### Phase 2 — Build a universal-first device model
 
@@ -191,6 +210,11 @@ not a compatibility claim.
 These projects and resources were supplied as research references for the
 Mali/PanVK/Mesa work. They are **not all ValkyrieVK dependencies**, and listing
 them does not imply endorsement, affiliation, or upstream support.
+For Phases 0–1, Mesa upstream is the clean baseline; Zenithblue, Noysz, and
+Apexspan are comparison references only. No third-party driver code has been
+copied or combined; the official Mesa source snapshot is vendored separately
+in [mesa/](mesa/). See the
+[research and baseline record](docs/phase-0-1-research-and-baseline.md).
 
 <details>
 <summary><strong>Mesa, PanVK, and Mali driver projects</strong></summary>
@@ -198,20 +222,24 @@ them does not imply endorsement, affiliation, or upstream support.
 - [Mesa — freedesktop.org GitLab](https://gitlab.freedesktop.org/mesa/mesa)
 - [Mesa — GitHub mirror](https://github.com/mesa3d/mesa)
 - [Mesa source archive](https://archive.mesa3d.org/)
+- [Mesa 26.3.1 bug-fix release notes](https://docs.mesa3d.org/relnotes/26.3.1.html)
 - [Mesa 26.3.0 source browser](https://elixir.bootlin.com/mesa/mesa-26.3.0/source)
 - [mexicanbr0auth/mesa-panvk-g57](https://github.com/mexicanbr0auth/mesa-panvk-g57)
 - [Noysz/panvk-g99-jm](https://github.com/Noysz/panvk-g99-jm)
 - [FristOneRR/FristOneRR-Panvk-Driver](https://github.com/FristOneRR/FristOneRR-Panvk-Driver)
 - [FristOneRR PanVK Driver v1.2.0-beta](https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases/tag/v1.2.0-beta)
 - [FristOneRR-Admin/FristOneRR-Panvk-Source](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Source)
-- [FristOneRR PanVK Source v1.2.0-beta](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Source/releases/tag/v1.2.0-beta)
+- [FristOneRR PanVK Source v1.2.0-beta tag](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Source/tree/v1.2.0-beta)
 - [Vtgamer998/PanVK-v9-Driver](https://github.com/Vtgamer998/PanVK-v9-Driver)
 - [0x8055/panvk-g52-oppo-a38](https://github.com/0x8055/panvk-g52-oppo-a38)
 - [zenithblue-oss/panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android)
+- [Zenithblue Mesa PanVK v26.3.1 release (Mesa 26.3.0-devel base)](https://github.com/zenithblue-oss/panvk-kbase-android/releases/tag/panvk-kbase-v26.3.1)
 - [funnymdzz/mesa](https://github.com/funnymdzz/mesa)
 - [JimVulkan/mali-panvk](https://github.com/JimVulkan/mali-panvk)
+- [JimVulkan PanVK v1.3.0 (Mesa 26.3.0-devel)](https://github.com/JimVulkan/mali-panvk/releases/tag/v1.3.0)
 - [bmdhacks/malisx2](https://github.com/bmdhacks/malisx2)
 - [apexspan-svg/mesa-panvk-mali-g57](https://github.com/apexspan-svg/mesa-panvk-mali-g57)
+- [Apexspan PanVK Mali-G57 v1.3.0](https://github.com/apexspan-svg/mesa-panvk-mali-g57/releases/tag/v1.3.0)
 - [ZyqDriversMali — starting-point revision](https://github.com/HaziqDanish211/ZyqDriversMali/tree/f6f231b994f15addd40a5d40a35b522371d2e72)
 
 </details>

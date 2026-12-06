@@ -1,0 +1,10 @@
+prefix=/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35
+includedir=${prefix}/include
+libdir=${prefix}/lib
+srcdir=/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1
+
+Name: expat
+Description: mesa: expat
+Version: 2.5.0
+Libs: -L${prefix}/subprojects/expat-2.5.0 -lexpat
+Cflags: -I${prefix}/subprojects/expat-2.5.0/lib -I${srcdir}/subprojects/expat-2.5.0/lib -I${prefix}/subprojects/expat-2.5.0 -I${srcdir}/subprojects/expat-2.5.0

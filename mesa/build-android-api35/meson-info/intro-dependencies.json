@@ -1,0 +1,901 @@
+[
+  {
+    "name": "libdrm",
+    "type": "pkgconfig",
+    "version": "2.4.125",
+    "compile_args": [
+      "-I/tmp/valkyrievk-phase1-android-deps/include",
+      "-I/tmp/valkyrievk-phase1-android-deps/include/libdrm"
+    ],
+    "link_args": [
+      "/tmp/valkyrievk-phase1-android-deps/lib/libdrm.a"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "dep_libdrm"
+    ]
+  },
+  {
+    "name": "zlib",
+    "type": "pkgconfig",
+    "version": "1.3",
+    "compile_args": [],
+    "link_args": [
+      "-lz"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "dep_zlib"
+    ]
+  },
+  {
+    "name": "threads",
+    "type": "system",
+    "version": "unknown",
+    "compile_args": [
+      "-pthread"
+    ],
+    "link_args": [
+      "-pthread"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "dep_thread"
+    ]
+  },
+  {
+    "name": "dep137894939552000",
+    "type": "internal",
+    "version": "2.5.0",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/subprojects/expat-2.5.0/lib",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/subprojects/expat-2.5.0/lib"
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [
+      "23891e0@@expat@sha"
+    ],
+    "meson_variables": [
+      "dep_expat"
+    ]
+  },
+  {
+    "name": "m",
+    "type": "library",
+    "version": "unknown",
+    "compile_args": [],
+    "link_args": [
+      "-lm"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "dep_m"
+    ]
+  },
+  {
+    "name": "dep137894937961296",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/gtest/include",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/gtest/include"
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "threads"
+    ],
+    "depends": [
+      "8dc338d@@gtest@sta"
+    ],
+    "meson_variables": [
+      "idep_gtest"
+    ]
+  },
+  {
+    "name": "dep137894937962256",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/c11/impl/../..",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/c11/impl/../.."
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "",
+      "threads",
+      "",
+      "m",
+      "valgrind"
+    ],
+    "depends": [
+      "386bff7@@mesa_util_c11@sta"
+    ],
+    "meson_variables": [
+      "idep_mesautilc11"
+    ]
+  },
+  {
+    "name": "dep137894936465648",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [
+      "91f2aef@@hardware@sha",
+      "91f2aef@@log@sha",
+      "91f2aef@@nativewindow@sha",
+      "91f2aef@@sync@sha",
+      "91f2aef@@backtrace@sha"
+    ],
+    "meson_variables": [
+      "dep_android"
+    ]
+  },
+  {
+    "name": "dep137894936465952",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894936465648"
+    ],
+    "depends": [
+      "3e5ced9@@_mesa_u_gralloc@sta"
+    ],
+    "meson_variables": [
+      "idep_u_gralloc"
+    ]
+  },
+  {
+    "name": "dep137894935018192",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [
+      "cbe03c4@@blake3@sta"
+    ],
+    "meson_variables": [
+      "idep_blake3"
+    ]
+  },
+  {
+    "name": "dep137894944208240",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [
+      "u_format_gen.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_mesautilformat"
+    ]
+  },
+  {
+    "name": "dep137894944201440",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [
+      "-DXXH_FORCE_ALIGN_CHECK=0",
+      "-DXXH_FORCE_MEMORY_ACCESS=0"
+    ],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/util/..",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/util/.."
+    ],
+    "sources": [
+      "shader_stats.h"
+    ],
+    "extra_files": [],
+    "dependencies": [
+      "zlib",
+      "",
+      "threads",
+      "",
+      "m",
+      "valgrind",
+      "libzstd",
+      "",
+      "libunwind",
+      "",
+      "dep137894935018192",
+      "dep137894937962256",
+      "dep137894944208240",
+      "libdrm",
+      "dep137894936465648"
+    ],
+    "depends": [
+      "ed6d25d@@mesa_util@sta"
+    ],
+    "meson_variables": [
+      "idep_mesautil"
+    ]
+  },
+  {
+    "name": "dep137894944310608",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      ""
+    ],
+    "depends": [
+      "ed6d25d@@xmlconfig@sta"
+    ],
+    "meson_variables": [
+      "idep_xmlconfig"
+    ]
+  },
+  {
+    "name": "dep137894939653968",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [
+      "ed6d25d@@parson@sta"
+    ],
+    "meson_variables": [
+      "idep_parson"
+    ]
+  },
+  {
+    "name": "dep137894939641168",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/compiler/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/compiler/."
+    ],
+    "sources": [
+      "ir_expression_operation.h",
+      "builtin_types.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [
+      "0bd8b88@@compiler@sta"
+    ],
+    "meson_variables": [
+      "idep_compiler"
+    ]
+  },
+  {
+    "name": "dep137894939655760",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/compiler/nir/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/compiler/nir/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/compiler/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/compiler/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/android_stub"
+    ],
+    "sources": [
+      "nir_opcodes.h",
+      "nir_builder_opcodes.h",
+      "nir_intrinsics.h",
+      "nir_intrinsics_indices.h",
+      "ir_expression_operation.h",
+      "builtin_types.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_nir_headers"
+    ]
+  },
+  {
+    "name": "dep137894935233104",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894939655760",
+      "dep137894944201440",
+      "dep137894939641168"
+    ],
+    "depends": [
+      "068b2c8@@nir@sta"
+    ],
+    "meson_variables": [
+      "idep_nir"
+    ]
+  },
+  {
+    "name": "dep137894935233872",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [
+      "spirv_info.h"
+    ],
+    "extra_files": [],
+    "dependencies": [
+      "SPIRV-Tools",
+      "dep137894935233104",
+      "dep137894944201440"
+    ],
+    "depends": [
+      "e129d53@@vtn@sta"
+    ],
+    "meson_variables": [
+      "idep_vtn"
+    ]
+  },
+  {
+    "name": "dep137894935233360",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/compiler/isaspec/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/compiler/isaspec/."
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_isaspec_decode"
+    ]
+  },
+  {
+    "name": "dep137894935234640",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [
+      "-DVK_USE_PLATFORM_ANDROID_KHR"
+    ],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_wsi_defines"
+    ]
+  },
+  {
+    "name": "dep137894935235664",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/vulkan/util/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/vulkan/util/."
+    ],
+    "sources": [
+      "vk_dispatch_table.h",
+      "vk_enum_to_str.h",
+      "vk_enum_defines.h",
+      "vk_struct_type_cast.h",
+      "vk_extensions.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_util_headers"
+    ]
+  },
+  {
+    "name": "dep137894935235920",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894935235664",
+      "dep137894944201440"
+    ],
+    "depends": [
+      "c053ff2@@vulkan_util@sta"
+    ],
+    "meson_variables": [
+      "idep_vulkan_util"
+    ]
+  },
+  {
+    "name": "dep137894935237200",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [
+      "spirv_info.h",
+      "vk_cmd_enqueue_entrypoints.h",
+      "vk_cmd_queue.h",
+      "vk_common_entrypoints.h",
+      "vk_dispatch_trampolines.h",
+      "vk_format_info.h",
+      "vk_physical_device_features.h",
+      "vk_physical_device_properties.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "vulkan_lite_runtime_header_gen_deps"
+    ]
+  },
+  {
+    "name": "dep137894935238736",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/vulkan/runtime/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/vulkan/runtime/."
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894935237200"
+    ],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_lite_runtime_headers"
+    ]
+  },
+  {
+    "name": "dep137894935238992",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894935238736",
+      "dep137894935234640",
+      "dep137894944201440",
+      "dep137894939655760",
+      "dep137894935235920",
+      "libdrm",
+      "dep137894936465648",
+      "dep137894936465952",
+      "dep137894935237200"
+    ],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_lite_runtime"
+    ]
+  },
+  {
+    "name": "dep137894935240528",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894935234640",
+      "dep137894944201440",
+      "dep137894939655760",
+      "dep137894935235920",
+      "libdrm",
+      "dep137894936465648",
+      "dep137894936465952",
+      "dep137894935237200",
+      "dep137894935233104",
+      "dep137894935233872"
+    ],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_runtime_body"
+    ]
+  },
+  {
+    "name": "dep137894935241040",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894935238736",
+      "dep137894935240784",
+      "dep137894935240528"
+    ],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_runtime"
+    ]
+  },
+  {
+    "name": "dep137894935236176",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/vulkan/wsi/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/vulkan/wsi/."
+    ],
+    "sources": [
+      "wsi_common_entrypoints.h"
+    ],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894935234640"
+    ],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_wsi_headers"
+    ]
+  },
+  {
+    "name": "dep137894935241296",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "dep137894935236176",
+      "libudev"
+    ],
+    "depends": [],
+    "meson_variables": [
+      "idep_vulkan_wsi"
+    ]
+  },
+  {
+    "name": "dep137894935241808",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/shared",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/shared",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/compiler",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/compiler",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/lib",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/lib",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/libpan",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/libpan",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/model",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/model"
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [
+      "7242fbb@@panfrost_model_lib@sta"
+    ],
+    "meson_variables": [
+      "libpanfrost_model_dep"
+    ]
+  },
+  {
+    "name": "dep137894935242064",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/genxml/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/genxml/."
+    ],
+    "sources": [
+      "common_pack.h",
+      "v4_pack.h",
+      "v5_pack.h",
+      "v6_pack.h",
+      "v7_pack.h",
+      "v9_pack.h",
+      "v10_pack.h",
+      "v11_pack.h",
+      "v12_pack.h",
+      "v13_pack.h",
+      "v14_pack.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_pan_packers"
+    ]
+  },
+  {
+    "name": "dep137894935247952",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/android_stub"
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "libdrm"
+    ],
+    "depends": [],
+    "meson_variables": [
+      "libpankmod_dep"
+    ]
+  },
+  {
+    "name": "dep137894937612880",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/shared",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/shared",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/compiler",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/compiler",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/lib",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/lib",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/libpan",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/libpan",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/model",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/model"
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [
+      "libdrm",
+      "dep137894935242064",
+      "dep137894944201440",
+      "dep137894935241808",
+      "dep137894935247952",
+      "dep137894935233104"
+    ],
+    "depends": [
+      "d7d5056@@panfrost_lib@sta",
+      "6927db5@@panfrost_decode@sta",
+      "d7d5056@@pan-format-v5@sta",
+      "d7d5056@@pan-format-v6@sta",
+      "d7d5056@@pan-format-v7@sta",
+      "d7d5056@@pan-format-v9@sta",
+      "d7d5056@@pan-format-v10@sta",
+      "d7d5056@@pan-format-v11@sta",
+      "d7d5056@@pan-format-v12@sta",
+      "d7d5056@@pan-format-v13@sta",
+      "d7d5056@@pan-format-v14@sta",
+      "d7d5056@@pan-arch-v4@sta",
+      "d7d5056@@pan-arch-v5@sta",
+      "d7d5056@@pan-arch-v6@sta",
+      "d7d5056@@pan-arch-v7@sta",
+      "d7d5056@@pan-arch-v9@sta",
+      "d7d5056@@pan-arch-v10@sta",
+      "d7d5056@@pan-arch-v11@sta",
+      "d7d5056@@pan-arch-v12@sta",
+      "d7d5056@@pan-arch-v13@sta",
+      "d7d5056@@pan-arch-v14@sta"
+    ],
+    "meson_variables": [
+      "libpanfrost_dep"
+    ]
+  },
+  {
+    "name": "dep137894937613648",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/compiler/bifrost/valhall/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/compiler/bifrost/valhall/."
+    ],
+    "sources": [
+      "valhall_enums.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_valhall_enums_h"
+    ]
+  },
+  {
+    "name": "dep137894937613392",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/compiler/bifrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/compiler/bifrost/."
+    ],
+    "sources": [
+      "bi_opcodes.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_bi_opcodes_h"
+    ]
+  },
+  {
+    "name": "dep137894937613904",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/compiler/bifrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/compiler/bifrost/."
+    ],
+    "sources": [
+      "bi_builder.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_bi_builder_h"
+    ]
+  },
+  {
+    "name": "dep137894937618768",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/libpan/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/libpan/."
+    ],
+    "sources": [
+      "libpan_shaders_v14.h",
+      "libpan_shaders_v14.c",
+      "libpan_v14.cpp",
+      "libpan_v14.h"
+    ],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "idep_libpan_cur_ver"
+    ]
+  },
+  {
+    "name": "dep137894937619792",
+    "type": "internal",
+    "version": "26.3.1",
+    "compile_args": [],
+    "link_args": [],
+    "include_directories": [
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/shared",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/shared",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/compiler",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/compiler",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/lib",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/lib",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/libpan",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/libpan",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/model",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/model",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/.",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/include/android_stub",
+      "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/include/android_stub"
+    ],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [
+      "3923238@@panfrost_perf@sta"
+    ],
+    "meson_variables": [
+      "dep_panfrost_perf"
+    ]
+  }
+]
