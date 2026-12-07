@@ -1,0 +1,148 @@
+name: Build G57 PanVK Driver
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-g57-driver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            bison \
+            cmake \
+            flex \
+            libelf-dev \
+            libexpat1-dev \
+            libdrm-dev \
+            libglvnd-dev \
+            libwayland-dev \
+            libwayland-egl-backend-dev \
+            libspirv-tools-dev \
+            llvm-18 \
+            llvm-18-dev \
+            clang-18 \
+            libclang-cpp18-dev \
+            pkg-config \
+            spirv-tools \
+            python3-mako \
+            python3-ply \
+            python3-yaml \
+            unzip \
+            zlib1g-dev
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "meson==1.5.0" "ninja==1.11.1"
+
+      - name: Build host Mesa tools
+        env:
+            SPIRV_TRANSLATOR_DIR: ${{ runner.temp }}/SPIRV-LLVM-Translator
+            SPIRV_TRANSLATOR_INSTALL: ${{ runner.temp }}/spirv-llvm-translator
+            HOST_BUILD_DIR: ${{ runner.temp }}/valkyrievk-mesa-host
+            LD_LIBRARY_PATH: ${{ runner.temp }}/spirv-llvm-translator/lib
+            CMAKE_PREFIX_PATH: ${{ runner.temp }}/spirv-llvm-translator
+            PKG_CONFIG_PATH: ${{ runner.temp }}/spirv-llvm-translator/lib/pkgconfig
+        run: |
+            git clone --depth 1 --recurse-submodules --shallow-submodules --branch v18.1.10 \
+              https://github.com/KhronosGroup/SPIRV-LLVM-Translator.git \
+              "$SPIRV_TRANSLATOR_DIR"
+            cmake -S "$SPIRV_TRANSLATOR_DIR" -B "$SPIRV_TRANSLATOR_DIR/build" \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_INSTALL_PREFIX="$SPIRV_TRANSLATOR_INSTALL" \
+              -DLLVM_DIR=/usr/lib/llvm-18/cmake \
+              -DBUILD_SHARED_LIBS=ON
+            cmake --build "$SPIRV_TRANSLATOR_DIR/build" --parallel 2
+            cmake --install "$SPIRV_TRANSLATOR_DIR/build"
+            mkdir -p "$SPIRV_TRANSLATOR_INSTALL/lib/pkgconfig"
+            cat >"$SPIRV_TRANSLATOR_INSTALL/lib/pkgconfig/LLVMSPIRVLib.pc" <<EOF
+            prefix=$SPIRV_TRANSLATOR_INSTALL
+            libdir=\${prefix}/lib
+            includedir=$SPIRV_TRANSLATOR_DIR/include
+
+            Name: LLVMSPIRVLib
+            Description: LLVM to SPIR-V translator library
+            Version: 18.1.10
+            Libs: -L\${libdir} -lLLVMSPIRVLib
+            Cflags: -I\${includedir}
+            EOF
+            meson setup "$HOST_BUILD_DIR" mesa/mesa-26.3.1 \
+              -Dbuildtype=release \
+              -Dplatforms= \
+              -Dgallium-drivers= \
+              -Dvulkan-drivers=panfrost \
+              -Dopengl=false \
+              -Dglx=disabled \
+              -Degl=disabled \
+              -Dgles1=disabled \
+              -Dgles2=disabled \
+              -Dllvm=enabled \
+              -Dzstd=enabled
+            ninja -C "$HOST_BUILD_DIR" -j 2
+
+      - name: Install pinned Android NDK
+        env:
+          NDK_ARCHIVE: android-ndk-r30-linux.zip
+        run: |
+          curl -fL "https://dl.google.com/android/repository/${NDK_ARCHIVE}" -o "$RUNNER_TEMP/$NDK_ARCHIVE"
+          unzip -q "$RUNNER_TEMP/$NDK_ARCHIVE" -d "$RUNNER_TEMP"
+          test -x "$RUNNER_TEMP/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang"
+
+      - name: Build Android G57 driver ZIP
+        env:
+          ANDROID_NDK_HOME: ${{ runner.temp }}/android-ndk-r30
+          ANDROID_API_LEVEL: "35"
+          VALKYRIEVK_BUILD_DIR: ${{ runner.temp }}/valkyrievk-g57-android-api35
+          VALKYRIEVK_ARTIFACT_DIR: ${{ github.workspace }}/artifacts/g57-android-api35
+          VALKYRIEVK_HOST_TOOLS: ${{ runner.temp }}/valkyrievk-mesa-host
+          LLVM_SPIRV_LIB_DIR: ${{ runner.temp }}/spirv-llvm-translator/lib
+        run: bash scripts/build-android-g57.sh
+
+      - name: Validate importer package
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          zip_path = Path("artifacts/ValkyrieVK-G57-PanVK-Android-driver.zip")
+          required = {
+              "meta.json",
+              "libvulkan_panfrost.so",
+              "libdrm.so",
+              "libc++_shared.so",
+          }
+          with ZipFile(zip_path) as archive:
+              names = set(archive.namelist())
+              missing = required - names
+              if missing:
+                  raise SystemExit(f"Missing ZIP entries: {sorted(missing)}")
+              meta = json.loads(archive.read("meta.json"))
+          if meta.get("libraryName") != "libvulkan_panfrost.so":
+              raise SystemExit("meta.json has an unexpected libraryName")
+          print(zip_path)
+          PY
+
+      - name: Upload G57 driver artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ValkyrieVK-G57-PanVK-Android-driver-${{ github.sha }}
+          path: |
+            artifacts/ValkyrieVK-G57-PanVK-Android-driver.zip
+            artifacts/g57-android-api35/
+          if-no-files-found: error

@@ -199,6 +199,11 @@ and is not a system-installable or release-ready driver. Details are recorded
 in [the Phase 4 validation record](docs/phase-4-device-validation.md) and
 [the G57 evidence matrix](profiles/g57/phase4-validation-matrix.json).
 
+The Android arm64/API 35 package is rebuilt by the `Build G57 PanVK Driver`
+GitHub Actions workflow. It runs for pushes to `main`, pull requests, and
+manual dispatches, then publishes the import-format ZIP and build bundle as
+workflow artifacts.
+
 ### Phase 5 — Evaluate open-source application integration
 
 - [ ] **5.1 — Select a relevant reference project:** pin its exact source

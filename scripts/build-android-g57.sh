@@ -7,7 +7,7 @@ NDK_ROOT="${ANDROID_NDK_HOME:-}"
 API="${ANDROID_API_LEVEL:-35}"
 BUILD_DIR="${VALKYRIEVK_BUILD_DIR:-/tmp/valkyrievk-g57-android-api${API}}"
 ARTIFACT_DIR="${VALKYRIEVK_ARTIFACT_DIR:-$ROOT/artifacts/g57-android-api${API}}"
-HOST_TOOLS="$ROOT/mesa/build-headless"
+HOST_TOOLS="${VALKYRIEVK_HOST_TOOLS:-$ROOT/mesa/build-headless}"
 
 if [ -z "$NDK_ROOT" ] || [ ! -x "$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android${API}-clang" ]; then
   echo "Set ANDROID_NDK_HOME to an installed Android NDK r30 (API ${API} compiler required)." >&2
