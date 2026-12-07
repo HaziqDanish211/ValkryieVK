@@ -17,6 +17,13 @@
   scope. Do not treat source reports or another project's test results as
   ValkyrieVK runtime evidence.
 
+**Correction:** the ICD built before this fix never searched `/dev/mali*`.
+`HAVE_PAN_KMOD_KBASE` reached only the kmod library, so PanVK discovery was
+compiled out and `kbase_kmod_is_device()` always returned false. The earlier
+enumeration failure is therefore not evidence of an SELinux denial. A rebuilt
+ICD has not been tested yet, and KBase devices still do not expose
+`VK_KHR_swapchain` or `VK_KHR_external_memory_fd`.
+
 The experimental KBase backend is not release-ready. Never install or replace
 a system Vulkan driver.
 

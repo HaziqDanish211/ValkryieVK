@@ -107,6 +107,12 @@ if ! readelf -Ws "$ICD" | awk '$5 == "GLOBAL" && $7 != "UND" && $8 == "vk_icdGet
   exit 1
 fi
 
+# Guard against shipping an ICD whose KBase discovery was compiled out.
+if ! grep -aqF '/dev/mali%u' "$ICD"; then
+  echo "Android ICD has no /dev/mali discovery code; check HAVE_PAN_KMOD_KBASE." >&2
+  exit 1
+fi
+
 mkdir -p "$ARTIFACT_DIR"
 cp "$ICD" "$ICD_JSON" "$ROOT/scripts/g57-vulkan-enumerate.c" "$ARTIFACT_DIR/"
 cp "$LIBDRM" "$ARTIFACT_DIR/libdrm.so"

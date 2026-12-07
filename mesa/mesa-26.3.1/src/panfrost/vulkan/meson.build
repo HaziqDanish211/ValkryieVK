@@ -72,6 +72,13 @@ panvk_deps = []
 panvk_flags = []
 panvk_per_arch_libs = []
 
+# The PanVK sources have their own kbase guards (device discovery and
+# kbase_kmod_is_device()). The define set in lib/kmod/meson.build only reaches
+# the kmod library, so it must be set here too.
+if get_option('panfrost-kbase')
+  panvk_flags += '-DHAVE_PAN_KMOD_KBASE'
+endif
+
 bifrost_archs = [6, 7]
 bifrost_inc_dir = ['bifrost']
 bifrost_files = [
