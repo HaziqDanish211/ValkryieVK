@@ -1,0 +1,45 @@
+{
+  "profile": "g57-v9-jm-infinix-note-40-x6853",
+  "device": {
+    "manufacturer": "Infinix",
+    "model": "Note 40 4G",
+    "modelNumber": "X6853"
+  },
+  "soc": {
+    "reportedName": "MediaTek Helio G99",
+    "modelNumber": "MT6789"
+  },
+  "gpu": {
+    "model": "Mali-G57",
+    "variant": "MC2",
+    "architecture": 9,
+    "gpuIdReported": "0x9093",
+    "gpuIdRevisionBitsProvided": false
+  },
+  "kernel": {
+    "interface": "mali_kbase",
+    "frontend": "JM",
+    "driverVersionReported": "r54p1",
+    "uapiReported": "11.46",
+    "release": "6.12.38-android16"
+  },
+  "android": {
+    "version": null,
+    "apiLevel": null,
+    "kernelReleaseSuffixReported": "android16",
+    "userspace": "Android; exact Android release and loader/userspace setup not fully specified",
+    "wsi": null
+  },
+  "evidence": {
+    "level": "source-reported",
+    "source": "https://github.com/Noysz/panvk-g99-jm/tree/7f28e47db6e50215fbe2935cecaf048f23d6dbfb",
+    "reportedStatus": "The project describes experimental v9/JM testing and explicitly makes no Vulkan conformance claim.",
+    "independentlyVerifiedByValkyrieVK": false
+  },
+  "unknowns": [
+    "Complete GPU ID including all revision fields",
+    "Exact firmware and vendor userspace dependencies",
+    "Surface/WSI setup for each reported test",
+    "Repeatability across units and OTA versions"
+  ]
+}

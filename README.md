@@ -231,11 +231,10 @@ not a compatibility claim.
 These projects and resources were supplied as research references for the
 Mali/PanVK/Mesa work. They are **not all ValkyrieVK dependencies**, and listing
 them does not imply endorsement, affiliation, or upstream support.
-For Phases 0–1, Mesa upstream is the clean baseline; Zenithblue, Noysz, and
-Apexspan are comparison references only. No third-party driver code has been
-copied or combined; the official Mesa source snapshot is vendored separately
-in [mesa/](mesa/). See the
-[research and baseline record](docs/phase-0-1-research-and-baseline.md).
+The official Mesa source snapshot is in [mesa/](mesa/). ValkyrieVK includes
+selected adaptations from license-reviewed references; source pins and
+attribution are recorded in the
+[research and compatibility records](docs/phase-0-1-research-and-baseline.md).
 
 <details>
 <summary><strong>Mesa, PanVK, and Mali driver projects</strong></summary>

@@ -1,0 +1,39 @@
+{
+  "profile": "g57-v9-jm-mt6835-dimensity-6300-candidate",
+  "device": null,
+  "soc": {
+    "reportedName": "MediaTek Dimensity 6300",
+    "modelNumber": "MT6835"
+  },
+  "gpu": {
+    "model": "Mali-G57",
+    "variant": "MC2",
+    "architecture": 9,
+    "gpuIdReported": "0x90930010"
+  },
+  "kernel": {
+    "interface": "mali_kbase",
+    "frontend": "JM",
+    "uapiReported": "11.38 / 11.46",
+    "release": null
+  },
+  "android": {
+    "version": null,
+    "apiLevel": null,
+    "userspaceReported": "Android/Termux",
+    "wsiReported": "Termux:X11; user-buffer import and MIT-SHM are described by the source"
+  },
+  "evidence": {
+    "level": "source-reported",
+    "source": "https://github.com/apexspan-svg/mesa-panvk-mali-g57/tree/24db5f50a3a34dfff1cec5034b811a1f3e07350f",
+    "reportedStatus": "Experimental G57 MC2 work and workloads are reported, but the cited README does not identify a specific handset or kernel for this candidate.",
+    "independentlyVerifiedByValkyrieVK": false
+  },
+  "unknowns": [
+    "Exact device model",
+    "Exact kernel release and UAPI used for each run",
+    "Android release and API level",
+    "Firmware/vendor component requirements",
+    "Whether the device is distinct from other MT6835 profiles"
+  ]
+}
