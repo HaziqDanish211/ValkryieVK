@@ -1,0 +1,21 @@
+[options]
+buildtype = release
+platforms = android
+android-stub = true
+gallium-drivers = 
+vulkan-drivers = panfrost
+mesa-clc = system
+precomp-compiler = system
+gbm = disabled
+glx = disabled
+egl = disabled
+gles1 = disabled
+gles2 = disabled
+opengl = false
+libunwind = disabled
+zstd = disabled
+cpp_link_args = -static-libstdc++
+
+[properties]
+cross_file = ['/tmp/valkyrievk-phase1-upstream-android-aarch64.ini']
+

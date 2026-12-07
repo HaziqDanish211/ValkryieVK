@@ -1,0 +1,12 @@
+[options]
+vulkan-drivers = panfrost
+gallium-drivers = panfrost
+platforms = 
+opengl = false
+glx = disabled
+egl = disabled
+gles1 = disabled
+gles2 = disabled
+
+[properties]
+

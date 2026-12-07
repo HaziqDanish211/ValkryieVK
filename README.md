@@ -20,7 +20,9 @@
 > **Project status:** ValkyrieVK is an early-stage source and integration project.
 > Mali G57 support, Mesa 26 compatibility, Vulkan conformance, emulator support,
 > and performance have **not** yet been established by this repository. No
-> ready-to-install driver builds are currently provided here.
+> ready-to-install ValkyrieVK driver builds are provided here. Third-party
+> release files under `mesa/releases/` are reference artifacts only and have
+> not been tested or endorsed by ValkyrieVK.
 
 ## The vision
 
@@ -62,16 +64,16 @@ ones. This is a plan, not a claim that any phase is already complete.
 
 ### Phase 0 — Scope, source review, and project foundations
 
-- [ ] **0.1 — Inventory and classify references:** identify relevant G57,
+- [x] **0.1 — Inventory and classify references:** identify relevant G57,
   PanVK, Mesa 26, Android, and emulator work; label sources, forks, device
   ports, releases, and documentation.
-- [ ] **0.2 — Record revisions and provenance:** note commit IDs or release
+- [x] **0.2 — Record revisions and provenance:** note commit IDs or release
   tags, licenses, copyright notices, and attribution requirements.
-- [ ] **0.3 — Verify claims:** distinguish demonstrated features from
+- [x] **0.3 — Verify claims:** distinguish demonstrated features from
   maintainer reports and unverified assumptions.
-- [ ] **0.4 — Define support scope:** set Mali-G57 as the initial target and
+- [x] **0.4 — Define support scope:** set Mali-G57 as the initial target and
   document excluded GPUs and configurations.
-- [ ] **0.5 — Set contribution expectations:** request source references,
+- [x] **0.5 — Set contribution expectations:** request source references,
   build results, and test evidence for compatibility changes.
 
 **Exit gate:** source origins and licenses are understood; no unreviewed
@@ -79,37 +81,49 @@ third-party code is copied into the project.
 
 ### Phase 1 — Establish a reproducible Mesa 26 baseline
 
-- [ ] **1.1 — Pin Mesa 26.x:** select a source revision and document the
+- [x] **1.1 — Pin Mesa 26.x:** select a source revision and document the
   host/target architecture, Android API level, and intended userspace.
-- [ ] **1.2 — Record the toolchain:** list compiler, build system, dependencies,
+- [x] **1.2 — Record the toolchain:** list compiler, build system, dependencies,
   and relevant configuration options.
-- [ ] **1.3 — Build the unmodified baseline:** follow Mesa's documented process
+- [x] **1.3 — Build the unmodified baseline:** follow Mesa's documented process
   before applying ValkyrieVK changes.
-- [ ] **1.4 — Reproduce from a clean checkout:** verify no local untracked
+- [x] **1.4 — Reproduce from a clean checkout:** verify no local untracked
   files or undocumented steps are required.
-- [ ] **1.5 — Save baseline evidence:** record configuration, build output,
+- [x] **1.5 — Save baseline evidence:** record configuration, build output,
   generated artifacts, and existing PanVK limitations.
 
 **Exit gate:** a clean checkout can be built using documented steps, and the
 unmodified baseline's behavior is recorded.
 
+The pinned source, toolchain, build configurations, artifact hashes, and
+limitations are recorded in
+[the Phase 0–2 research and integration plan](docs/phase-0-2-research-and-integration-plan.md).
+This is compile evidence only; it does not establish G57 runtime support.
+The clean upstream source, pinned project snapshots, release artifacts, and
+recorded baseline build directories are organized under [mesa/](mesa/).
+
 ### Phase 2 — Build a universal-first device model
 
-- [ ] **2.1 — List candidate G57 devices:** use public documentation and
+- [x] **2.1 — List candidate G57 devices:** use public documentation and
   open-source device repositories.
-- [ ] **2.2 — Record hardware and kernel details:** capture model, SoC, GPU
+- [x] **2.2 — Record hardware and kernel details:** capture model, SoC, GPU
   variant, kernel version, graphics interfaces, and known downstream patches.
-- [ ] **2.3 — Record Android and firmware requirements:** note userspace,
+- [x] **2.3 — Record Android and firmware requirements:** note userspace,
   loader assumptions, vendor components, and redistribution limits where known.
-- [ ] **2.4 — Compare device repositories:** identify reusable shared changes,
+- [x] **2.4 — Compare device repositories:** identify reusable shared changes,
   device-specific quirks, and code that cannot be reused.
-- [ ] **2.5 — Define profiles and test coverage:** keep device quirks optional
+- [x] **2.5 — Define profiles and test coverage:** keep device quirks optional
   and select devices with meaningfully different software stacks.
-- [ ] **2.6 — Track evidence per device:** distinguish researched,
+- [x] **2.6 — Track evidence per device:** distinguish researched,
   build-tested, initialization-tested, and workload-tested results.
 
 **Exit gate:** the initial compatibility matrix and the boundary between common
 code and device-specific adaptations are documented.
+
+The initial matrix and the decision on which sources may be compared or reused
+are recorded in
+[the Phase 0–2 research and integration plan](docs/phase-0-2-research-and-integration-plan.md).
+Device runtime and Vulkan conformance remain unverified.
 
 ### Phase 3 — Integrate Mali-G57 support incrementally
 
@@ -248,8 +262,9 @@ repository for its contributors, license, and attribution requirements.
 
 This repository's [MIT license](LICENSE) applies to ValkyrieVK-authored
 materials only. It does **not** relicense Mesa or any third-party source code.
-Any code brought in from another project must retain its applicable copyright
-notices and license terms.
+The [Mesa source and reference snapshots](mesa/README.md) retain their
+applicable upstream copyright notices, licenses, and attribution records.
+Any code reused from another project must retain those terms as well.
 
 ---
 

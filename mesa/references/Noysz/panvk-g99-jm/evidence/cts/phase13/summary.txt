@@ -1,0 +1,43 @@
+Phase 13 step 1: asynchronous kbase JM submission (patch 0068), 2026-10-07
+
+AIO-Graphics-Test v2, DXVK 2.3.1, --bench 30 uncapped, DXVK_HUD on,
+3 rounds interleaved (aio_ab/ab10.sh). Avg FPS per round, median:
+  scene       drv17 (0.0.9)        drv18 (0068)            drv18 PANVK_KBASE_SYNC_SUBMIT=1
+  Showcase    23.3 21.9 21.5 = 21.9  30.2 30.4 33.2 = 30.4 (+39%)  23.6 22.3 19.6 = 22.3
+  Draw 1024   47.7 48.9 50.1 = 48.9  104.9 91.9 79.4 = 91.9 (+88%) 32.6 46.5 43.7 = 43.7
+PANVK_KBASE_PROF (aio_ab/prof): async GPU busy 95-98 % of wall time, 3-10 %
+inside vkQueueSubmit; sync path 78-88 % of wall time blocked inside
+vkQueueSubmit. DXVK HUD "GPU" (aio_ab/hud): 2-3 % on the sync path (the
+dxvk-queue thread finds every fence already signaled because the submit
+blocked, so DXVK counts the time as idle), 100 % on the async path.
+drv18 Draw 1024 drops per round (105 -> 92 -> 79), not explained yet
+(thermal suspected, not verified).
+
+CTS regression rA10 vs rX9 (rA10/): 30 groups, 7127 cases, lost 0, gain 3
+(tessellation.misc_draw.tess_factor_barrier_bug Timeout -> Pass in tess,
+tessfull, vpst). Run on build9 with the async submit, before the WSI
+present-thread change and the extra profile counters were added.
+sync3x/: simple_draw, synchronization.basic, sync_fd, event groups 3x
+(a10, a10b, a10c; a10b/a10c include the WSI change), equal to rX9.
+
+Added later (all on the device):
+  async_test/      tests/graphics/async_submit_test.c 3x PASS, control
+                   PANVK_KBASE_SYNC_SUBMIT=1 FAIL (fence already signaled).
+  wsi_cube/        build-x11 (0068): FIFO, IMMEDIATE, FIFO with
+                   PANVK_KBASE_WSI_SYNC_PRESENT=1, resize every 40 frames,
+                   3x: 240/240 frames, bad_frames=0, screen_bad=0.
+  drv18/           Android build: dxvk_probe FL 11_1 on 1.10.3, 1.11.1-sarek,
+                   1.12.1-sarek, 2.3.1 (D3D9 OK on 1.x), also with
+                   PANVK_KBASE_SYNC_SUBMIT=1; launcher 168 extensions;
+                   d3d11_tri 4/4 PASS; AIO GS Exploder + Tessellation ALIVE
+                   and rendering like 0.0.9.
+                   Note: build-android has platforms=android only, so the
+                   wsi_common_x11.c part of 0068 is not in the Winlator
+                   build; the Winlator gain is the async submission alone.
+  depth_clamp/     326 depth clip/clamp cases (checked for a Tomb Raider fog
+                   report): 263 P / 0 F; control DEPTH_CULL_ALWAYS 85 F.
+  version_ab/      0.0.7 / 0.0.8 / 0.0.9 release zips, AIO 2 rounds:
+                   Showcase 23.0 / 23.2 / 23.2, Draw 1024 43.0 / 44.0 / 44.4
+                   (no slowdown between those versions).
+  knob_values/     patch 0069: switch values unset/0/false/off = off,
+                   1/yes = on (async test + two CTS controls).

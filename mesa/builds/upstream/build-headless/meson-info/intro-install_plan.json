@@ -1,0 +1,31 @@
+{
+  "targets": {
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/build-headless/src/panfrost/vulkan/libvulkan_panfrost.so": {
+      "destination": "{libdir_shared}/libvulkan_panfrost.so",
+      "tag": "runtime",
+      "subproject": null
+    },
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/build-headless/src/panfrost/vulkan/panfrost_icd.x86_64.json": {
+      "destination": "{datadir}/vulkan/icd.d/panfrost_icd.x86_64.json",
+      "tag": "runtime",
+      "subproject": null
+    }
+  },
+  "data": {
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/util/00-mesa-defaults.conf": {
+      "destination": "{datadir}/drirc.d/00-mesa-defaults.conf",
+      "tag": "runtime",
+      "subproject": null
+    },
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/vulkan/00-panvk-defaults.conf": {
+      "destination": "{datadir}/drirc.d/00-panvk-defaults.conf",
+      "tag": "runtime",
+      "subproject": null
+    },
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/gallium/drivers/panfrost/00-panfrost-defaults.conf": {
+      "destination": "{datadir}/drirc.d/00-panfrost-defaults.conf",
+      "tag": "runtime",
+      "subproject": null
+    }
+  }
+}

@@ -1,0 +1,17 @@
+14:34:45 start model=SM-X920
+14:34:45 cleanup rc=0
+14:37:33 probe drv=driverInfo=Mesa 26.3.0-devel (git-e1d5a21c4a, p0171, 2026-10-30) pass=40 fail=1 lost=0 done=1
+14:38:21 panplay install Success
+14:43:06 s3 rc=0
+14:51:14 s8 TIMEOUT 480s, force-stop
+14:51:14 s8 rc=124
+14:53:16 s5 rc=0
+14:55:19 s6 rc=0
+14:55:19 cleanup rc=0
+14:55:19 DONE
+15:04:40 extension start model=SM-X920
+15:05:37 tess 122f: 0 FAILED in autorun, 0 in logcat; RESULT tess_perf PASS
+15:11:18 tess 116: 0 FAILED in autorun, 0 in logcat; 
+15:11:43 device gone during the panprobe-116c install (adb: device 'localhost:35395' not found); tess 116, cached cube A/B, gears cached, s8 D3D9 not run; no files pushed in this extension (PanProbe autorun.txt only)
+15:13:40 reconnect start model=SM-X920
+15:17:10 cube A/B cached done

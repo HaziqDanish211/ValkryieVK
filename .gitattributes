@@ -1,0 +1,2 @@
+mesa/builds/upstream/build-headless/src/panfrost/vulkan/libvulkan_panfrost.so filter=lfs diff=lfs merge=lfs -text
+mesa/releases/zenithblue-oss/panvk-kbase-v26.3.1/PanPlay-v1.3.1.apk filter=lfs diff=lfs merge=lfs -text

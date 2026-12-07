@@ -1,0 +1,7 @@
+{
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/build-headless/src/panfrost/vulkan/libvulkan_panfrost.so": "/usr/local/lib/x86_64-linux-gnu/libvulkan_panfrost.so",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/build-headless/src/panfrost/vulkan/panfrost_icd.x86_64.json": "/usr/local/share/vulkan/icd.d/panfrost_icd.x86_64.json",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/util/00-mesa-defaults.conf": "/usr/local/share/drirc.d/00-mesa-defaults.conf",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/panfrost/vulkan/00-panvk-defaults.conf": "/usr/local/share/drirc.d/00-panvk-defaults.conf",
+  "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/src/gallium/drivers/panfrost/00-panfrost-defaults.conf": "/usr/local/share/drirc.d/00-panfrost-defaults.conf"
+}

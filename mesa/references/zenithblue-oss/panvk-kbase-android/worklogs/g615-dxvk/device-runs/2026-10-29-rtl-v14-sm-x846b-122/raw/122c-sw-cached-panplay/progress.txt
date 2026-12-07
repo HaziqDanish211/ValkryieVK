@@ -1,0 +1,41 @@
+23:41:21 health-ok
+23:41:23 install-play
+23:48:04 install-play-ok
+23:48:05 gameloop-json-pushed
+23:48:05 start s3
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+23:50:48 s3 dir=20261030-011806-s3 t=150
+23:51:04 s3 pulled
+23:51:04 start s8
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+23:56:39 s8 dir=20261030-012104-s8 t=310
+23:57:22 s8 pulled
+23:57:22 start s5
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+23:58:14 s5 dir=20261030-012722-s5 t=30
+23:58:24 s5 pulled
+23:58:25 start s9
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+00:00:24 s9 dir=20261030-012825-s9 t=110
+00:00:40 s9 pulled
+00:00:41 start s1
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+00:01:33 s1 dir=20261030-013041-s1 t=40
+00:01:43 s1 pulled
+00:01:43 start s2
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+00:02:37 s2 dir=20261030-013143-s2 t=40
+00:02:47 s2 pulled
+00:02:48 start s4
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+00:06:30 s4 dir=20261030-013248-s4 t=200
+00:06:58 s4 pulled
+00:06:58 start s6
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+00:07:55 s6 dir=20261030-013658-s6 t=50
+00:08:05 s6 pulled
+00:08:06 start s7
+Starting: Intent { act=com.google.intent.action.TEST_LOOP cmp=dev.zenithblue.panvklauncher/.MainActivity (has extras) }
+00:12:54 s7 dir=20261030-013806-s7 t=270
+00:13:27 s7 pulled
+00:13:27 ALLDONE

@@ -1,0 +1,43 @@
+{
+  "targets": {
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/subprojects/expat-2.5.0/libexpat.so": {
+      "destination": "{libdir_shared}/libexpat.so",
+      "tag": "runtime",
+      "subproject": "expat"
+    },
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/vulkan/libvulkan_panfrost.so": {
+      "destination": "{libdir_shared}/libvulkan_panfrost.so",
+      "tag": "runtime",
+      "subproject": null
+    },
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/src/panfrost/vulkan/panfrost_icd.aarch64.json": {
+      "destination": "{datadir}/vulkan/icd.d/panfrost_icd.aarch64.json",
+      "tag": "runtime",
+      "subproject": null
+    }
+  },
+  "data": {
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/meson-private/expat.pc": {
+      "destination": "{libdir}/pkgconfig/expat.pc",
+      "tag": "devel",
+      "subproject": "expat"
+    }
+  },
+  "headers": {
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/subprojects/expat-2.5.0/lib/expat.h": {
+      "destination": "{includedir}/expat.h",
+      "tag": "devel",
+      "subproject": "expat"
+    },
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/mesa-26.3.1/subprojects/expat-2.5.0/lib/expat_external.h": {
+      "destination": "{includedir}/expat_external.h",
+      "tag": "devel",
+      "subproject": "expat"
+    },
+    "/tmp/valkyrievk-phase1-mesa-26.3.1/build-android-api35/subprojects/expat-2.5.0/expat_config.h": {
+      "destination": "{includedir}/expat_config.h",
+      "tag": "devel",
+      "subproject": "expat"
+    }
+  }
+}

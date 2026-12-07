@@ -1,0 +1,9 @@
+prefix=/usr/local
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: expat
+Description: mesa: expat
+Version: 2.5.0
+Libs: -L${libdir} -lexpat
+Cflags: -I${includedir}
