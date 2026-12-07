@@ -1,0 +1,129 @@
+{
+  "matrix": "phase4-g57-validation",
+  "recordDate": "2026-12-07",
+  "evidencePolicy": "ValkyrieVK software/build/loader evidence is recorded separately from hardware runtime. Open-source reports remain source-reported unless independently reproduced; hardware testing is optional and never inferred from builds.",
+  "rows": [
+    {
+      "profile": "g57-v9-jm-lenovo-tb336fu",
+      "evidenceLevel": "source-profiled",
+      "device": "Lenovo TB336FU",
+      "gpuId": "0x90930010",
+      "soC": "MediaTek MT6835",
+      "kbase": {
+        "uapi": "11.0",
+        "kernelRelease": null
+      },
+      "android": {
+        "release": null,
+        "apiLevel": null,
+        "userspace": null,
+        "wsi": null
+      },
+      "artifact": null,
+      "artifacts": [],
+      "tests": {
+        "initialization": "not-tested",
+        "workload": "not-tested",
+        "lifecycle": "not-tested",
+        "cts": "not-tested",
+        "performance": "not-tested"
+      },
+      "evidenceSession": null,
+      "failureCategory": null,
+      "independentlyReproduced": false
+    },
+    {
+      "profile": "g57-v9-jm-infinix-note-40-x6853",
+      "evidenceLevel": "source-reported",
+      "device": "Infinix Note 40 4G X6853",
+      "gpuId": "0x9093 incomplete",
+      "soC": "MediaTek MT6789 / Helio G99",
+      "kbase": {
+        "uapi": "11.46",
+        "kernelRelease": "6.12.38-android16"
+      },
+      "android": {
+        "release": null,
+        "apiLevel": null,
+        "userspace": "reported Android; exact setup not independently specified",
+        "wsi": null
+      },
+      "artifact": null,
+      "artifacts": [],
+      "tests": {
+        "initialization": "not-tested",
+        "workload": "not-tested",
+        "lifecycle": "not-tested",
+        "cts": "not-tested",
+        "performance": "not-tested"
+      },
+      "evidenceSession": null,
+      "failureCategory": null,
+      "independentlyReproduced": false
+    },
+    {
+      "profile": "g57-v9-jm-samsung-sm-a076b-candidate",
+      "evidenceLevel": "user-captured-oem-vulkan-enumeration",
+      "device": "Samsung SM-A076B",
+      "gpu": {
+        "systemReportedVendor": "Mali",
+        "model": "Mali-G57 MC2",
+        "variant": "MC2",
+        "gpuId": "0x90930010",
+        "gpuIdConfirmed": true,
+        "vendorId": "0x13b5"
+      },
+      "soC": "MediaTek MT6835",
+      "kbase": {
+        "deviceNode": "/dev/mali0",
+        "permissionsReported": "crw-rw-rw- system graphics",
+        "uapi": null,
+        "kernelRelease": "6.18.21-android17-5-pe204580-abogkiA076BXXU5CZJ5-4k",
+        "jmConfirmed": false
+      },
+      "android": {
+        "release": "17",
+        "apiLevel": 37,
+        "userspace": "Termux on Android",
+        "selinuxContext": "u:r:untrusted_app_27:s0:c15,c258,c512,c768",
+        "wsi": null
+      },
+      "oemVulkan": {
+        "enumeration": "passed in Vulkan Hardware Capability Viewer",
+        "apiVersion": "1.4.343",
+        "driverVersion": "56.0.0",
+        "deviceType": "INTEGRATED_GPU",
+        "displayName": "samsung SM-A076B"
+      },
+      "artifact": {
+        "path": "artifacts/g57-android-api35/libvulkan_panfrost.so",
+        "sha256": "7e71d3a6650e48b33ff7f68b090e4501448b7974ec1b18a39851e3291e87b35e",
+        "target": "ELF64 AArch64 Android API 35",
+        "sourceRevision": "d260b546f0c9b70eb0b6c80ffd4417f164d3975a",
+        "kbaseBackend": true,
+        "buildStatus": "compiled; corrected ICD entrypoint export; Termux loader accepted ICD and created instance"
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/g57-android-api35/libvulkan_panfrost.so",
+          "sha256": "7e71d3a6650e48b33ff7f68b090e4501448b7974ec1b18a39851e3291e87b35e"
+        }
+      ],
+      "tests": {
+        "inventory": "user-captured",
+        "oemVulkanEnumeration": "passed",
+        "valkyrieVkArtifactBuild": "passed",
+        "valkyrieVkInitialization": "ICD accepted and vkCreateInstance succeeded; vkEnumeratePhysicalDevices returned VK_ERROR_INITIALIZATION_FAILED (-3), no GPU enumerated",
+        "initialization": "loader and instance passed; physical-device enumeration failed",
+        "workload": "not-tested",
+        "lifecycle": "not-tested",
+        "cts": "not-tested",
+        "performance": "not-tested"
+      },
+      "toolingIssue": "Termux vulkaninfo previously failed on an unresolved libc++ symbol. The ValkyrieVK loader debug run confirmed that the corrected ICD was accepted and vkCreateInstance succeeded, but physical-device enumeration returned VK_ERROR_INITIALIZATION_FAILED (-3). /dev/mali0 exists with rw-rw-rw- mode bits, while the Termux process is in SELinux domain u:r:untrusted_app_27:s0:c15,c258,c512,c768. SELinux access denial is possible but not confirmed. Further device testing is optional and has been stopped.",
+      "evidenceSession": "User-provided Termux and Vulkan Hardware Capability Viewer outputs, 2026-12-07",
+      "failureCategory": "physical-device enumeration; cause unknown (SELinux access restriction possible)",
+      "independentlyReproduced": false
+    }
+  ]
+}

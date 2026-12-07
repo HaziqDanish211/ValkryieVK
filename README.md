@@ -168,43 +168,54 @@ is not a ready-to-install driver. Physical-device validation remains open in
 Phase 4. Evidence and source provenance are recorded in the
 [Phase 2–3 compatibility record](docs/phase-2-3-g57-compatibility.md).
 
-### Phase 4 — Validate correctness and stability on devices
+### Phase 4 — Validate software integration and open-source compatibility
 
-- [ ] **4.1 — Prepare safe testing and rollback:** document recovery steps
-  before replacing or testing a system driver.
-- [ ] **4.2 — Verify discovery and initialization:** confirm the intended
-  driver is selected and Vulkan initializes; capture diagnostics.
-- [ ] **4.3 — Run functional tests and workloads:** exercise supported features
-  with repeatable tests and record failures and device details.
-- [ ] **4.4 — Repeat stability and lifecycle tests:** rerun after clean starts
-  and longer sessions; test recovery where practical.
-- [ ] **4.5 — Compare distinct devices:** test different kernel/userspace
-  stacks and maintain a device/build/test matrix.
-- [ ] **4.6 — Triage regressions:** classify driver, profile, kernel, firmware,
-  userspace, or test-environment causes.
-- [ ] **4.7 — Measure performance only after correctness:** use comparable
-  conditions and do not trade stability for benchmark results.
+- [x] **4.1 — Define safe boundaries:** keep the experimental ICD process-local;
+  no system-driver replacement or root access.
+- [x] **4.2 — Verify build and loader packaging:** build Android arm64, check
+  the ICD entrypoint export, manifest, dependencies, and bundle contents.
+- [ ] **4.3 — Add reproducible software checks:** validate build configuration,
+  source integration, packaging, and regression-sensitive code paths locally.
+- [ ] **4.4 — Compare open-source implementations:** use the pinned PanVK/Mesa
+  references in this README and the compatibility records; preserve licenses
+  and distinguish upstream reports from ValkyrieVK test results.
+- [ ] **4.5 — Triage software failures:** classify build, loader, API, and
+  source-compatibility issues without requiring a phone.
 
-**Exit gate:** results are repeatable on multiple devices, critical issues are
-resolved or clearly documented, and no unsupported device is presented as
-validated.
+Hardware workload, lifecycle, cross-device, and performance testing are
+**optional follow-up work**, not blockers for these software checks. Emulator
+or upstream-project results must not be presented as proof that this PanVK
+build works on a Mali GPU.
 
-### Phase 5 — Evaluate emulator integration
+**Current evidence:** the corrected Android ICD is built and its loader
+entrypoint is exported, and an importer-format ZIP is available at
+[`artifacts/ValkyrieVK-G57-PanVK-Android-driver.zip`](artifacts/ValkyrieVK-G57-PanVK-Android-driver.zip).
+The user's Termux loader accepted the ICD and created a Vulkan instance, but
+physical-device enumeration returned `VK_ERROR_INITIALIZATION_FAILED` (`-3`).
+The exact reason for GPU discovery failure is unconfirmed; no more device
+testing is required for the software-validation scope. ZIP import-format
+validation is not GPU runtime validation. This artifact remains experimental
+and is not a system-installable or release-ready driver. Details are recorded
+in [the Phase 4 validation record](docs/phase-4-device-validation.md) and
+[the G57 evidence matrix](profiles/g57/phase4-validation-matrix.json).
 
-- [ ] **5.1 — Select one feasible emulator:** choose a reference project and
-  document its graphics path and prerequisites.
-- [ ] **5.2 — Test on a validated driver/device setup:** separate driver
-  bring-up issues from emulator-specific issues.
-- [ ] **5.3 — Isolate emulator integration:** keep emulator-specific changes
-  out of the shared driver path.
-- [ ] **5.4 — Record repeatable results:** include startup, workload,
-  stability, settings, and known limitations.
-- [ ] **5.5 — Expand gradually:** add targets only when their setup and tests
-  can be reproduced.
+### Phase 5 — Evaluate open-source application integration
 
-**Exit gate:** the selected emulator works through a documented setup on a
-validated device; emulator compatibility is reported separately from driver
-bring-up.
+- [ ] **5.1 — Select a relevant reference project:** pin its exact source
+  revision, license, and documented graphics path.
+- [ ] **5.2 — Check driver selection mechanisms:** determine whether the
+  application supports an external Vulkan ICD or uses the Android stock
+  driver; do not assume a shader/pack import is a driver import.
+- [ ] **5.3 — Keep integration experiments isolated:** do not mix app-specific
+  changes into the shared PanVK driver path.
+- [ ] **5.4 — Run available source/build tests locally:** document clearly
+  which checks do not require GPU hardware.
+- [ ] **5.5 — Record runtime as optional evidence:** report app/device behavior
+  only when independently tested; otherwise label it unverified.
+
+**Exit gate:** source-level integration findings and reproducible software
+checks are documented. Hardware compatibility remains a separate, optional
+claim and is never inferred from another project's results.
 
 ### Phase 6 — Prepare releases and maintain compatibility
 
@@ -265,7 +276,7 @@ attribution are recorded in the
 </details>
 
 <details>
-<summary><strong>Emulator and compatibility research targets</strong></summary>
+<summary><strong>Emulator and Android compatibility research targets</strong></summary>
 
 These are projects to investigate as possible testing or integration contexts;
 they are not confirmed to work with ValkyrieVK.
@@ -273,8 +284,8 @@ they are not confirmed to work with ValkyrieVK.
 - [Lemon Project — GitHub](https://github.com/Ghael-V/Lemon-Project)
 - [Lemon Project — official repository](https://git.lemon-emu.org/Lemon/Lemon-Project)
 - [Sakura](https://github.com/911TOAST/Sakura)
-- [peanuts-native-mali](https://github.com/Elphari97/peanuts-native-mali)
-- [peanuts-native](https://github.com/igawa6/peanuts-native)
+- [MaliPeanutGPT (`peanuts-native-mali`)](https://github.com/Elphari97/peanuts-native-mali)
+- [Peanuts Native](https://github.com/igawa6/peanuts-native)
 - [nx2android](https://github.com/shirai91/nx2android)
 - [BananaNative](https://github.com/Raphix91/BananaNative)
 - [Hokkaido](https://github.com/pavelgajdo/Hokkaido)
@@ -282,6 +293,11 @@ they are not confirmed to work with ValkyrieVK.
 - [Vita3K-Plus](https://github.com/nckstwrt/Vita3K-Plus/)
 - [Winlator](https://github.com/brunodev85/winlator)
 - [WinlatorMali](https://github.com/GunaCharanTeja/WinlatorMali)
+
+Peanuts Native and MaliPeanutGPT provide a custom GPU-driver ZIP importer
+using a flat `meta.json` with `libraryName`; the shader/NUP “Import pack” is a
+separate feature. The Android driver artifact is packaged for that importer,
+but import compatibility does not prove Mali-G57 runtime compatibility.
 
 </details>
 

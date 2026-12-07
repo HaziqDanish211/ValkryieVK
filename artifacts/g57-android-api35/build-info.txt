@@ -1,0 +1,18 @@
+source_revision=d260b546f0c9b70eb0b6c80ffd4417f164d3975a
+mesa_source=mesa-26.3.1 with ValkyrieVK KBase JM integration
+android_api=35
+kbase_backend=true
+termux_icd_entrypoint_export=vk_icdGetInstanceProcAddr
+android_symbol_map_sha256=56581c39ef8b23a515c0ff7d3d85d1140101eb32943849061be0df1577a4cf60  /workspaces/ValkryieVK/mesa/mesa-26.3.1/src/vulkan/vulkan-android.sym
+android_symbols_file_sha256=89c9220e3f6ab9f4942bfeb2dc759b9d372f48dfd0576501a46d0dd40d1eb23a  /workspaces/ValkryieVK/mesa/mesa-26.3.1/src/vulkan/vulkan-icd-android-symbols.txt
+ndk_revision=30.0.16248370
+ndk_archive_sha1=5107f898313790e449e87eee2183d9a20602dee9
+meson_version=1.5.0
+ninja_version=1.11.1.git.kitware.jobserver-1
+elf=/workspaces/ValkryieVK/artifacts/g57-android-api35/libvulkan_panfrost.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=13797cdb9e33347987c5a62a977075f3b7cfadba, not stripped
+sha256=7e71d3a6650e48b33ff7f68b090e4501448b7974ec1b18a39851e3291e87b35e  /workspaces/ValkryieVK/artifacts/g57-android-api35/libvulkan_panfrost.so
+libcxx_sha256=7466ed097631a564ed6bff0b47768caa76bf03270d2047b5a65c03f497b824df  /workspaces/ValkryieVK/artifacts/g57-android-api35/libc++_shared.so
+libdrm_sha256=c0f63512e769f28c82587e27a4a8dc826303406a9815ed55c4e5441413b213fc  /workspaces/ValkryieVK/artifacts/g57-android-api35/libdrm.so
+termux_manifest=panfrost_icd.termux.json (relative library path)
+driver_zip_package_format=meta.json with libraryName
+driver_zip_sha256=005eac714a4fae404745aa43bd20f1b2491008e719f989540bc08e27bc6f8cb6  /workspaces/ValkryieVK/artifacts/ValkyrieVK-G57-PanVK-Android-driver.zip

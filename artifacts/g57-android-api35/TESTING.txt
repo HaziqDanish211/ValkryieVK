@@ -1,0 +1,41 @@
+ValkyrieVK experimental G57 Android artifact
+
+This is an experimental Android arm64/API 35 PanVK ICD with the optional
+KBase JM backend enabled. It is not a system driver or Vulkan-conformant.
+The Samsung SM-A076B loader accepted the ICD and created an instance, but
+physical-device enumeration failed; this ZIP is not a proven working driver.
+Do not root the device, replace the vendor ICD, or copy files into Android
+system/vendor partitions.
+
+## Emulator driver import
+
+`ValkyrieVK-G57-PanVK-Android-driver.zip` uses the flat `meta.json` plus
+`libraryName` format accepted by Peanuts Native and MaliPeanutGPT's custom
+GPU-driver import flow. Use the app's Settings > GPU driver > Install > Pick a
+zip. The app imports it into its private storage; do not extract it into
+Android system/vendor folders. The archive includes the ICD, `libdrm.so`,
+`libc++_shared.so`, and notices.
+
+Importing the ZIP only confirms package-format handling. It does not prove
+PanVK can access or initialize the Mali GPU on that Android build. The prior
+Termux run showed the ICD loading but no physical GPU enumeration; the exact
+cause remains unknown. Further on-device testing is optional.
+
+## Optional Termux diagnostic
+
+If a later user chooses to repeat a process-local diagnostic, install:
+
+  pkg install clang vulkan-headers vulkan-loader-generic libdrm
+
+The earlier run compiled this probe successfully. The loader environment was
+local to Termux and did not alter Android's system Vulkan driver:
+
+  LD_LIBRARY_PATH="$PWD:$PREFIX/lib" VK_DRIVER_FILES="$PWD/panfrost_icd.termux.json" ./g57-vulkan-enumerate
+
+This probe creates a Vulkan instance and attempts physical-device enumeration;
+it does not submit a graphics or compute workload. KBase initialization is
+experimental. If it hangs, the phone freezes, or a kernel fault occurs, stop
+and do not retry.
+
+Artifact SHA-256 is recorded in build-info.txt. The stock Android Vulkan
+Hardware Capability Viewer uses the OEM driver and does not test this ICD.

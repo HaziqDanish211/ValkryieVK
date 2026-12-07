@@ -1,0 +1,6 @@
+{
+  "name": "ValkyrieVK PanVK G57",
+  "driverVersion": "Mesa 26.3.1 KBase experimental",
+  "vendor": "ARM",
+  "libraryName": "libvulkan_panfrost.so"
+}

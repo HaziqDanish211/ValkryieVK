@@ -1,0 +1,24 @@
+Third-party notices for this experimental test artifact
+
+Mesa 26.3.1:
+  Source: mesa/mesa-26.3.1
+  Preserve the per-file copyright and SPDX notices in the source.
+  The Vulkan PanVK files and this KBase integration include MIT-licensed
+  files; see the included MIT license text.
+
+Linux KBase userspace interface:
+  The included KBase UAPI header retains its original
+  GPL-2.0 WITH Linux-syscall-note SPDX identifier.
+  See the included GPL-2.0-only text and Linux-Syscall-Note exception.
+
+libdrm:
+  Version 2.4.133, obtained through the pinned Mesa Meson wrap.
+  The shared library is included in the emulator-import ZIP to satisfy the
+  ICD's runtime dependency. libdrm is MIT-licensed; see the included MIT
+  license text. Source files retain their file-level license notices.
+
+Android NDK:
+  The NDK r30 libc++_shared.so runtime is included to match the build
+  toolchain. See the included ANDROID-NDK-LLVM-NOTICE.
+
+This bundle is for local experimental testing only. It is not a release build.
