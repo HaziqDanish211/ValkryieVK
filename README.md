@@ -10,6 +10,8 @@
 [![GPU target](https://img.shields.io/badge/GPU-Mali--G57-00a884?style=for-the-badge)](https://developer.arm.com/Processors/Mali-G57)
 [![Driver](https://img.shields.io/badge/Driver-PanVK-3b82f6?style=for-the-badge)](https://docs.mesa3d.org/drivers/panvk.html)
 [![Status](https://img.shields.io/badge/status-early%20stage-orange?style=for-the-badge)](#roadmap)
+[![Like & support me](https://img.shields.io/badge/Like%20%26%20support%20me-Sociabuzz-ff5c8d?style=for-the-badge)](https://sociabuzz.com/ziqu/tribe)
+[![Join our Discord](https://img.shields.io/badge/Join%20our-Discord-5865F2?style=for-the-badge)](https://discord.gg/WbmDMj5thf)
 
 *An independent rebrand and development effort originating from ZyqDriversMali.*
 
