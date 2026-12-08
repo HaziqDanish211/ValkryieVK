@@ -1,0 +1,15 @@
+Target: Android arm64-v8a, API 35
+Mesa source: mesa-26.3.1
+Mesa source commit: fec8830e9c94b1d67f3d8469467d5529fb2978cd
+Mesa source archive SHA-256: 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
+Android NDK: r30 (30.0.16248370)
+Android NDK Linux archive: android-ndk-r30-linux.zip
+Android NDK published SHA-1: 5107f898313790e449e87eee2183d9a20602dee9
+Meson: 1.5.0
+Ninja: 1.11.1 (PyPI package ninja 1.11.1.1)
+Host compiler: GCC 13.3.0
+Host LLVM/Clang: LLVM 18.1.3
+LLVM-SPIRV Translator: 18.1.8
+SPIRV-Tools: 2025.1~rc1
+glslang: 15.1.0
+Android baseline ICD SHA-256: 42a3965829aa27475f79f25569d539ef66c02b3c8635514772e9d76b0322a08c

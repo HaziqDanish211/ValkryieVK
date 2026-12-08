@@ -101,6 +101,9 @@ limitations are recorded in
 This is compile evidence only; it does not establish G57 runtime support.
 The clean upstream source, pinned project snapshots, release artifacts, and
 recorded baseline build directories are organized under [mesa/](mesa/).
+Reproduction scripts for the Android arm64/API 35 baseline are in
+[tools/mesa-android/](tools/mesa-android/); downloaded SDKs and generated build
+outputs stay local and are excluded from Git.
 
 ### Phase 2 — Build a universal-first device model
 
