@@ -1,0 +1,13 @@
+{
+  "id": "malisx2",
+  "priority": "secondary",
+  "package": "ValkyrieVK-MaliG57-MaliSX2",
+  "displayName": "ValkyrieVK Mali-G57 (MaliSX2 / PCSX2 Android)",
+  "targets": [
+    {"name": "MaliSX2 host emulators (ARMSX2 / PCSX2 Android)", "url": "https://github.com/bmdhacks/malisx2"}
+  ],
+  "loader": "adrenotools",
+  "driconf": {},
+  "status": "unverified",
+  "notes": "Packaging profile only. malisx2 itself is a separate kbase Vulkan implementation, not a ValkyrieVK dependency."
+}

@@ -64,73 +64,13 @@ ensure_gitignore_entry "logcat*.txt"
 ensure_gitignore_entry "dmesg*.txt"
 ensure_gitignore_entry "releases/*.zip"
 
-if [[ ! -f GEMINI.md ]]; then
-cat > GEMINI.md <<'EOF'
-# GEMINI.md
-
-## Peranan
-Anda ialah penyelidik, penganalisis log, dan penulis dokumen untuk ValkyrieVK.
-
-- DILARANG menyunting fail C/C++ dalam `mesa/`.
-- Utamakan kajian dan dokumentasi untuk Peanuts Native, Peanuts Native Mali, dan Nintendo Switch Emulator dahulu.
-- Emulator sekunder (Winlator, Vita3K, MaliSX2) hanya dikaji selepas keutamaan utama.
-- Fasa aktif dan pembahagian kerja hendaklah sentiasa dikawal melalui papan komunikasi.
-
-## Peraturan Kawalan Fasa
-Sentiasa rujuk bahagian `## FASA AKTIF HARI INI` di baris paling atas `HANDOFF.md`.
-Dilarang melompat ke fasa seterusnya tanpa arahan jelas pengguna.
-
-## Protokol Laporan & Kemas Kini README
-- Baca fail eksport teks/JSON atau tangkapan skrin `.png` dalam `logs/`.
-- Gunakan bukti tersebut untuk melengkapkan `docs/TEST_READINESS_REPORT.md`.
-- Selepas sesuatu subphase tugas Gemini atau tugas bersama selesai, tukar tanda `[-]` atau `[ ]` kepada `[x]` pada subphase itu dalam `README.md` dan `HANDOFF.md`.
-
-## Protokol Sambung Kerja
-Jika pengguna memaklumkan kuota Claude habis:
-1. Semak `git status` dan `git diff`.
-2. Kemas kini status terkini di `HANDOFF.md`.
-3. Teruskan tugasan dokumentasi dan analisis Gemini tanpa menyentuh C/C++ dalam `mesa/`.
-
-## Pembahagian Tugasan Phase 3–6
-- Phase 3.1 — Trace baseline & compare references — Gemini
-- Phase 3.2 — Create gap list (Peanuts Native, Peanuts Native Mali, Valhall Native & Nintendo Switch Emulator) — Gemini
-- Phase 3.3 — Separate common code from device & emulator profiles — Claude
-- Phase 3.4 — Implement focused changes — Claude
-- Phase 3.5 — Build & wrap Adrenotools `.zip`; Gemini menyediakan `scripts/package_drivers.sh` dan templat `meta.json`, Claude menyusun Mesa dan membaiki ralat
-- Phase 3.6 — Document gaps and workarounds — Gemini
-- Phase 4.1 — Prepare safe testing & per-app injection rollback — Claude
-- Phase 4.2 — Verify discovery & initialization via Tailscale ADB — Claude
-- Phase 4.3 — Run functional tests; tarik laporan dari `/sdcard/Download/logs/peanutsnatice-peanutsnativemali/` melalui Tailscale ADB — Claude
-- Phase 4.4 — Repeat stability tests via Tailscale ADB — Claude
-- Phase 4.5 — Compare distinct devices — Gemini
-- Phase 4.6 — Triage regressions; Gemini tapis log ke `HANDOFF.md`, Claude baiki C/C++ — BERSAMA
-- Phase 4.7 — Measure performance; Gemini analisis data, manusia pantau skrin & import driver — Gemini + Manusia
-- Phase 5.1 — Select feasible emulator (Nintendo Switch Emulator, Valhall Native, Peanuts Native & Peanuts Native Mali) — Claude
-- Phase 5.2 — Tailscale ADB test dengan `ValkyrieVK-MaliG57-Switch-Peanuts.zip`; Claude hantar `.zip` & pantau logcat, manusia import `.zip` — Claude + Manusia
-- Phase 5.3 — Isolate emulator integration — Claude
-- Phase 5.4 — Record repeatable results ke `docs/TEST_READINESS_REPORT.md` — Gemini
-- Phase 5.5 — Expand to Winlator, Vita3K, and MaliSX2 with separate `.zip` profiles — Claude + Gemini
-- Phase 6.1–6.3 — Build records, release notes & install guide setiap varian `.zip` — Gemini
-- Phase 6.4 — Rerun regression matrix via Tailscale ADB — Claude
-- Phase 6.5 — Triage reports & Mesa updates; Gemini tapis laporan/diff, Claude rebase kod — BERSAMA
-
-## Pemasangan/Profil `.zip`
-Keutamaan utama:
-- `ValkyrieVK-MaliG57-Switch-Peanuts.zip`
-
-Profil sekunder:
-- `ValkyrieVK-MaliG57-Winlator.zip`
-- `ValkyrieVK-MaliG57-Vita3K.zip`
-- `ValkyrieVK-MaliG57-MaliSX2.zip`
-EOF
-fi
-
 if [[ ! -f CLAUDE.md ]]; then
 cat > CLAUDE.md <<'EOF'
 # CLAUDE.md
 
 ## Peranan
-Anda ialah jurutera teras C/C++, penulis kompilasi Mesa, pembungkus `.zip` Adrenotools, dan pengendali Tailscale ADB untuk ValkyrieVK.
+Anda ialah satu-satunya ejen AI projek ValkyrieVK: jurutera teras C/C++, penyelidik, penganalisis log, penulis dokumentasi, pembina Mesa, pembungkus `.zip` Adrenotools, dan pengendali Tailscale ADB, tertakluk kepada polisi projek luaran.
+Claude mengendalikan semua tugasan projek yang dibenarkan, termasuk menulis patch di luar kawasan Mesa yang dilarang. Pengecualian G1–G3 mesti ditulis oleh manusia.
 
 Wajib baca `HANDOFF.md` dahulu sebelum bekerja untuk menjimatkan kuota token.
 Utamakan Peanuts Native, Peanuts Native Mali, Valhall Native, dan Nintendo Switch Emulator.
@@ -138,6 +78,13 @@ Utamakan Peanuts Native, Peanuts Native Mali, Valhall Native, dan Nintendo Switc
 ## Peraturan Kawalan Fasa
 Sentiasa rujuk bahagian `## FASA AKTIF HARI INI` di baris paling atas `HANDOFF.md`.
 Dilarang melompat ke fasa seterusnya tanpa arahan jelas pengguna.
+
+## Kekangan Polisi Mesa/Panfrost
+- Sebelum kerja Mesa, baca arahan `AGENTS.md`/`CLAUDE.md` dalam checkout yang aktif (termasuk `.work/mesa-valkyrie/` jika digunakan), `mesa/mesa-26.3.1/AGENTS.md`, dan `mesa/mesa-26.3.1/docs/drivers/panfrost.rst`; patuhi semua arahan yang terpakai.
+- Jangan mengubah atau menjana patch kod untuk `src/panfrost/` atau `src/gallium/drivers/panfrost/`. Polisi Panfrost meminta patch ditulis sendiri oleh manusia.
+- G1 (kbase backend), G2 (PanVK v9 JM), dan G3 (kbase sync provider) berada dalam kawasan terhad; manusia mesti menulis patch tersebut. Claude boleh menganalisis kod, menyediakan spesifikasi/kriteria penerimaan, membina, menyemak patch tulisan manusia, dan menguji.
+- Untuk perubahan Mesa di luar kawasan terhad, ikut semua arahan Mesa yang berkaitan, jangan hasilkan komen kod AI, dan rekodkan atribusi AI seperti yang diwajibkan oleh polisi Mesa.
+- Jangan hantar isu, komen, merge request, atau komunikasi kepada projek Mesa bagi pihak pengguna. Jika diminta menulis patch dalam kawasan terhad, terangkan kekangan ini dan bantu dengan analisis atau semakan sahaja.
 
 ## Protokol Pengambilan Laporan Peanuts Native via Tailscale ADB
 Setiap kali pengguna selesai menjalankan ujian Peanuts Native / Peanuts Native Mali:
@@ -155,27 +102,27 @@ Setelah satu subphase, kompilasi, atau ujian lulus:
 3. Simpan build dan bukti yang boleh diperiksa sebelum had kuota 5-jam.
 
 ## Pembahagian Tugasan Phase 3–6
-- Phase 3.1 — Trace baseline & compare references — Gemini
-- Phase 3.2 — Create gap list (Peanuts Native, Peanuts Native Mali, Valhall Native & Nintendo Switch Emulator) — Gemini
+- Phase 3.1 — Trace baseline & compare references — Claude
+- Phase 3.2 — Create gap list (Peanuts Native, Peanuts Native Mali, Valhall Native & Nintendo Switch Emulator) — Claude
 - Phase 3.3 — Separate common code from device & emulator profiles — Claude
-- Phase 3.4 — Implement focused changes — Claude
-- Phase 3.5 — Build & wrap Adrenotools `.zip`; Gemini membina skrip/templat, Claude compile Mesa — BERSAMA
-- Phase 3.6 — Document gaps and workarounds — Gemini
+- Phase 3.4 — Implement focused changes allowed by upstream policies; G1–G3 are human-authored — Claude
+- Phase 3.5 — Build & wrap Adrenotools `.zip`; Claude menyediakan skrip/templat, compile Mesa dan membaiki ralat tanpa mengubah kawasan Panfrost terhad — Claude
+- Phase 3.6 — Document gaps and workarounds — Claude
 - Phase 4.1 — Prepare safe testing & per-app injection rollback — Claude
 - Phase 4.2 — Verify discovery & initialization via Tailscale ADB — Claude
 - Phase 4.3 — Run functional tests dan tarik laporan Peanuts Native/Peanuts Mali via Tailscale ADB — Claude
 - Phase 4.4 — Repeat stability tests via Tailscale ADB — Claude
-- Phase 4.5 — Compare distinct devices — Gemini
-- Phase 4.6 — Gemini tapis log; Claude triage C/C++ — BERSAMA
-- Phase 4.7 — Gemini analisis data; manusia pantau skrin & import — Gemini + Manusia
+- Phase 4.5 — Compare distinct devices — Claude
+- Phase 4.6 — Triage logs, regressions, and C/C++ fixes — Claude
+- Phase 4.7 — Analyze performance data and document results — Claude
 - Phase 5.1 — Select feasible emulator — Claude
 - Phase 5.2 — Test memakai `ValkyrieVK-MaliG57-Switch-Peanuts.zip`; Claude hantar/pantau, manusia import — Claude + Manusia
 - Phase 5.3 — Isolate emulator integration — Claude
-- Phase 5.4 — Record repeatable results — Gemini
-- Phase 5.5 — Bina & uji profil Winlator, Vita3K, MaliSX2 — Claude + Gemini
-- Phase 6.1–6.3 — Build records, release notes & install guide — Gemini
+- Phase 5.4 — Record repeatable results — Claude
+- Phase 5.5 — Bina & uji profil Winlator, Vita3K, MaliSX2 — Claude
+- Phase 6.1–6.3 — Build records, release notes & install guide — Claude
 - Phase 6.4 — Rerun regression matrix via Tailscale ADB — Claude
-- Phase 6.5 — Gemini tapis laporan/diff; Claude rebase Mesa — BERSAMA
+- Phase 6.5 — Triage reports & Mesa updates — Claude
 
 ## Profil `.zip`
 - Utama: `ValkyrieVK-MaliG57-Switch-Peanuts.zip`
@@ -191,45 +138,48 @@ cat > HANDOFF.md <<'EOF'
 
 ## Status Fasa Semasa
 - Fasa aktif: Phase 3.1–3.6
-- Subphase semasa: 3.1–3.2 untuk Gemini; 3.3–3.4 untuk Claude; 3.5 bersama; 3.6 Gemini
+- Subphase semasa: Claude mengendalikan Phase 3.1–3.6
 - Larangan: jangan mula Phase 4–6 tanpa arahan jelas pengguna.
 - Status build/ujian: belum direkodkan.
 
-## Analisis Gemini
+## Kekangan Dasar
+- Ikut semua `AGENTS.md`/`CLAUDE.md` dan polisi Panfrost dalam checkout Mesa aktif.
+- Jangan jana atau ubah patch kod dalam `src/panfrost/` atau `src/gallium/drivers/panfrost/`; G1–G3 ditulis manusia.
+- Claude hanya menganalisis, menyediakan spesifikasi, membina, menyemak patch tulisan manusia, dan menguji kerja dalam kawasan terhad.
+
+## Tugasan Claude
 - [ ] 3.1 — Trace baseline & compare references
 - [ ] 3.2 — Create gap list for Peanuts Native, Peanuts Native Mali, Valhall Native & Nintendo Switch Emulator
-- [ ] 3.6 — Document gaps and workarounds
-
-## Tugasan Koding Claude
 - [ ] 3.3 — Separate common code from device & emulator profiles
-- [ ] 3.4 — Implement focused changes
-- [ ] 3.5 — Compile Mesa and fix build errors
+- [ ] 3.4 — Implement changes allowed by Mesa policy; G1–G3 patches are human-authored
+- [ ] 3.5 — Compile Mesa and prepare Adrenotools `.zip` profiles
+- [ ] 3.6 — Document gaps and workarounds
 
 ## Keputusan Build/Ujian Terkini
 - Tiada build atau keputusan ujian baharu direkodkan.
 
 ## Pembahagian Tugasan Phase 3–6
-- Phase 3.1 — Trace baseline & compare references — Gemini
-- Phase 3.2 — Create gap list — Gemini
+- Phase 3.1 — Trace baseline & compare references — Claude
+- Phase 3.2 — Create gap list — Claude
 - Phase 3.3 — Separate common code from device & emulator profiles — Claude
-- Phase 3.4 — Implement focused changes — Claude
-- Phase 3.5 — Build & wrap Adrenotools `.zip` secara berasingan — BERSAMA
-- Phase 3.6 — Document gaps and workarounds — Gemini
+- Phase 3.4 — Implement changes allowed by Mesa policy; G1–G3 patches are human-authored — Claude
+- Phase 3.5 — Build & wrap Adrenotools `.zip`; Claude handles builds/packaging, not restricted Panfrost code
+- Phase 3.6 — Document gaps and workarounds — Claude
 - Phase 4.1 — Prepare safe testing & per-app injection rollback — Claude
 - Phase 4.2 — Verify discovery & initialization via Tailscale ADB — Claude
 - Phase 4.3 — Run functional tests; pull `/sdcard/Download/logs/peanutsnatice-peanutsnativemali/` — Claude
 - Phase 4.4 — Repeat stability tests via Tailscale ADB — Claude
-- Phase 4.5 — Compare distinct devices — Gemini
-- Phase 4.6 — Triage regressions — BERSAMA
-- Phase 4.7 — Measure performance — Gemini + Manusia
+- Phase 4.5 — Compare distinct devices — Claude
+- Phase 4.6 — Triage regressions — Claude
+- Phase 4.7 — Measure performance and analyze data — Claude
 - Phase 5.1 — Select feasible emulator — Claude
-- Phase 5.2 — Test with `ValkyrieVK-MaliG57-Switch-Peanuts.zip` via Tailscale ADB — Claude + Manusia
+- Phase 5.2 — Test with `ValkyrieVK-MaliG57-Switch-Peanuts.zip` via Tailscale ADB — Claude; user imports if physical action is required
 - Phase 5.3 — Isolate emulator integration — Claude
-- Phase 5.4 — Record repeatable results — Gemini
-- Phase 5.5 — Expand with Winlator, Vita3K, MaliSX2 `.zip` profiles — Claude + Gemini
-- Phase 6.1–6.3 — Build records, release notes & install guide — Gemini
+- Phase 5.4 — Record repeatable results — Claude
+- Phase 5.5 — Expand with Winlator, Vita3K, MaliSX2 `.zip` profiles — Claude
+- Phase 6.1–6.3 — Build records, release notes & install guide — Claude
 - Phase 6.4 — Rerun regression matrix via Tailscale ADB — Claude
-- Phase 6.5 — Triage reports & Mesa updates — BERSAMA
+- Phase 6.5 — Triage reports & Mesa updates — Claude
 EOF
 fi
 
@@ -377,8 +327,7 @@ EOF
 chmod +x scripts/package_drivers.sh
 fi
 
-gemini_prompt="Baca GEMINI.md dan HANDOFF.md. Mulakan hanya tugasan ## FASA AKTIF HARI INI: Phase 3.1 dan 3.2, kemudian sediakan/semak scripts/package_drivers.sh dan templat meta.json untuk Phase 3.5. Jangan mulakan Phase 4 hingga 6 atau lompat fasa tanpa arahan pengguna."
-claude_prompt="Baca CLAUDE.md dahulu, kemudian baca HANDOFF.md. Bersedia melaksanakan hanya tugasan fasa aktif: Phase 3.3, 3.4, dan kompilasi/baiki ralat untuk Phase 3.5. Jangan mulakan fasa lain tanpa arahan pengguna."
+claude_prompt="Baca CLAUDE.md dahulu, kemudian baca HANDOFF.md. Kendalikan tugasan Phase 3.1–3.6 sahaja mengikut fasa aktif. Jangan mulakan Phase 4 hingga 6 atau lompat fasa tanpa arahan jelas pengguna."
 
 if tmux has-session -t ValkyrieVK 2>/dev/null; then
     tmux attach-session -t ValkyrieVK
@@ -386,16 +335,8 @@ if tmux has-session -t ValkyrieVK 2>/dev/null; then
 fi
 
 tmux new-session -d -s ValkyrieVK -n work -c "$repo_root"
-tmux split-window -h -t ValkyrieVK:work -c "$repo_root"
-tmux select-pane -t ValkyrieVK:work.0
-tmux send-keys -t ValkyrieVK:work.0 "gemini" C-m
-tmux send-keys -t ValkyrieVK:work.0 "$gemini_prompt" C-m
-tmux select-pane -t ValkyrieVK:work.1
-tmux send-keys -t ValkyrieVK:work.1 "claude" C-m
-tmux send-keys -t ValkyrieVK:work.1 "$claude_prompt" C-m
-
-tmux select-layout -t ValkyrieVK:work even-horizontal
-tmux select-pane -t ValkyrieVK:work.0
+tmux send-keys -t ValkyrieVK:work.0 "claude" C-m
+tmux send-keys -t ValkyrieVK:work.0 "$claude_prompt" C-m
 
 if [[ -n "${TMUX:-}" ]]; then
     tmux switch-client -t ValkyrieVK

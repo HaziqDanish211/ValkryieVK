@@ -19,12 +19,15 @@
 
 ---
 
-> **Project status:** ValkyrieVK is an early-stage source and integration project.
-> Mali G57 support, Mesa 26 compatibility, Vulkan conformance, emulator support,
-> and performance have **not** yet been established by this repository. No
-> ready-to-install ValkyrieVK driver builds are provided here. Third-party
-> release files under `mesa/releases/` are reference artifacts only and have
-> not been tested or endorsed by ValkyrieVK.
+> **Project status:** ValkyrieVK is an early-stage **testing and packaging**
+> project for Mali-G57 Vulkan drivers. Since 2026-12-15 its packages carry an
+> **unmodified third-party driver**: Mesa PanVK-kbase 26.3.1 build 122i by
+> [zenithblue-oss](https://github.com/zenithblue-oss/panvk-kbase-android), with
+> FourFectVK test9 by [Noysz](https://github.com/Noysz/panvk-g99-jm) as an
+> alternative. ValkyrieVK selects and verifies these drivers, credits their
+> authors, packages them for emulators and tests them. It does not write the
+> driver code: Mesa's Panfrost AI policy reserves that code for human authors.
+> **Nothing has been tested on a device by ValkyrieVK yet** (Phase 4).
 
 ## The vision
 
@@ -132,20 +135,28 @@ Device runtime and Vulkan conformance remain unverified.
 
 ### Phase 3 — Integrate Mali-G57 support incrementally
 
-- [ ] **3.1 — Trace the baseline and compare references:** document current
+- [x] **3.1 — Trace the baseline and compare references:** document current
   driver initialization and concrete differences in G57 source references.
-- [ ] **3.2 — Create a gap list:** tie each missing capability to a source,
+- [x] **3.2 — Create a gap list:** tie each missing capability to a source,
   device requirement, or reproducible failure.
-- [ ] **3.3 — Separate common code from device profiles:** make shared support
+- [x] **3.3 — Separate common code from device profiles:** make shared support
   the default and isolate justified device-specific adaptations.
-- [ ] **3.4 — Implement focused changes:** keep changes reviewable and avoid
+- [x] **3.4 — Implement focused changes:** keep changes reviewable and avoid
   unrelated GPU paths or regressions.
-- [ ] **3.5 — Build and check incrementally:** run relevant build/static checks
+- [x] **3.5 — Build and check incrementally:** run relevant build/static checks
   after integration steps and retain results.
-- [ ] **3.6 — Document gaps and workarounds:** make partial support explicit.
+- [x] **3.6 — Document gaps and workarounds:** make partial support explicit.
 
 **Exit gate:** the driver builds with the G57 changes, and each change has a
 clear purpose and source history.
+
+Progress, gap list and the build record are in
+[the Phase 3 integration record](docs/phase-3-integration.md). On 2026-12-15
+the project re-scoped Phase 3. G57 support now comes from a verified,
+unmodified third-party driver (see [driver sources](profiles/drivers/README.md))
+instead of ValkyrieVK-written `src/panfrost` code. Under that scope the gate is
+met for packaging: checksums, licenses, exports and dependencies are checked
+statically. Runtime behaviour is unverified until Phase 4.
 
 ### Phase 4 — Validate correctness and stability on devices
 

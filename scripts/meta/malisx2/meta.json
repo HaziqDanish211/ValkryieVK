@@ -1,9 +1,0 @@
-{
-  "name": "ValkyrieVK Mali-G57 MaliSX2",
-  "description": "MaliSX2 and PCSX2 Android profile",
-  "package": "ValkyrieVK-MaliG57-MaliSX2",
-  "driver": "libvulkan_panfrost.so",
-  "profiles": ["malisx2", "pcsx2-android"],
-  "architecture": "arm64-v8a",
-  "mesa": "26.x"
-}

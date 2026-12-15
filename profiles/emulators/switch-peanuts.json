@@ -1,0 +1,16 @@
+{
+  "id": "switch-peanuts",
+  "priority": "primary",
+  "package": "ValkyrieVK-MaliG57-Switch-Peanuts",
+  "displayName": "ValkyrieVK Mali-G57 (Switch / Peanuts)",
+  "targets": [
+    {"name": "Peanuts Native", "url": "https://github.com/igawa6/peanuts-native"},
+    {"name": "Peanuts Native Mali", "url": "https://github.com/Elphari97/peanuts-native-mali"},
+    {"name": "Valhall Native", "url": "https://github.com/NeeKinG-bot/valhall-native"},
+    {"name": "Nintendo Switch emulators using Adrenotools custom drivers", "url": null}
+  ],
+  "loader": "adrenotools",
+  "driconf": {},
+  "status": "unverified",
+  "notes": "Packaging profile only. No emulator-specific driver code. Emulator compatibility is Phase 5 work."
+}

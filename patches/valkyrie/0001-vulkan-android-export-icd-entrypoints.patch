@@ -1,0 +1,57 @@
+From: ValkyrieVK <valkyrievk@localhost>
+Subject: [PATCH valkyrie 0001] vulkan/android: export loader ICD entry points next to HMI
+
+Purpose: Let the Android libvulkan_panfrost.so be used both as an Android
+ Vulkan HAL module (HMI; Adrenotools-style driver injection) and as an ICD
+ loaded directly by an application (vk_icdGetInstanceProcAddr negotiation;
+ Winlator-style loaders). Upstream vulkan-android.sym exports HMI only.
+Scope: Common (all profiles). Build/link change only; no driver logic.
+Source/Reference: ValkyrieVK-authored. Behaviour compared against
+ zenithblue-oss/panvk-kbase-android patches/app-loader/001 @ 3c820086
+ (not copied). The three exported functions already exist in Mesa
+ 26.3.1 (panvk_instance.c, vulkan/runtime/vk_instance.c).
+Mesa base: mesa-26.3.1 (fec8830e9c94b1d67f3d8469467d5529fb2978cd)
+License: MIT (same as the touched Mesa files).
+Validation: llvm-nm -D shows HMI + the three vk_icd* symbols; no other
+ new dynamic exports. Runtime loading is not yet tested on a device.
+Generated-by: LLM
+Policy: code hunks carry no AI-generated comments (Mesa AGENTS.md).
+
+diff -ruN a/src/vulkan/meson.build b/src/vulkan/meson.build
+--- a/src/vulkan/meson.build
++++ b/src/vulkan/meson.build
+@@ -9,8 +9,8 @@
+ if with_platform_android
+   vulkan_icd_symbols = files('vulkan-icd-android-symbols.txt')
+   if with_ld_version_script
+-    vulkan_icd_link_args += ['-Wl,--version-script', join_paths(meson.current_source_dir(), 'vulkan-android.sym')]
+-    vulkan_icd_link_depends += files('vulkan-android.sym')
++    vulkan_icd_link_args += ['-Wl,--version-script', join_paths(meson.current_source_dir(), 'vulkan-android-icd.sym')]
++    vulkan_icd_link_depends += files('vulkan-android-icd.sym')
+   endif
+ else
+   vulkan_icd_symbols = files('vulkan-icd-symbols.txt')
+diff -ruN a/src/vulkan/vulkan-android-icd.sym b/src/vulkan/vulkan-android-icd.sym
+--- a/src/vulkan/vulkan-android-icd.sym
++++ b/src/vulkan/vulkan-android-icd.sym
+@@ -0,0 +1,10 @@
++{
++	global:
++		HMI;
++		vk_icdGetInstanceProcAddr;
++		vk_icdGetPhysicalDeviceProcAddr;
++		vk_icdNegotiateLoaderICDInterfaceVersion;
++
++	local:
++		*;
++};
+diff -ruN a/src/vulkan/vulkan-icd-android-symbols.txt b/src/vulkan/vulkan-icd-android-symbols.txt
+--- a/src/vulkan/vulkan-icd-android-symbols.txt
++++ b/src/vulkan/vulkan-icd-android-symbols.txt
+@@ -2,3 +2,6 @@
+ # as HAL_MODULE_INFO_SYM (which is just a #define for HMI) and it's an
+ # instance of struct hwvulkan_module_t.
+ HMI
++vk_icdGetInstanceProcAddr
++vk_icdGetPhysicalDeviceProcAddr
++vk_icdNegotiateLoaderICDInterfaceVersion

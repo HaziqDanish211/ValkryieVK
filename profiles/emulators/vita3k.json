@@ -1,0 +1,14 @@
+{
+  "id": "vita3k",
+  "priority": "secondary",
+  "package": "ValkyrieVK-MaliG57-Vita3K",
+  "displayName": "ValkyrieVK Mali-G57 (Vita3K)",
+  "targets": [
+    {"name": "Vita3K", "url": "https://github.com/vita3k/vita3k"},
+    {"name": "Vita3K-Plus", "url": "https://github.com/nckstwrt/Vita3K-Plus/"}
+  ],
+  "loader": "adrenotools",
+  "driconf": {},
+  "status": "unverified",
+  "notes": "Packaging profile only."
+}

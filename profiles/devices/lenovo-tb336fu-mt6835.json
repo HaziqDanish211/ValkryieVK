@@ -1,0 +1,17 @@
+{
+  "id": "lenovo-tb336fu-mt6835",
+  "device": "Lenovo TB336FU",
+  "soc": "MediaTek MT6835 (Dimensity 6300 class)",
+  "gpu": "Mali-G57 MC2",
+  "gpuId": "0x90930010",
+  "panProdId": "PAN_PROD_ID(9, 0, 3)",
+  "panArch": 9,
+  "frontend": "JM",
+  "kernelInterface": "mali_kbase",
+  "kbaseUapi": "11.0",
+  "androidApi": null,
+  "evidence": "source-reported",
+  "evidenceSource": "zenithblue-oss/panvk-kbase-android profiles/g57-v9-jm.json @ 3c82008657f3edd44cc5fbed4c2f80f8a29c90fc",
+  "quirks": [],
+  "notes": "No ValkyrieVK test. Kernel release, Android API, loader and display path unknown."
+}

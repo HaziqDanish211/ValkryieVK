@@ -2,12 +2,32 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-source_dir="$repo_root/mesa/mesa-26.3.1"
+
+# --tree baseline (default): unmodified mesa-26.3.1, as recorded in Phase 1.
+# --tree valkyrie: .work/mesa-valkyrie from scripts/prepare-valkyrie-tree.sh,
+#                  with libdrm linked statically so the ICD does not need a
+#                  libdrm.so that Android does not guarantee to provide.
+tree="baseline"
+if [[ "${1:-}" == "--tree" ]]; then
+    tree="${2:?--tree needs baseline or valkyrie}"
+fi
+extra_android_options=()
+case "$tree" in
+    baseline)
+        source_dir="$repo_root/mesa/mesa-26.3.1"
+        android_build="$repo_root/mesa/builds/valkyrie-android-api35"
+        ;;
+    valkyrie)
+        source_dir="$repo_root/.work/mesa-valkyrie"
+        android_build="$repo_root/mesa/builds/valkyrie-android-api35-patched"
+        extra_android_options=(-Dlibdrm:default_library=static)
+        ;;
+    *) echo "Unknown tree: $tree (use baseline or valkyrie)" >&2; exit 1 ;;
+esac
 tools_dir="$repo_root/.tools"
 python_venv="$tools_dir/venv"
 ndk_dir="$tools_dir/android-ndk-r30"
 host_build="$repo_root/mesa/builds/valkyrie-host"
-android_build="$repo_root/mesa/builds/valkyrie-android-api35"
 cross_file="$tools_dir/android-aarch64-api35.ini"
 ndk_bin="$ndk_dir/toolchains/llvm/prebuilt/linux-x86_64/bin"
 sysroot="$ndk_dir/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
@@ -94,7 +114,8 @@ if [[ ! -f "$android_build/build.ninja" ]]; then
         -Dgbm=disabled \
         -Dlibunwind=disabled \
         -Dzstd=disabled \
-        -Dcpp_link_args=-static-libstdc++
+        -Dcpp_link_args=-static-libstdc++ \
+        "${extra_android_options[@]}"
 fi
 
 "$ninja" -C "$android_build"
@@ -107,4 +128,5 @@ fi
 
 "$ndk_bin/llvm-readelf" -h "$driver" | grep -E 'Class:|Machine:'
 sha256sum "$driver"
-printf 'Android Mesa baseline built: %s\n' "$driver"
+"$ndk_bin/llvm-readelf" -d "$driver" | grep NEEDED
+printf 'Android Mesa (%s tree) built: %s\n' "$tree" "$driver"

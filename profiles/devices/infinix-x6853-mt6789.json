@@ -1,0 +1,19 @@
+{
+  "id": "infinix-x6853-mt6789",
+  "device": "Infinix Note 40 4G (X6853)",
+  "soc": "MediaTek Helio G99 (MT6789)",
+  "gpu": "Mali-G57 MC2",
+  "gpuId": "0x9093xxxx (product 9093; full ID not recorded)",
+  "panProdId": "PAN_PROD_ID(9, 0, 3)",
+  "panArch": 9,
+  "frontend": "JM",
+  "kernelInterface": "mali_kbase",
+  "kbaseDriver": "r54p1",
+  "kbaseUapi": "11.46",
+  "kernel": "6.12.38-android16",
+  "androidApi": null,
+  "evidence": "source-reported",
+  "evidenceSource": "Noysz/panvk-g99-jm README @ 7f28e47db6e50215fbe2935cecaf048f23d6dbfb",
+  "quirks": [],
+  "notes": "No ValkyrieVK test. Maintainer evidence is prerelease and explicitly not Vulkan-conformant."
+}

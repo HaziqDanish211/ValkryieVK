@@ -1,0 +1,26 @@
+{
+  "id": "noysz-fourfectvk-test9",
+  "role": "alternative",
+  "displayName": "FourFectVK G57 v0.1.0-test9 (Noysz/panvk-g99-jm)",
+  "upstream": "https://github.com/Noysz/panvk-g99-jm",
+  "sourceCommit": "7f28e47db6e50215fbe2935cecaf048f23d6dbfb",
+  "mesaBase": "Mesa 26.3.0-devel + panvk-g99-jm patch stack",
+  "archive": "mesa/releases/Noysz/fourfectvk-g57-v0.1.0-test9/FourFectVK-G57-v0.1.0-test9.zip",
+  "archiveSha256": "492816fb6872c1ce6916017d9c2793c8bfcc67d71cb23926b2813ad40dd81755",
+  "files": {
+    "libvulkan_panfrost.so": "595981cc9ec21f0b667a4127e6b31bb9a03c8d2aa4278b04a7daefff4f3dcf4e",
+    "libdrm.so": "0e4e8f0bbc6809589206a757759a6506e0aa7c88e0b55de2fe8d54f7ef6a3323",
+    "libc++_shared.so": "e09c2f45cf4cf8ae574f94b6c2650d99ead0d332d5396f6613f062a2d2d73540",
+    "libz.so.1": "c47748ed4b6ca6a2ecd664bab04795f3493956ab1f5cddc4ba0efa737ef3b711",
+    "LICENSE-mesa.txt": null,
+    "LICENSE-libdrm.txt": null,
+    "LICENSE-libc++.txt": null,
+    "LICENSE-zlib.txt": null,
+    "README.txt": null
+  },
+  "minApi": 29,
+  "driverVersion": "26.3.0-devel-fourfectvk-0.1.0-test9",
+  "licenseFiles": {},
+  "upstreamEvidence": "Maintainer test build for Mali-G57 MC2 / Helio G99, explicitly not Vulkan-conformant. Not verified by ValkyrieVK.",
+  "reason": "Fallback if the default driver fails on a G99 device. Bundles its own libdrm, libc++ and zlib."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mt6835-generic",
+  "device": null,
+  "soc": "MediaTek MT6835 / Dimensity 6300",
+  "gpu": "Mali-G57 MC2",
+  "gpuId": "0x90930010",
+  "panProdId": "PAN_PROD_ID(9, 0, 3)",
+  "panArch": 9,
+  "frontend": "JM",
+  "kernelInterface": "mali_kbase",
+  "kbaseUapi": "11.38 / 11.46",
+  "androidApi": null,
+  "evidence": "source-reported",
+  "evidenceSource": "Phase 2 device model (docs/phase-0-2-research-and-integration-plan.md)",
+  "quirks": [],
+  "notes": "SoC-level candidate only; no named handset or kernel."
+}

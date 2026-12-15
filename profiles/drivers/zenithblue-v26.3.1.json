@@ -1,0 +1,24 @@
+{
+  "id": "zenithblue-v26.3.1",
+  "role": "default",
+  "displayName": "Mesa PanVK-kbase 26.3.1 build 122i (zenithblue-oss)",
+  "upstream": "https://github.com/zenithblue-oss/panvk-kbase-android/releases/tag/panvk-kbase-v26.3.1",
+  "sourceCommit": "3c82008657f3edd44cc5fbed4c2f80f8a29c90fc",
+  "mesaBase": "5a07217f034b3e50d8c7c7794f97a2df1742613b (Mesa 26.3.0-devel), patched tree 795ca7ff3e, patch level p0175",
+  "archive": "mesa/releases/zenithblue-oss/panvk-kbase-v26.3.1/Mesa-PanVK-Android-v26.3.1-795ca7ff-adrenotools.zip",
+  "archiveSha256": "7e2e9987bbebefb06f52b2570e61e6208503d4d3a10a395b97aea9b6e1fad9e4",
+  "files": {
+    "libvulkan_panfrost.so": "62c2b3f98ca987d5ab50b6f01e2d2c1c5b3ee995fe93666aa5da9415f65c3348"
+  },
+  "minApi": 29,
+  "driverVersion": "Mesa 26.3.0-devel (git-795ca7ff3e, p0175, 2026-10-31)",
+  "licenseFiles": {
+    "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst",
+    "LICENSES/MIT.txt": "mesa/references/zenithblue-oss/panvk-kbase-android/LICENSES/MIT.txt",
+    "LICENSES/GPL-2.0.txt": "mesa/references/zenithblue-oss/panvk-kbase-android/LICENSES/GPL-2.0.txt",
+    "LICENSES/Linux-syscall-note.txt": "mesa/references/zenithblue-oss/panvk-kbase-android/LICENSES/Linux-syscall-note.txt",
+    "NOTICE-zenithblue.md": "mesa/references/zenithblue-oss/panvk-kbase-android/NOTICE.md"
+  },
+  "upstreamEvidence": "Maintainer reports PanProbe 41/41 on Mali-G57 MC2 (Lenovo TB336FU, v9 JM). Not verified by ValkyrieVK.",
+  "reason": "Only candidate with minApi 29, no libdrm/libc++ runtime dependency, HMI + vk_icd exports, and a published source pin and license notice."
+}

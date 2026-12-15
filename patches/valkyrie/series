@@ -1,0 +1,3 @@
+# ValkyrieVK patch series, applied in order to mesa-26.3.1 by
+# scripts/prepare-valkyrie-tree.sh. One patch per line.
+0001-vulkan-android-export-icd-entrypoints.patch

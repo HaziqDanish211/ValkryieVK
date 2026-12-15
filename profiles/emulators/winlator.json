@@ -1,0 +1,14 @@
+{
+  "id": "winlator",
+  "priority": "secondary",
+  "package": "ValkyrieVK-MaliG57-Winlator",
+  "displayName": "ValkyrieVK Mali-G57 (Winlator)",
+  "targets": [
+    {"name": "Winlator", "url": "https://github.com/brunodev85/winlator"},
+    {"name": "WinlatorMali", "url": "https://github.com/GunaCharanTeja/WinlatorMali"}
+  ],
+  "loader": "adrenotools",
+  "driconf": {},
+  "status": "unverified",
+  "notes": "Packaging profile only. The driver also exports vk_icd* entry points (patch 0001) for loaders that dlopen it directly."
+}
