@@ -109,6 +109,13 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 
 - 2026-12-15: GitHub **v0.1.0** diterbitkan sebagai pre-release, kemudian ditukar ke keluaran penuh "latest" (arahan pengguna); tajuk "ValkyrieVK 0.1.0 (experimental)": https://github.com/HaziqDanish211/ValkryieVK/releases/tag/v0.1.0 — 28 pakej teruji/ALT + 4 `*-LOCAL-NO-KBASE-TEST.zip` (binaan Mesa 26.3.1 kita, ujian loader sahaja, tiada kbase) + `release-sha256.txt`. Tag `v0.1.0`. Dua aset dimuat turun semula & checksum OK.
 
+## Pakej gabungan malisx2 0.7.1 + Valhall fix (permintaan pengguna 2026-12-15)
+- Permintaan: "gabungkan zenithblue-oss, Noysz, malisx2, JimVulkan, FristOneRR dan semua". Fork PanVK (Zenithblue, Noysz, FristOneRR, JimVulkan, faux123) TIDAK digabung: semua perubahan mereka dalam `src/panfrost` (`.work/mesa-valkyrie/AGENTS.md` baris 20–29, `panfrost.rst` § AI policy) → kerja B pengguna. malisx2 driver berasingan (bukan PanVK), tidak boleh dicantum dengan PanVK.
+- Gabungan yang dibenarkan: bmdhacks/malisx2 **v0.7.1** (`11f03ca`) + cherry-pick **`65a6e6c`** NeeKinG-bot `valhall-afbc-astc-gpl` ("gpl" = graphics pipeline library, bukan lesen; MIT). Branch Valhall = induk v0.7.1 + commit itu sahaja → cherry-pick bersih. Pada G57 (v9) tambahan berkesan: `VK_EXT_astc_decode_mode`, `VK_EXT_graphics_pipeline_library` (AFBC hanya v10+).
+- Build: `scripts/build-malisx2-valhall.sh <WORKDIR>` (rustup/bindgen 0.71.1/meson 1.12.1 dipasang dalam WORKDIR; Mesa armsx2-turnip `2b7d7b56` tidak diubah). NDK r30 perlu `-D__ANDROID_MIN_SDK_VERSION__` untuk bindgen (hanya dalam salinan fail cross). 840/840 exit 0, larian bersih dari klon baharu. `.so` stripped `728f8b43f8f4ae532f0259b44a093cef4fcbccc3ecaabb345adddedb99c27bd8`: HMI + 3 `vk_icd*`, NEEDED liblog/libm/libdl/libc sahaja.
+- Pakej: profil `profiles/drivers/malisx2-0.7.1-valhall-valkyrievk.json` (arkib `mesa/releases/valkyrievk/malisx2-0.7.1-valhall/`, `modifiedByValkyrieVK: true`); 4 zip `releases/*-ALT-malisx2-0.7.1-valhall-valkyrievk.zip`, hash `logs/release-sha256-malisx2-valhall-valkyrievk.txt`. Zip Switch-Peanuts di-push ke `/sdcard/Download/` (SHA `dcc58ae9…ba06` sepadan di peranti).
+- Status: **BELUM DIUJI pada peranti.** Langkah: pengguna import zip dalam Valhall Native → FC 27 → Claude tarik log, banding dengan D1/V2.
+
 ## Langkah Seterusnya
 1. Semua fasa 0–6 siap. Keluaran 0.1.0 = eksperimen, satu telefon.
 2. Pilihan terbuka: `DM_FPS_TARGET=30` (belum diuji); uji Vita3K/Eden/Winlator; MaliPeanutGPT; peranti kedua; sesi >15 min; ujian semula selepas binaan deterministik.

@@ -1,0 +1,26 @@
+{
+ "id": "malisx2-0.7.1-valhall-valkyrievk",
+ "role": "alternative",
+ "displayName": "malisx2 0.7.1 + Valhall fix (65a6e6c), built by ValkyrieVK",
+ "upstream": "https://github.com/bmdhacks/malisx2/releases/tag/v0.7.1",
+ "sourceCommit": "11f03ca291aa19fe2c26e88abe80a50e3ba20859 (v0.7.1) + cherry-pick 65a6e6c6959aa2ad3aa2bbea59c636753eb85f91 (NeeKinG-bot/malisx2 valhall-afbc-astc-gpl)",
+ "mesaBase": "Mesa sources from bmdhacks/armsx2-turnip @ 2b7d7b56958ec5d5eecf30ca49df443085645fd1 (pinned by malisx2 meson.build), unmodified",
+ "archive": "mesa/releases/valkyrievk/malisx2-0.7.1-valhall/malisx2-0.7.1-valhall-valkyrievk.zip",
+ "archiveSha256": "1ed6b72e8790e89faf97a04d380402da10de53f46b899f7bdc179f59d0a0b3ee",
+ "library": "libvulkan_malisx2.so",
+ "vendor": "malisx2",
+ "files": {
+  "libvulkan_malisx2.so": "728f8b43f8f4ae532f0259b44a093cef4fcbccc3ecaabb345adddedb99c27bd8"
+ },
+ "minApi": 29,
+ "driverVersion": "44.1.0 (malisx2 0.7.1+valhall-65a6e6c, ValkyrieVK build)",
+ "licenseFiles": {
+  "LICENSE-malisx2.txt": "mesa/references/bmdhacks/malisx2/LICENSE",
+  "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
+ },
+ "build": "scripts/build-malisx2-valhall.sh (NDK r30, API 29, rustc 1.100.1, bindgen 0.71.1, meson 1.12.1); 840/840, exit 0",
+ "modifiedByValkyrieVK": true,
+ "upstreamEvidence": "v0.7.1 differs from the Valhall branch only by the 0.7.1 version bump; 65a6e6c was tested upstream on Mali-G615 (v10). AFBC changes apply to v10+, so on G57 (v9) the effective additions are VK_EXT_astc_decode_mode and VK_EXT_graphics_pipeline_library. Not yet run on SM-A076B.",
+ "hostNote": "Peanuts-based hosts: Valhall Native only (AHB alias supplies guest-address memory), as for the other malisx2 packages.",
+ "reason": "User request 2026-12-15 to combine the reference drivers. PanVK forks cannot be merged (src/panfrost, Mesa AI policy) and malisx2 is a separate driver, so the allowed combination is malisx2 0.7.1 + the Valhall fix commit."
+}

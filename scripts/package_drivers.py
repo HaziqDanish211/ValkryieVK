@@ -175,7 +175,7 @@ def main():
                 "driverSha256": driver_sha,
                 "needed": needed,
                 "kbaseBackend": has_kbase,
-                "modifiedByValkyrieVK": src["role"] == "local",
+                "modifiedByValkyrieVK": src.get("modifiedByValkyrieVK", src["role"] == "local"),
                 "validatedByValkyrieVK": False,
             }
             stage = pathlib.Path(tmp) / name
