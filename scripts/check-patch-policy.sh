@@ -27,6 +27,15 @@ agents="$mesa/AGENTS.md"
 
 mapfile -t restricted < <(sed -n 's/^\* \[`\([^`]*\)`\].*/\1/p' "$agents")
 [[ ${#restricted[@]} -gt 0 ]] || { echo "POLICY: no restricted list parsed from $agents" >&2; exit 2; }
+# The pinned Mesa 26.3.1 AGENTS.md lists both Panfrost paths; if either is
+# missing the file was edited, and the gate must not run on a weakened list.
+for required in src/panfrost src/gallium/drivers/panfrost; do
+    printf '%s\n' "${restricted[@]}" | grep -qxF "$required" || {
+        echo "POLICY: $agents no longer lists $required; restore the upstream file" \
+             "(git checkout -- mesa/mesa-26.3.1/AGENTS.md)" >&2
+        exit 2
+    }
+done
 
 status=0
 for patch in "$@"; do

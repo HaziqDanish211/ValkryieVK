@@ -156,3 +156,27 @@ Steps 1 and the G3/G1/G2 source changes are restricted to Mesa Panfrost code
 and must be written by a human. I can continue with architecture review,
 acceptance criteria, review of human-authored patches, and permitted build/test
 work once a policy-compliant patch and a pinned source baseline are available.
+
+## Current implementation-ready handoff
+
+| Area | Permitted preparation | Required human implementation | Current gate |
+|---|---|---|---|
+| G1 | Kbase node and memory acceptance probe, dma-buf import tests, policy/build scripts | `pan_kmod` kbase backend, `/dev/mali*` discovery, BO/VM/context lifecycle | Probe 24/24 PASS; backend ABSENT |
+| G2 | v9 job, atom, chain and exception acceptance tests | Mesa 26.3.1 v9 build wiring, JM queue/submit/command recording | Probe 2/2 PASS; PanVK v9 backend ABSENT |
+| G3 | Timeline, sync-file export/import and dependency acceptance tests | Two-layer sync design for `util_sync_provider` and `vk_sync_type` | Probe 5/5 PASS; provider ABSENT |
+
+Human patches must retain the exact Mesa 26.3.1 baseline, include a `From:`
+author header, avoid `Generated-by: LLM` when touching restricted paths, and
+pass `scripts/check-patch-policy.sh`.
+
+Before applying a human patch:
+
+1. Preserve the exact patch file and source commit used for the build.
+2. Add the patch to `patches/valkyrie/series` in dependency order.
+3. Run `scripts/check-patch-policy.sh patches/valkyrie/<patch>.patch`.
+4. Build with `scripts/g1g3-gate.sh -s <serial> --mesa --prepare`.
+5. Record the resulting `.so` hash and probe verdict in `HANDOFF.md`.
+
+No patch for G1, G2 or G3 is currently present in the ValkyrieVK patch series.
+The existing 0001 patch is limited to Android Vulkan ICD entrypoint exports and
+is not a kbase, v9 or synchronization implementation.

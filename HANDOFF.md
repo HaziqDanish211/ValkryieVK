@@ -176,6 +176,17 @@ Gate G1 (kerja dibenarkan): **LULUS 2026-12-15** — `verdict=PASS` G1-01..16 + 
 
 Status G1–G3 keseluruhan: semua kerja yang DIBENARKAN untuk Claude siap & disahkan pada peranti. Baki = kod dalam `src/panfrost` (backend kbase pan_kmod + penemuan `/dev/mali*`, `util_sync_provider` kbase, PanVK v9 JM) — mesti ditulis manusia; masuk melalui `patches/valkyrie/000N-*.patch` + `series`, kemudian `scripts/g1g3-gate.sh --prepare`.
 
+### Perlindungan polisi (2026-12-15)
+- Senarai direktori terhad dalam `mesa/mesa-26.3.1/AGENTS.md` didapati dipadam DUA kali dalam pokok kerja (tidak di-commit); dipulihkan kedua-dua kali dengan `git checkout`. Jangan ubah fail upstream itu.
+- `scripts/check-patch-policy.sh` kini juga gagal (exit 2) jika `src/panfrost` atau `src/gallium/drivers/panfrost` hilang daripada senarai — sebelum ini hanya gagal jika seluruh senarai kosong. Diuji: fail asal + patch AI sintetik → rc 1 (tolak); 0001 → rc 0; senarai tanpa `src/panfrost` → rc 2.
+
+### Pengesahan gate semula 2026-12-15T113023Z
+- `scripts/build-kbase-g1-probe.sh`: hos + fake kbase lulus; binari Android SHA-256 `aea9b66a5eee8be943e6b4fb34bbe474b14a748d39c1c6235d08ead7482b46c1`.
+- `scripts/g1g3-gate.sh -s 100.104.68.4:34903 --mesa`: kernel PASS (`24/24`, log `/workspaces/ValkryieVK/logs/g1/kbase-probe-20261215T113023Z/`), policy PASS, mesa PASS.
+- Binaan Mesa 26.3.1/API 35: `libvulkan_panfrost.so` SHA-256 `938710c1da8af536d658e52b4922426368843410dcd15a5b91c796755b219603`.
+- Gate kbase_backend kekal `ABSENT`: penemuan/implementasi pan_kmod kbase, util_sync_provider kbase dan PanVK v9 JM masih memerlukan patch tulisan manusia dalam laluan Mesa terhad.
+- `patches/valkyrie/series` hanya mengandungi 0001 untuk eksport ICD; tiada patch G1/G2/G3 tersedia untuk diterapkan.
+
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude
 - Phase 3.2 — Create gap list — Claude
