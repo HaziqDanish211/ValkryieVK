@@ -357,3 +357,24 @@ Driver-first run order:
 
 If F1/F2 pass, the default driver record should change from Zenithblue to
 faux123; that is the user's decision.
+
+### User report: malisx2 (original release and Valhall fix) launches
+
+The user reports that both the original bmdhacks malisx2 release and the
+`valhall-fix` build launched when used before (in Peanuts Native and Valhall
+Native). The pulled logs agree on launch, not yet on play:
+
+| Log | Host | Driver (as logged) | Observed |
+|---|---|---|---|
+| Valhall `20261214-142049` | Valhall Native 2.1.0 | `v1.r44p1-malisx2.0.7.0.s564adafc16b0` (Valhall build) | initialized; **AHB guest memory alias: on**; log ends during prewarm (216 lines, no frame lines) |
+| Peanuts `20261215-151910` (4.2-M1) | Peanuts Native 0.1.11 | `v1.r44p1-malisx2.0.7.1.s0df442a59f8f` | initialized; ran to frame 665; draws turned off (no placed memory) |
+
+The "missing" items the user saw are the readiness lines for
+`VK_KHR_map_memory2` and `VK_EXT_map_memory_placed` ("This device lacks
+it"), not a missing driver. `NeeKinG-bot/malisx2` `main` (`8e0c2e4f`) is
+already contained in bmdhacks v0.7.1 (`11f03ca2` is 1 ahead, 0 behind); the
+Valhall changes sit on branch `valhall-afbc-astc-gpl` and are stated for
+G310–G720.
+
+Open question for 4.3-V2: does malisx2 draw and play in Valhall Native,
+where the AHB alias replaces placed memory?

@@ -85,6 +85,7 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - Zenithblue: hang pada semakan timeline/fence pertama (selepas `guest placed memory: passed`), dua host → laluan sync kbase (G3) driver.
 - Noysz: crash dalam `panvk_v9_CmdClearDepthStencilImage` (memcpy baca melepasi stack), dua host → pepijat driver.
 - Driver baharu: `profiles/drivers/faux123-universal-v2.0.0.json` (MIT). Log Valhall pra-4.1: placed + timeline lulus, frame 386, tiada crash. Zip `releases/*-ALT-faux123-universal-v2.0.0.zip`; zip Peanuts sudah di `/sdcard/Download/` (SHA sepadan).
+- Laporan pengguna: malisx2 asal & valhall-fix boleh lancar (Peanuts/Valhall). Log: Valhall + malisx2 0.7.0 valhall → init + AHB alias ON, tamat semasa prewarm; Peanuts + 0.7.1 → init, draw dimatikan. "Missing" = baris readiness `VK_KHR_map_memory2`/`VK_EXT_map_memory_placed`, bukan driver hilang. Fork NeeKinG-bot/malisx2 `main` sudah termasuk dalam v0.7.1.
 
 ## Langkah Seterusnya
 1. 4.3-F1: Peanuts Native + `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-faux123-universal-v2.0.0` pada FC 27 (lancar + main).
