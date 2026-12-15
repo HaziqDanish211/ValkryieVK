@@ -116,6 +116,7 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - Pakej: profil `profiles/drivers/malisx2-0.7.1-valhall-valkyrievk.json` (arkib `mesa/releases/valkyrievk/malisx2-0.7.1-valhall/`, `modifiedByValkyrieVK: true`); 4 zip `releases/*-ALT-malisx2-0.7.1-valhall-valkyrievk.zip`, hash `logs/release-sha256-malisx2-valhall-valkyrievk.txt`. Zip Switch-Peanuts di-push ke `/sdcard/Download/` (SHA `dcc58ae9…ba06` sepadan di peranti).
 - Status: **BELUM DIUJI pada peranti.** Langkah: pengguna import zip dalam Valhall Native → FC 27 → Claude tarik log, banding dengan D1/V2.
 - Keputusan pengguna 2026-12-15 19:55 (+08): tidak menguji sekarang. Pakej kekal ALT "belum diuji"; lalai tidak berubah. Zip masih di `/sdcard/Download/` untuk ujian kemudian. Sesi terakhir di peranti (log `…20261215-175021.log`) = pakej lalai (malisx2 0.7.0+valhall-v4), bukan pakej ini.
+- **MV1 LULUS (2026-12-15 19:59–20:13 +08):** pengguna main FC 27 di Valhall Native dengan pakej ini. Readiness PASS, 815 s, frame 10509, tiada crash. **Prewarm 213.3 s vs 559.6 s D1** (731 kunci, cache baharu kedua-duanya; −62 %, berkemungkinan GPL fast-link — belum dibuktikan). Prestasi sama: fps median 13.4 vs 12.9, GPU busy p50 44.4 vs 44.7 ms, app 18.0 vs 18.1 fps purata, 576 stutter. Bukti `logs/phase4/5.x-MV1-malisx2-071-valhall-20261215T121351Z/summary.txt`. Pakej lalai TIDAK ditukar (keputusan pengguna diperlukan).
 
 ## Langkah Seterusnya
 1. Semua fasa 0–6 siap. Keluaran 0.1.0 = eksperimen, satu telefon.

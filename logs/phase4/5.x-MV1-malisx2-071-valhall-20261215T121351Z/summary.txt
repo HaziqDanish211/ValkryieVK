@@ -1,0 +1,9 @@
+MV1 - Valhall Native 2.1.0 + ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.1-valhall-valkyrievk
+Game: EA SPORTS FC 27 1.8d.f570, SM-A076B, 2026-12-15 19:59-20:13 (+08)
+Driver line: 44.1.0 (malisx2 0.7.1+valhall-65a6e6c, ValkyrieVK build), v1.r44p1-malisx2.0.7.1
+Readiness: PASS. Crash: none (stopped by the user). Last frame 10509, 815 s.
+Prewarm (new cache, 731 keys, 4 threads): 213.3 s   (D1 default 559.6 s)
+Pace fps median, first fifth dropped: 13.4 (p10-p90 7.0-15.9), 118 windows   (D1 12.9, 9.0-14.7)
+GPU busy p50 median: 44.4 ms   (D1 44.7 ms)
+App report: 17.96 fps avg, 1% low 9.98, 576 stutters, 2.94 W, 13 min   (D1 18.1 fps avg, 13 min)
+Source log: 0100C49025D3E000-20261215-195952.log (git-ignored, kept locally); report JSON/TXT in this folder.

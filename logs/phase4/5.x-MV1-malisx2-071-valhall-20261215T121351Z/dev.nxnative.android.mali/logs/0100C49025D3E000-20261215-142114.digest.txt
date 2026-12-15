@@ -1,0 +1,37 @@
+== log digest: 0100C49025D3E000-20261215-142114.log (2151 lines, 0.8 MB)
+-- error
+  crash-driver: The GPU driver crashed.
+  do: Pick another GPU driver in ⋯ › Game settings › GPU driver.
+  tech: crash-driver: SIGSEGV, read of 0x6fe73f8000 (accerr), pc libc.so+0x70a94, lr libvulkan_panfrost.so+0xb41700
+  fact: crash sig=11 fault=accerr access=read pc=system:libc.so lr=driver:libvulkan_panfrost.so addr=stack ready=pass
+-- Settings changed from the defaults (7)
+  DM_LSFG_MIN_FPS=30 (Advanced, game)
+  DM_VK_SKIP_WARN=10 (Advanced, game)
+  DM_VK_TEX_SOFT=1 (Advanced, game)
+  DM_MII_DB=<path> (Extra environment)
+  DM_SHARED_FONT=<path> (Extra environment)
+  DM_SHARED_FONT_EXT=<path> (Extra environment)
+  DM_MII_MODEL=<path> (Extra environment)
+-- verdict
+  crashed: The game ran into an error and crashed.
+  likely cause [crash-segv, L1841]: The game crashed reading or writing memory it should not (SIGSEGV). (peanuts-docs/agents/05-debugging.md#reading-a-crash-report)
+-- crash
+  L1834: [dm] [vk] sparse texture serial 2571 128x256 format 0x44: its mappings or pages changed, re-uploaded
+  L1835: [dm] [vk] sparse texture serial 2570 128x256 format 0x44: its mappings or pages changed, re-uploaded
+  L1840: [dm] [vk] memory pool joins: up to half the memory available past the texture cache's reserve when a join is decided, 256 MiB under memory pressure (256 to 2048 MiB, now 1034 MiB: 2581 MiB available,…
+  L1841: [dm] CRASH sig=11 addr=0x6fe73f8000 pc=0x73f9abea94 (libc.so+0x70a94) lr=0x709ed5d700 (libvulkan_panfrost.so+0xb41700) sp=0x6fe73f2df0
+  guest: not a guest thread; main build <hex>
+  bt: 0x70ae0004b0 (libnxhost.so+0x5844b0) 0x73f9ae0288 (libc.so+0x92288) 0x73f9ad0018 (libc.so+0x82018) 0
+-- [RED] / error lines (10 in 5 groups)
+  ×1 L724: [dm] [RED] vk: GPU time: the queue has no timestamps
+  ×1 L763: [dm] [RED] vk: frame generation unavailable: the GPU lacks shaderFloat16
+  ×1 L1819: [dm] [RED] vk: indirect draws: outside vertex shaders, the driver segment's base instance (c0 + 0x644) reads the record's, not the GPU's
+  ×1 L1841: [dm] CRASH sig=11 addr=0x6fe73f8000 pc=0x73f9abea94 (libc.so+0x70a94) lr=0x709ed5d700 (libvulkan_panfrost.so+0xb41700) sp=0x6fe73f2df0
+  ×6 L2127–L2151: [dm] [RED] vk: command encoder: the replay thread has waited 1.0 s for the encoder (tail 545350544, want 545474360, head 545474360, encoder awake, in record 12)
+  expected stubs ("not yet on Android/Vulkan"): 1 lines in 1 groups
+-- rules
+  [shader-update] info ×1 L157: The pack's shaders are an older version; the app's shader update makes the current one. (peanuts-docs/development/android/SHADERS.md#versions)
+  [heat-throttle] perf ×1 L177: The phone was hot and slowed its CPU or GPU down; frame rate drops follow.
+  [dlc-none] info ×1 L640: The game sees no DLC; if you own some, check the dump's dlc folder. (peanuts-docs/reference/packing.md#dlc-links-in-shared-storage-android)
+  [crash-segv] crash ×1 L1841: The game crashed reading or writing memory it should not (SIGSEGV). (peanuts-docs/agents/05-debugging.md#reading-a-crash-report)
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)
