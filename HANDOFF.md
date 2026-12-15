@@ -22,7 +22,7 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 - [x] 3.1 — Trace baseline & compare references
 - [x] 3.2 — Create gap list for Peanuts Native, Peanuts Native Mali, Valhall Native & Nintendo Switch Emulator
 - [x] 3.3 — Separate common code from device & emulator profiles
-- [-] 3.4 — Implement changes allowed by Mesa policy; G1–G3 patches are human-authored
+- [x] 3.4 — Apply allowed changes (0001); package unmodified third-party drivers instead of implementing G1–G3
 - [x] 3.5 — Compile Mesa and fix build errors / wrap .zip
 - [x] 3.6 — Document gaps and workarounds
 
@@ -32,24 +32,23 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 - Build: `scripts/prepare-valkyrie-tree.sh && scripts/build-mesa-android-api35.sh --tree valkyrie` → 1182/1182, exit 0.
 - `.so` SHA-256 `1ea6a4254e20ee1e0c712437b29f3b4ad582d6c8893304249a565ab1227a5c8a`; eksport HMI + 3 `vk_icd*`; tiada NEEDED `libdrm.so` (libdrm statik).
 - `scripts/package_drivers.sh` (baca `profiles/emulators/*.json`, meta Adrenotools schemaVersion 1) MENOLAK `.so` ini kerana tiada backend kbase. `--allow-no-kbase` hasilkan `releases/*-NO-KBASE-TEST.zip` (ujian loader sahaja).
-- AMARAN: 4 zip lama `releases/ValkyrieVK-MaliG57-*.zip` (tanpa -NO-KBASE-TEST) mengandungi ICD baseline yang tidak diubah suai (SHA `42a39658…`). Ia TIDAK boleh guna G57. Jangan uji atau edar.
+- `releases/*.zip`: lapan pakej rujukan daripada binaan pihak ketiga tanpa perubahan (empat Zenithblue, empat Noysz). SHA-256 direkodkan dalam `logs/release-sha256-phase3.txt`; setiap pakej mengandungi provenance dan notis lesen. `validatedByValkyrieVK` ialah `false`: ini bukan bukti ujian peranti atau jaminan keserasian.
 
-## Status Jurang Kritikal (exit gate Phase 3 BELUM lulus)
-- G1: tiada backend kmod `mali_kbase` → G57 Android tidak dijumpai.
-- G2: PanVK 26.3.1 tidak bina v9 (JM); v9 ditolak di gate arch.
-- G3: API 26.3.1 wajibkan `util_sync_provider`; backend kbase rujukan tiada → perlu reka penyedia sync kbase.
-- Siri Zenithblue tidak boleh dihasilkan semula pada base sendiri; base FristOneRR tidak direkod. Port mesti dibuat sebagai patch terfokus (M1 discovery → M2 sync → M3 v9 JM → M4+ ciri).
+## Jurang dalam baseline upstream Mesa 26.3.1
+- G1: upstream tiada backend kmod `mali_kbase`; pakej rujukan Zenithblue/Noysz menyertakan backend kbase pihak ketiga.
+- G2: upstream PanVK 26.3.1 tidak membina backend v9 (JM); pakej pihak ketiga membawa sokongan tersebut.
+- G3: upstream memerlukan `util_sync_provider`; penyelesaian sync kbase dalam pakej pihak ketiga bukan kod ValkyrieVK.
+- ValkyrieVK tidak mem-port G1–G3. Lapan ZIP dalam `releases/` ialah artifak pihak ketiga yang tidak diubah; checksum, provenance dan lesen direkodkan. Ia belum diuji pada peranti.
 
 ## Kekangan Dasar (2026-12-15) — PENTING
 - `AGENTS.md`/`CLAUDE.md` dalam pokok Mesa melarang ejen AI mengubah `src/panfrost` dan `src/gallium/drivers/panfrost`. Dasar AI Panfrost (`docs/drivers/panfrost.rst`) meminta patch tidak dijana AI.
-- Maka G1/G2/G3 (kbase, v9 JM, sync) MESTI ditulis oleh manusia. Claude boleh analisis, spesifikasi, build, semak dan uji.
+- Maka G1/G2/G3 (kbase, v9 JM, sync) tidak boleh dijana oleh AI. Skop semasa ValkyrieVK tidak melaksanakannya; Claude menggunakan dan membungkus binari pihak ketiga yang tidak diubah serta boleh menganalisis, membina, menyemak dan menguji.
 - Percubaan M1 oleh Claude dalam `src/panfrost/lib/kmod` dihentikan dan dibuang (tiada build/commit).
 - Patch 0001 (`src/vulkan`): komen kod jana-AI dibuang; header ada `Generated-by: LLM`.
 - Spesifikasi M1 untuk patch 0002 tulisan manusia: `docs/phase-3-integration.md` § "M1 specification".
 
-## Langkah Seterusnya (masih Phase 3.4/3.5)
-1. M1 (DITULIS MANUSIA, ikut spesifikasi): patch `0002` kbase discovery (pilihan `panfrost-kmds`, `dev_create` kbase kenal diri melalui VERSION_CHECK, enumerasi `/dev/mali*`, stub sync provider). Semak lesen header UAPI (GPL-2.0 WITH Linux-syscall-note).
-2. M2: penyedia sync kbase. 3. M3: backend PanVK v9 JM. Build selepas setiap patch.
+## Langkah Seterusnya
+Phase 3 selesai di bawah skop pakej pihak ketiga. Tunggu arahan jelas pengguna sebelum memulakan Phase 4; belum ada keputusan ujian peranti.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

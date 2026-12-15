@@ -5,6 +5,5 @@ mesa/builds/valkyrie-android-api35/
 *.png
 logcat*.txt
 dmesg*.txt
-releases/*.zip
 .work/
 mesa/builds/valkyrie-android-api35-patched/
