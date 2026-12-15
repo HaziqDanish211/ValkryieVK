@@ -1,0 +1,22 @@
+== log digest: 0100C49025D3E000-20261214-143009.log (4047 lines, 2.4 MB)
+-- error
+  oom-background: Android closed the game in the background to free memory. Unsaved progress is lost.
+  do: Close other apps before you switch away from the game.
+  tech: oom-background: out of memory, Android low_memory status 0, in the background
+  fact: end kind=out_of_memory rule=- android=low_memory status=0 bg=1
+-- Settings changed from the defaults (7)
+  DM_LSFG_MIN_FPS=30 (Advanced, game)
+  DM_VK_SKIP_WARN=10 (Advanced, game)
+  DM_VK_TEX_SOFT=1 (Advanced, game)
+  DM_MII_DB=<path> (Extra environment)
+  DM_SHARED_FONT=<path> (Extra environment)
+  DM_SHARED_FONT_EXT=<path> (Extra environment)
+  DM_MII_MODEL=<path> (Extra environment)
+-- verdict
+  out of memory: Android closed it while it was in the background: the phone ran out of memory. Unsaved progress is lost.
+-- [RED] / error lines (17 in 2 groups)
+  ×1 L1302: [dm] [RED] vk: indirect draws: outside vertex shaders, the driver segment's base instance (c0 + 0x644) reads the record's, not the GPU's
+  ×16 L1605–L1643: [dm] [RED] vk: fragment shader 8a9ab2edee28268f: a SRC1 blend factor with no dual-source module (MOD_DUAL; add its key to the profile's dual_want.tsv) or no dualSrcBlend: the second source reads as z…
+-- rules
+  [game-catchup-stall] perf ×12 L1363: The game's own threads held a frame for 200 ms or more while the GPU was idle and nothing was loading. (peanuts-docs/reference/frame-rate.md#a-fixed-step-mode-chosen-by-a-frame-limit-catches-up-until-the-frame-rate-collapses-android)
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)
