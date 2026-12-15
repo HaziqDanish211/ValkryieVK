@@ -19,5 +19,6 @@
     "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
   },
   "upstreamEvidence": "Valhall Native states the build for Mali G310-G720 (v10+), not G57. A Valhall-bundled malisx2 0.7.0 build initialized on SM-A076B with AHB alias on (pre-4.1 log 20261214-142049). Not verified by ValkyrieVK.",
+  "hostNote": "Peanuts-based hosts: Valhall Native only (AHB alias supplies guest-address memory). Peanuts Native initializes it but turns draws off (no VK_EXT_map_memory_placed).",
   "reason": "Requested by the user: the driver zip Valhall Native ships in its release. MIT (fork LICENSE identical to bmdhacks). NEEDED only libc/libm/libdl/liblog; exports HMI and vk_icd*."
 }

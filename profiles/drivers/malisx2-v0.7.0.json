@@ -19,5 +19,6 @@
     "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
   },
   "upstreamEvidence": "On SM-A076B in Valhall Native 2.1.0 (original release zip): driverInfo v1.r44p1-malisx2.0.7.0.s564adafc16b0, readiness PASS on every check through the AHardwareBuffer dmabuf alias (user-pasted report 2026-12-15, Phase 4.3-V2). Not verified by ValkyrieVK as a package.",
+  "hostNote": "Peanuts-based hosts: Valhall Native only (AHB alias supplies guest-address memory). Peanuts Native initializes it but turns draws off (no VK_EXT_map_memory_placed).",
   "reason": "The malisx2 version the user has seen working in Valhall Native; same-version comparison against the original zip."
 }

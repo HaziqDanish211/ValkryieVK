@@ -1,0 +1,27 @@
+# Source: Valhall Native 2.1.0 in-app global readiness report, pasted by the
+# user on 2026-12-15. Driver: the ValkyrieVK package
+# ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4.zip
+# (SHA-256 3766565f... checked on the device). Verbatim excerpt; every game
+# section visible in the paste has the same 12 PASS lines.
+nxnative readiness report: valhall-native-2.1.0
+Signer: 74a15f47da2f6b6b (SHA-256 of the signing certificate, first 16 hex digits)
+Phone: samsung SM-A076B (Mediatek MT6835), Android 17 (SDK 37), arm64-v8a
+[WARNING] Last game exit: The last game ended (a signal), 31 minutes ago. Settings › Share log sends its log.
+[WARNING] Memory kills: 1 game was stopped for memory in the last 7 days, the last Yesterday. Close other apps before playing.
+[INFO] Diagnostic switches: None in env.txt.
+[INFO] GPU and driver: Mali-G57, Vulkan 1.3.368; driver Mali-G57 (v1.r44p1-malisx2.0.7.0.s29156aed4552), driver ID 9, version 0xb001000, custom driver ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-
+[INFO] GPU driver picked: ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4 (44.1.0 (malisx2 0.7.0+valhall-v4)) (Settings › GPU driver).
+-- game 01007EF00011E000 --
+[PASS] Android 13 or newer: Present (Android SDK 37, needs 33).
+[PASS] Vulkan 1.3 loader: Present (vk.instance: 1.4.0, needs 1.3).
+[PASS] Vulkan 1.3 GPU driver: Present (vk.api: 1.3.368, needs 1.3).
+[PASS] A graphics and compute queue: Present (queue.graphicsCompute: 1, needs 1).
+[PASS] Timeline semaphores: Present (feature.timelineSemaphore: 1, needs 1).
+[PASS] Dynamic rendering: Present (feature.dynamicRendering: 1, needs 1).
+[PASS] Swapchain: Present (ext.VK_KHR_swapchain: 1, needs 1).
+[PASS] Memory map 2: Guest-address memory is available through a GPU-coherent AHardwareBuffer dmabuf alias (memory.ahbAlias=1, memory.ahbGpuCoherent=1).
+[PASS] Placed memory maps: Guest-address memory is available through a GPU-coherent AHardwareBuffer dmabuf alias (memory.ahbAlias=1, memory.ahbGpuCoherent=1).
+[PASS] Placed memory maps: Guest-address memory is available through a GPU-coherent AHardwareBuffer dmabuf alias (memory.ahbAlias=1, memory.ahbGpuCoherent=1).
+[PASS] Texture tables (update after bind): Present (feature.descriptorBindingSampledImageUpdateAfterBind: 1, needs 1).
+[PASS] Texture tables (partially bound): Present (feature.descriptorBindingPartiallyBound: 1, needs 1).
+[PASS] Texture tables (runtime arrays): Present (feature.runtimeDescriptorArray: 1, needs 1).

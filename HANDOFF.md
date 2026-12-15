@@ -95,6 +95,8 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 
 - 4.3-V2a: Valhall Native + malisx2 0.7.0 ASAL → readiness LULUS semua (Memory map 2 & Placed melalui AHB dmabuf alias GPU-coherent). Bukti `logs/phase4/4.3-V2-readiness-malisx2-070-20261215T081230Z/`. Perbandingan "asal boleh, kita tak boleh" tadi ialah 0.7.0 vs 0.7.1 (versi berbeza). Ditambah `profiles/drivers/malisx2-v0.7.0.json` + `releases/*-ALT-malisx2-v0.7.0.zip` (di telefon). Pembetulan: log Valhall 14 Dis `s564adafc16b0` = 0.7.0 asal, bukan build Valhall.
 
+- 4.3-V2d: Valhall Native + pakej ValkyrieVK `…-ALT-malisx2-0.7.0-valhall-fix-v4` → readiness LULUS semua (AHB alias). Pembungkusan kita diterima Valhall. Kesimpulan skop: pakej malisx2 hanya sesuai untuk Valhall Native di antara host berasaskan Peanuts; Peanuts Native tiada draw. Bukti `/workspaces/ValkryieVK/logs/phase4/4.3-V2d-readiness-valhallfix-valkyrie-20261215T081418Z/`.
+
 ## Langkah Seterusnya
 1. 4.3-F1 SIAP (lulus).
 2. 4.3-F2: Valhall Native + zip yang sama.

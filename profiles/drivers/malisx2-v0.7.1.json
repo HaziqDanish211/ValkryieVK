@@ -19,5 +19,6 @@
     "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
   },
   "upstreamEvidence": "Maintainer runs Vulkan CTS on G52, G57 and G615 and lists Eden and Vita3K-Plus as supported loaders; G57 tried on Anbernic RG 476H. Not verified by ValkyrieVK.",
+  "hostNote": "Peanuts-based hosts: Valhall Native only (AHB alias supplies guest-address memory). Peanuts Native initializes it but turns draws off (no VK_EXT_map_memory_placed).",
   "reason": "Independent kbase driver (not PanVK), so it does not share Zenithblue's or Noysz's failure modes. NEEDED only libc/libm/libdl/liblog. Exports HMI and vk_icd*."
 }

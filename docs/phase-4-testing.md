@@ -494,3 +494,23 @@ now separate a 0.7.0→0.7.1 change from a packaging problem:
 |---|---|---|
 | V2b | original `malisx2-0.7.1-11f03ca291.zip` | whether 0.7.1 itself fails on this phone |
 | V2c | `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-v0.7.0.zip` | whether the ValkyrieVK packaging of 0.7.0 works |
+
+### 4.3-V2d — Valhall Native readiness with the ValkyrieVK valhall-fix-v4 package
+
+Evidence: `/workspaces/ValkryieVK/logs/phase4/4.3-V2d-readiness-valhallfix-valkyrie-20261215T081418Z/user-pasted-valhall-readiness-excerpt.txt`.
+
+- Picked: `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4`
+  (`44.1.0 (malisx2 0.7.0+valhall-v4)`); driver `Mali-G57
+  (v1.r44p1-malisx2.0.7.0.s29156aed4552)` — that string is inside the v4
+  library, so the ValkyrieVK copy is what ran.
+- Every check PASS, Memory map 2 and Placed memory maps through the
+  GPU-coherent AHB dmabuf alias, as with the original 0.7.0 (4.3-V2a).
+- So Valhall Native accepts and initializes a ValkyrieVK-packaged malisx2;
+  the packaging is not what blocks malisx2. Launch and play not yet recorded.
+
+Scope of the malisx2 packages (from 4.2-M1, 4.3-V2a, 4.3-V2d): malisx2 has
+no `VK_KHR_map_memory2` / `VK_EXT_map_memory_placed`, so among the
+Peanuts-based hosts it is usable only in **Valhall Native**, whose AHB alias
+supplies guest-address memory. In Peanuts Native it initializes but draws
+nothing. Hosts that do not need placed memory (Eden, Vita3K-Plus, ARMSX2 —
+listed by malisx2 upstream) are untested here and belong to Phase 5.
