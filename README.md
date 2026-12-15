@@ -201,8 +201,10 @@ statically. Runtime behaviour is unverified until Phase 4.
 - [x] **4.2 — Verify discovery and initialization:** confirm the intended
   driver is selected and Vulkan initializes; capture diagnostics.
   ([record](docs/phase-4-testing.md#42--discovery-and-initialization-result))
-- [ ] **4.3 — Run functional tests and workloads:** exercise supported features
+- [x] **4.3 — Run functional tests and workloads:** exercise supported features
   with repeatable tests and record failures and device details.
+  Done 2026-12-15 on one phone: the default package plays FC 27 in Valhall
+  Native; MaliPeanutGPT not covered. See [the record](docs/phase-4-testing.md).
 - [ ] **4.4 — Repeat stability and lifecycle tests:** rerun after clean starts
   and longer sessions; test recovery where practical.
 - [ ] **4.5 — Compare distinct devices:** test different kernel/userspace

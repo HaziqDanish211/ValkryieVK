@@ -17,14 +17,14 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 
 ## Status Fasa Semasa
 - Fasa aktif: Phase 4.1–4.7
-- Subphase semasa: 4.3 — ujian fungsi (4.1 & 4.2 SIAP 2026-12-15).
+- Subphase semasa: 4.4 — kestabilan/lifecycle (4.1–4.3 SIAP 2026-12-15).
 - Larangan: jangan mula Phase 5–6 tanpa arahan jelas pengguna.
 - Status build/ujian: Phase 3 siap. 4.1 siap (prosedur + snapshot asas). Tiada keputusan ujian Phase 4 direkodkan lagi.
 
 ## Tugasan Phase 4 (Claude)
 - [x] 4.1 — Sediakan prosedur ujian selamat dan rollback per-app; jangan gantikan system driver. Rekod: `docs/phase-4-testing.md`.
 - [x] 4.2 — Semak Tailscale ADB/discovery dan initialization dengan driver/profile yang dipilih; rekod bukti. Sistem, Zenithblue, malisx2 lulus init di bawah prosedur; Noysz hanya log pra-4.1.
-- [ ] 4.3 — Jalankan ujian fungsi Peanuts Native, Peanuts Native Mali dan sasaran Switch yang disokong; simpan log.
+- [x] 4.3 — Jalankan ujian fungsi Peanuts Native, Peanuts Native Mali dan sasaran Switch yang disokong; simpan log. SIAP 2026-12-15: lalai lulus di Valhall Native (D1, V2); Peanuts Native tiada draw dengan lalai (faux123 ALT lulus, diabaikan); jurang: MaliPeanutGPT tiada log dengan pakej ValkyrieVK (ditutup atas arahan pengguna).
 - [ ] 4.4 — Ulang ujian kestabilan/lifecycle selepas persediaan dan rollback disahkan.
 - [ ] 4.5 — Bandingkan peranti berbeza hanya apabila bukti/peranti tersedia.
 - [ ] 4.6 — Triage log/regression dan bezakan isu driver, peranti, kernel, firmware, userspace atau aplikasi.

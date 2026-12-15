@@ -1,7 +1,7 @@
 # Phase 4 — Device testing record
 
 **Record date:** 2026-12-15
-**Status:** 4.1 and 4.2 complete. 4.3 in progress. 4.4–4.7 not started.
+**Status:** 4.1–4.3 complete. 4.4 in progress. 4.5–4.7 not started.
 No driver in `releases/` is validated by this document.
 
 ---
@@ -599,3 +599,11 @@ Evidence: `logs/phase4/4.3-D1-valhall-default-20261215T085507Z/`, log `dev.nxnat
 
 Result: **pass** — the default ValkyrieVK package launches and plays FC 27 in
 the primary target app. The second-start cache check moves to 4.4.
+
+### 4.3 closed (2026-12-15, at the user's instruction)
+
+| Host | Default package (MaliSX2 Valhall Fix v4) | Other evidence |
+|---|---|---|
+| Valhall Native 2.1.0 (primary) | **pass** — D1 (13 min), V2 (15 min, identical library) | system driver pass (V1) |
+| Peanuts Native 0.1.11 | fail — draws off (no placed memory; 4.2-M1, same kind of driver) | faux123 ALT pass (F1), not pursued |
+| MaliPeanutGPT CP2 | **not tested** — gap, closed by the user's instruction | user report: runs with system driver |
