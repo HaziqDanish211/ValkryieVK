@@ -163,8 +163,9 @@ statically. Runtime behaviour is unverified until Phase 4.
 - [x] **4.1 — Prepare safe testing and rollback:** document recovery steps
   before replacing or testing a system driver.
   ([record](docs/phase-4-testing.md); rollback drill runs in 4.2)
-- [ ] **4.2 — Verify discovery and initialization:** confirm the intended
+- [x] **4.2 — Verify discovery and initialization:** confirm the intended
   driver is selected and Vulkan initializes; capture diagnostics.
+  ([record](docs/phase-4-testing.md#42--discovery-and-initialization-result))
 - [ ] **4.3 — Run functional tests and workloads:** exercise supported features
   with repeatable tests and record failures and device details.
 - [ ] **4.4 — Repeat stability and lifecycle tests:** rerun after clean starts

@@ -14,13 +14,13 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 
 ## Status Fasa Semasa
 - Fasa aktif: Phase 4.1–4.7
-- Subphase semasa: 4.2 — discovery/initialization + latihan rollback pertama (4.1 SIAP 2026-12-15).
+- Subphase semasa: 4.3 — ujian fungsi (4.1 & 4.2 SIAP 2026-12-15).
 - Larangan: jangan mula Phase 5–6 tanpa arahan jelas pengguna.
 - Status build/ujian: Phase 3 siap. 4.1 siap (prosedur + snapshot asas). Tiada keputusan ujian Phase 4 direkodkan lagi.
 
 ## Tugasan Phase 4 (Claude)
 - [x] 4.1 — Sediakan prosedur ujian selamat dan rollback per-app; jangan gantikan system driver. Rekod: `docs/phase-4-testing.md`.
-- [ ] 4.2 — Semak Tailscale ADB/discovery dan initialization dengan driver/profile yang dipilih; rekod bukti.
+- [x] 4.2 — Semak Tailscale ADB/discovery dan initialization dengan driver/profile yang dipilih; rekod bukti. Sistem, Zenithblue, malisx2 lulus init di bawah prosedur; Noysz hanya log pra-4.1.
 - [ ] 4.3 — Jalankan ujian fungsi Peanuts Native, Peanuts Native Mali dan sasaran Switch yang disokong; simpan log.
 - [ ] 4.4 — Ulang ujian kestabilan/lifecycle selepas persediaan dan rollback disahkan.
 - [ ] 4.5 — Bandingkan peranti berbeza hanya apabila bukti/peranti tersedia.
@@ -74,10 +74,15 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 - Pembetulan: larian `122310` ialah Noysz, bukan Zenithblue.
 - 4.2-M1 (FC 27, malisx2 0.7.1): discovery/init LULUS (driver `v1.r44p1-malisx2.0.7.1`, Vulkan 1.3.368); fungsi GAGAL — tiada `VK_KHR_map_memory2`/`VK_EXT_map_memory_placed`, Peanuts matikan draw; jalan 66.8 s, 665 frame, tiada crash. Bukti: `logs/phase4/4.2-malisx2-fc27-20261215T072049Z/`. Kesimpulan: tiada driver beri FC 27 berfungsi di Peanuts Native pada SM-A076B; Zenithblue sahaja lulus readiness → hang-nya penyekat utama.
 - Rujukan pembaikan sisi-emulator (permintaan pengguna): Valhall Native v2.1.0 (`dev.nxnative.android.mali`, fallback AHB dmabuf untuk placed memory) dan MaliPeanutGPT community-preview-2 (`dev.nxnative.peanutmali.m9b4.test`, laluan staging driver stok). APK disahkan SHA dan disimpan dalam `.work/apks/`; pin & hash dalam `docs/phase-4-testing.md`. Zip asal malisx2 0.7.1 di-push ke `/sdcard/Download/` (SHA disahkan). Dipasang 2026-12-15 dengan kebenaran pengguna (sandaran saves dahulu). Valhall Native sebenarnya sudah ada sejak 12-11 (`dev.nxnative.android.mali`); log lama: driver sistem + AHB alias ON, tiada crash, sehingga frame 366; Zenithblue berhenti di titik sama seperti Peanuts Native; Noysz crash di alamat sama (`+0xb41700`) → punca berkemungkinan driver.
+- Laporan pengguna: FC 27 di Valhall Native + driver sistem pernah dimain, lancar, hanya glitch visual pada model pemain. Log menyokong: 6 sesi 8–22 minit, tiada crash. Petunjuk 4.6: 2 shader fragmen guna SRC1 blend tanpa modul dual-source (`dual_want.tsv` profil host) → "second source reads as zero"; belum disahkan ia shader model pemain.
 - Driver baharu (permintaan pengguna): `profiles/drivers/malisx2-v0.7.1.json` (bmdhacks/malisx2 v0.7.1, `libvulkan_malisx2.so`, kbase bersih, bukan PanVK). `package_drivers.py` kini sokong medan `library`/`vendor`. Zip `releases/*-ALT-malisx2-v0.7.1.zip`, hash `logs/release-sha256-phase4.txt`. Zip Peanuts sudah di-push ke `/sdcard/Download/` (SHA disahkan di peranti). Pembetulan malisx2 TIDAK di-port ke Zenithblue/Noysz (binari pihak ketiga + polisi Panfrost).
 
 ## Langkah Seterusnya
-Phase 4.2: (1) R1 SIAP. (1b) Z1 Zenithblue GAGAL (hang). (1c) malisx2 FC 27 SIAP (tiada draw). (1d) UTAMA: Valhall Native 2.1.0 + driver sistem pada FC 27 (larian rasmi 4.2-V1, catat apa yang dipaparkan). (1e) MaliPeanutGPT CP2 + driver sistem. (1f) Zenithblue + satu suis app sahaja (cth. `DM_VK_GPL=0` atau `DM_VK_PREWARM=0`) untuk asingkan hang. (2) Pilih semula `ValkyrieVK-MaliG57-Switch-Peanuts` (Zenithblue) untuk satu game, readiness, `phase4_collect.sh 4.2-zenithblue`. (3) Ulang untuk Peanuts Native Mali. Rekod dalam matriks `docs/phase-4-testing.md`.
+Phase 4.3 (ujian fungsi, FC 27, SM-A076B), satu perubahan setiap larian, `phase4_collect.sh 4.3-<run>` selepas setiap satu:
+1. 4.3-V1: Valhall Native 2.1.0 + driver sistem, 10 minit perlawanan; pengguna catat apa yang dipaparkan (menu/perlawanan/glitch model pemain) + tangkapan skrin glitch.
+2. 4.3-P1: MaliPeanutGPT CP2 + driver sistem (bina semula shader dahulu).
+3. 4.3-V2: Valhall Native + zip asal malisx2 0.7.1 (`/sdcard/Download/malisx2-0.7.1-11f03ca291.zip`).
+4. Zenithblue/Noysz: hanya untuk triage 4.6 (hang/crash disahkan merentas dua host).
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

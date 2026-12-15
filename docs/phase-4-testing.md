@@ -1,7 +1,7 @@
 # Phase 4 — Device testing record
 
 **Record date:** 2026-12-15
-**Status:** 4.1 complete (procedure and baseline). 4.2 in progress. 4.3–4.7 not started.
+**Status:** 4.1 and 4.2 complete. 4.3 next. 4.4–4.7 not started.
 No driver in `releases/` is validated by this document.
 
 ---
@@ -226,10 +226,10 @@ All on EA SPORTS FC 27 `0100C49025D3E000`, from `logs/phase4/4.2-post-install-20
 
 | Log | Host | Driver (as logged) | Observed |
 |---|---|---|---|
-| `20261212-130434`, `-160511`, `-195841`, `20261213-072349` | 2.0.0 | system ARM r56p0 | no placed maps; no crash; up to frame 366 |
+| `20261212-130434`, `-160511`, `-195841`, `20261213-072349` | 2.0.0 | system ARM r56p0 | no placed maps; no crash; ran to frames 21459 (1041 s), 7562 (505 s), 22221 (1249 s), 20386 (1323 s) |
 | `20261212-160051` | 2.0.0 | panvk_faux123 v2.0.0 | placed memory passed; frame 31; stopped by user |
 | `20261214-142049` | 2.1.0 | malisx2 `0.7.0.s564adafc16b0` (Valhall build) | **AHardwareBuffer guest memory alias: on**; prewarm only, log ends |
-| `20261214-142103`, `-143009` | 2.1.0 | system ARM r56p0 | **AHB alias on**; draws not turned off; frames 120–122; 19 `[RED]` lines (mostly dual-source blend) |
+| `20261214-142103`, `-143009` | 2.1.0 | system ARM r56p0 | **AHB alias on**; draws not turned off; no crash; frames 10442 (527 s) and 13050 (929 s); 19 `[RED]` lines, 16 of them dual-source blend |
 | `20261215-142031` | 2.1.0 | Zenithblue `795ca7ff3e` | placed memory passed, then **the same stop point as 4.2-Z1** in Peanuts Native; stopped by user |
 | `20261215-142114` | 2.1.0 | Noysz `74915219da` | placed probe failed; SIGSEGV with `lr` `libvulkan_panfrost.so+0xb41700`, **the same address as in Peanuts Native** |
 
@@ -242,3 +242,36 @@ Triage notes (for 4.6, not conclusions yet):
   with malisx2, so the missing `VK_EXT_map_memory_placed` no longer turns
   draws off there. Whether the picture is correct needs a run with an
   on-screen check.
+
+Correction: the first version of the table above gave frame numbers from the
+first `frame N` match in each log; the figures now are the last frame logged.
+
+### User report: Valhall Native + system driver, FC 27 (before 4.2)
+
+The user reports having played FC 27 in Valhall Native on this phone: it
+runs and is smooth overall; the only problem seen is a visual glitch on the
+player (footballer) models. This matches the logs above: six system-driver
+sessions of 8–22 minutes each, none crashed.
+
+Lead for 4.6, not a conclusion: every 2.1.0 system-driver log has
+`fragment shader …: a SRC1 blend factor with no dual-source module (MOD_DUAL;
+add its key to the profile's dual_want.tsv) or no dualSrcBlend: the second
+source reads as zero` for two fragment shaders. The system driver reports
+`dualSrcBlend=1`, so the missing part is the host's per-game dual-source
+module list, not the driver. Whether those two shaders draw the player
+models has not been checked.
+
+## 4.2 — Discovery and initialization: result
+
+Complete on SM-A076B. Under the 4.1 procedure, Peanuts Native picked and
+initialized each driver as logged, and the R1 rollback returned it to the
+system driver:
+
+| Driver | Logged identity | Vulkan | Init |
+|---|---|---|---|
+| System | `Mali-G57 MC2 v1.r56p0-19eac0…`, ID 9 | 1.4.343 | pass (4.2-R1-b) |
+| Zenithblue | panvk `795ca7ff3e` p0175, ID 20 | 1.3.363 | pass; hangs after init (4.2-Z1) |
+| malisx2 0.7.1 | `v1.r44p1-malisx2.0.7.1.s0df442a59f8f`, ID 9 | 1.3.368 | pass (4.2-M1) |
+| Noysz test9 | panvk `74915219da`, ID 20 | 1.3.363 | pass in pre-4.1 logs only; not re-run under the procedure |
+
+Functional results start in 4.3.
