@@ -118,6 +118,7 @@ are git-ignored, so the run directories are kept locally; commit the
 | 4.2-R1-a | Peanuts Native | `ValkyrieVK-MaliG57-Switch-Peanuts` (readiness file unchanged since 14:19) | not re-run | **not verified** — user reported R1 done, but no file under the app's data or `Download/` changed after 14:25 (device time 15:08) and logcat has no `nxnative` lines | `logs/phase4/4.2-rollback-drill-20261215T070841Z/` |
 | 4.2-R1-b | Peanuts Native (global readiness) | System — `Mali-G57 MC2 v1.r56p0-19eac0…`, driver ID 9 | `GPU driver picked: System`; every listed game FAILs *Placed memory maps* only | **R1 rollback PASS** (user-supplied in-app report; ADB: system Vulkan SHA unchanged). The per-game file `readiness-0100C49025D3E000.txt` was not refreshed and still names the custom driver. | `logs/phase4/4.2-rollback-drill-b-20261215T070948Z/user-pasted-readiness-excerpt.txt` |
 | 4.2-Z1 | Peanuts Native, EA SPORTS FC 27 `0100C49025D3E000` | `ValkyrieVK-MaliG57-Switch-Peanuts` — panvk `795ca7ff3e` p0175 (Zenithblue) | PASS (`memory.placedUsable=1`) | **FAIL — hang at loading.** Log `…-20261215-151123.log` (124 lines) stops after `guest placed memory: passed` and the Frostbite/thread-placement lines; the pipeline-cache and prewarm steps never start, so no `vk_pipelines-ValkyrieVK-MaliG57-Switch-Peanuts-*` cache file exists. No crash record. Process still alive (PID 9632, state S) at 15:13. Same stop point as the pre-4.1 run `141932` → 2/2. User reports Noysz ALT gets further on the same game. | `logs/phase4/4.2-zenithblue-fc27-20261215T071354Z/` |
+| 4.2-M1 | Peanuts Native, EA SPORTS FC 27 `0100C49025D3E000` | `…-ALT-malisx2-v0.7.1` — `Mali-G57 (v1.r44p1-malisx2.0.7.1.s0df442a59f8f)`, Vulkan 1.3.368, driver ID 9 | **FAIL** 2 checks: `VK_KHR_map_memory2` and `VK_EXT_map_memory_placed` not reported (`memory.placedProbe=failed … (entry points, -8)`) | **Initializes, runs, draws nothing.** Log `…-20261215-151910.log`: prewarm 556/556 pipelines in 47.9 s, ran to frame 665 (66.8 s), no crash, stopped by the user. Peanuts turned draws and dispatches off (`no placed guest memory, so the GPU would see no pool`); 43 `[RED]` lines, all about guest memory not being placed. Discovery/initialization: pass. Functional: fail for this app. | `logs/phase4/4.2-malisx2-fc27-20261215T072049Z/` |
 
 ### Runs found on the device before 4.1 (not Phase 4 results)
 
@@ -165,5 +166,20 @@ malisx2's fixes are not ported into the Zenithblue or Noysz binaries:
 those are unmodified third-party PanVK builds, and changing PanVK code is
 outside what this project may generate (Panfrost policy, G1–G3). malisx2 is
 offered as a separate driver instead. The library contains the string
-`VK_EXT_map_memory_placed`, but whether it advertises that extension on
-this phone is only known once Peanuts' readiness check runs with it.
+`VK_EXT_map_memory_placed`, but on this phone it advertises neither that
+extension nor `VK_KHR_map_memory2` (4.2-M1). It is therefore not usable for
+Peanuts Native, which requires placed memory; it remains a candidate for
+emulators that do not (Eden, Vita3K-Plus).
+
+### 4.2 summary for Peanuts Native on SM-A076B (FC 27)
+
+| Driver | Placed memory | Outcome |
+|---|---|---|
+| System (ARM r56p0) | not reported | readiness FAIL; nothing drawn |
+| Zenithblue `795ca7ff3e` | passed | hangs before pipeline-cache load (2/2) |
+| Noysz FourFectVK test9 | probe failed (-5) | frames presented, then SIGSEGV in `libvulkan_panfrost.so` |
+| malisx2 0.7.1 | not reported | runs, but Peanuts turns draws off; nothing drawn |
+
+No driver currently gives a working FC 27 in Peanuts Native on this phone.
+Zenithblue is the only one that passes every readiness check, so its hang is
+the blocker to triage (4.6).
