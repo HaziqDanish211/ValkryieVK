@@ -2,7 +2,7 @@
 # ValkyrieVK G1–G3 gate on Mesa 26.3.1.
 #
 #   1. kernel ABI gate: build kbase-g1-probe (host tests + fake kbase) and
-#      run it with --all on the device (G1-01..16, G2-01..02, G3-01..05)
+#      run it with --all on the device (G1-01..19, G2-01..02, G3-01..05)
 #   2. policy gate: every patch in patches/valkyrie/series passes
 #      scripts/check-patch-policy.sh (human authorship for src/panfrost)
 #   3. Mesa gate (--mesa): build .work/mesa-valkyrie for Android API 35 and

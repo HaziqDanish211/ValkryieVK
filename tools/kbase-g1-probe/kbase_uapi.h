@@ -117,6 +117,31 @@ union kbase_ioctl_get_cpu_gpu_timeinfo {
 #define BASE_MEM_PROT_GPU_WR  (1ull << 3)
 #define BASE_MEM_GROW_ON_GPF  (1ull << 9)
 #define BASE_MEM_SAME_VA      (1ull << 13)
+#define BASE_MEM_NEED_MMAP    (1ull << 14)
+
+/* dma-buf (UMM) import, ioctl 22. phandle points at an int fd. */
+union kbase_ioctl_mem_import {
+   struct {
+      uint64_t flags;
+      uint64_t phandle;
+      uint32_t type;
+      uint32_t padding;
+   } in;
+   struct {
+      uint64_t flags;
+      uint64_t gpu_va;
+      uint64_t va_pages;
+   } out;
+};
+#define KBASE_IOCTL_MEM_IMPORT _IOWR(KBASE_IOCTL_TYPE, 22, union kbase_ioctl_mem_import)
+#define BASE_MEM_IMPORT_TYPE_UMM 2u
+
+/* Atom external resource: GPU VA of an imported region | access bit. */
+struct base_external_resource {
+   uint64_t ext_resource;
+};
+#define BASE_EXT_RES_ACCESS_EXCLUSIVE 1ull
+#define BASE_JD_REQ_EXTERNAL_RESOURCES (1u << 8)
 
 #define BASE_MEM_MAP_TRACKING_HANDLE (3ull << 12)
 

@@ -5,7 +5,8 @@
  * Exercises the Mali kbase (JM) kernel interface that a PanVK kbase backend
  * depends on: property query before a context exists, version handshake,
  * context creation, SAME_VA memory lifecycle, timestamps and, with --events,
- * the job-completion event path used by synchronization (G3).
+ * the job-completion event path used by synchronization (G3) and, with
+ * --import, dma-buf import into the GPU address space.
  *
  * It does not implement or modify any Mesa driver code.
  */
@@ -13,7 +14,11 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
+#include <linux/dma-buf.h>
+#include <linux/dma-heap.h>
 #include <poll.h>
+#include <setjmp.h>
+#include <signal.h>
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -27,7 +32,7 @@
 #include "gpuprops.h"
 #include "kbase_uapi.h"
 
-#define PROBE_VERSION "0.2.0"
+#define PROBE_VERSION "0.3.0"
 #define PAGE 4096u
 
 enum status { ST_PASS, ST_FAIL, ST_WARN, ST_SKIP, ST_INFO };
@@ -62,6 +67,8 @@ struct options {
    unsigned event_timeout_ms;
    bool gpu_jobs;
    bool sync;
+   bool import;
+   const char *heap;
    unsigned job_core_req;
 };
 
@@ -71,10 +78,13 @@ usage(const char *argv0)
    fprintf(stderr,
            "usage: %s [--device /dev/maliN] [--events] [--atom-stride N]\n"
            "          [--uk-minor N] [--event-timeout-ms N]\n"
-           "          [--gpu-jobs] [--sync] [--all] [--job-core-req N]\n"
+           "          [--gpu-jobs] [--sync] [--import] [--heap PATH] [--all]\n"
+           "          [--job-core-req N]\n"
            "  --events    dependency-only atoms and completion events (G3-01/02)\n"
            "  --gpu-jobs  v9 WRITE_VALUE job and 2-job chain on the GPU (G2-01/02)\n"
            "  --sync      kbase sync_file export/import via soft jobs (G3-03..05)\n"
+           "  --import    dma-buf import and GPU write through it (G1-17..19)\n"
+           "  --heap      dma-buf heap for --import (default /dev/dma_heap/system)\n"
            "  --all       all of the above\n",
            argv0);
 }
@@ -101,6 +111,8 @@ parse_options(int argc, char **argv, struct options *o)
    o->event_timeout_ms = 5000;
    o->gpu_jobs = false;
    o->sync = false;
+   o->import = false;
+   o->heap = "/dev/dma_heap/system";
    o->job_core_req = BASE_JD_REQ_CS;
 
    for (int i = 1; i < argc; i++) {
@@ -115,8 +127,13 @@ parse_options(int argc, char **argv, struct options *o)
          o->gpu_jobs = true;
       } else if (!strcmp(a, "--sync")) {
          o->sync = true;
+      } else if (!strcmp(a, "--import")) {
+         o->import = true;
+      } else if (!strcmp(a, "--heap") && v) {
+         o->heap = v;
+         i++;
       } else if (!strcmp(a, "--all")) {
-         o->events = o->gpu_jobs = o->sync = true;
+         o->events = o->gpu_jobs = o->sync = o->import = true;
       } else if (!strcmp(a, "--job-core-req") && v) {
          if (parse_uint(v, &o->job_core_req))
             return -1;
@@ -815,6 +832,389 @@ handshake(int fd, unsigned uk_minor, struct kbase_ioctl_version_check *v)
    return 0;
 }
 
+/* G1-17..19: dma-buf (UMM) import, the path WSI/AHB buffers take. */
+#define IMPORT_PAGES 4u
+#define IMPORT_FILL 0xdeadbeefu
+#define IMPORT_VALUE 0x56414c4bu
+#define IMPORT_OFFSET 0x100u
+
+struct dmabuf {
+   int fd;
+   uint32_t *cpu;
+   size_t size;
+};
+
+struct kbase_import {
+   uint64_t gpu_va;
+   uint64_t flags;
+   uint64_t va_pages;
+   void *map;
+   bool cpu_access;
+   const char *freed_by;
+};
+
+static int
+dmabuf_sync(int fd, uint64_t flags)
+{
+   struct dma_buf_sync s = { .flags = flags };
+   while (ioctl(fd, DMA_BUF_IOCTL_SYNC, &s) < 0) {
+      if (errno != EINTR && errno != EAGAIN)
+         return -errno;
+   }
+   return 0;
+}
+
+static int
+dmabuf_alloc(const char *heap_path, size_t size, struct dmabuf *out)
+{
+   int heap = open(heap_path, O_RDONLY | O_CLOEXEC);
+   if (heap < 0)
+      return -errno;
+   struct dma_heap_allocation_data d = {
+      .len = size, .fd_flags = O_RDWR | O_CLOEXEC,
+   };
+   int ret = ioctl(heap, DMA_HEAP_IOCTL_ALLOC, &d) < 0 ? -errno : 0;
+   close(heap);
+   if (ret)
+      return ret;
+   void *cpu = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, (int)d.fd, 0);
+   if (cpu == MAP_FAILED) {
+      ret = -errno;
+      close((int)d.fd);
+      return ret;
+   }
+   out->fd = (int)d.fd;
+   out->cpu = cpu;
+   out->size = size;
+   return 0;
+}
+
+static void
+dmabuf_release(struct dmabuf *b)
+{
+   if (b->cpu)
+      munmap(b->cpu, b->size);
+   if (b->fd >= 0)
+      close(b->fd);
+   b->cpu = NULL;
+   b->fd = -1;
+}
+
+static int
+dmabuf_fill(struct dmabuf *b, uint32_t value)
+{
+   int ret = dmabuf_sync(b->fd, DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE);
+   if (ret)
+      return ret;
+   for (size_t i = 0; i < b->size / 4; i++)
+      b->cpu[i] = value;
+   return dmabuf_sync(b->fd, DMA_BUF_SYNC_END | DMA_BUF_SYNC_WRITE);
+}
+
+/*
+ * Import with CPU access first so the kbase mapping can be compared with the
+ * dma-buf mapping; fall back to a GPU-only import if the kernel refuses CPU
+ * flags on UMM memory. SAME_VA and NEED_MMAP imports return an mmap cookie
+ * (SM-A076B r56p0 answers NEED_MMAP with cookie 0x41000); the address mmap
+ * returns on the kbase fd is the GPU VA.
+ */
+static int
+kbase_import_dmabuf(int fd, int dmabuf_fd, struct kbase_import *out)
+{
+   static const uint64_t gpu = BASE_MEM_PROT_GPU_RD | BASE_MEM_PROT_GPU_WR;
+   static const uint64_t cpu = BASE_MEM_PROT_CPU_RD | BASE_MEM_PROT_CPU_WR;
+   int handle = dmabuf_fd;
+   union kbase_ioctl_mem_import im;
+   int ret = 0;
+
+   memset(out, 0, sizeof(*out));
+   for (int attempt = 0; attempt < 2; attempt++) {
+      memset(&im, 0, sizeof(im));
+      im.in.flags = gpu | BASE_MEM_SAME_VA | (attempt == 0 ? cpu : 0);
+      im.in.phandle = (uint64_t)(uintptr_t)&handle;
+      im.in.type = BASE_MEM_IMPORT_TYPE_UMM;
+      if (ioctl(fd, KBASE_IOCTL_MEM_IMPORT, &im) == 0) {
+         out->cpu_access = attempt == 0;
+         ret = 0;
+         break;
+      }
+      ret = -errno;
+   }
+   if (ret)
+      return ret;
+
+   out->flags = im.out.flags;
+   out->va_pages = im.out.va_pages;
+   if (!(im.out.flags & (BASE_MEM_SAME_VA | BASE_MEM_NEED_MMAP))) {
+      out->gpu_va = im.out.gpu_va;
+      return 0;
+   }
+   int prot = out->cpu_access ? PROT_READ | PROT_WRITE : PROT_NONE;
+   void *map = mmap(NULL, (size_t)im.out.va_pages * PAGE, prot, MAP_SHARED, fd,
+                    (off_t)im.out.gpu_va);
+   if (map == MAP_FAILED) {
+      ret = -errno;
+      struct kbase_ioctl_mem_free f = { .gpu_addr = im.out.gpu_va };
+      ioctl(fd, KBASE_IOCTL_MEM_FREE, &f);
+      return ret;
+   }
+   out->map = map;
+   out->gpu_va = (uint64_t)(uintptr_t)map;
+   return 0;
+}
+
+/*
+ * Drops the CPU mapping first; if the region survives that, MEM_FREE it.
+ * im->freed_by records which step released the region.
+ */
+static int
+kbase_import_release(int fd, struct kbase_import *im)
+{
+   uint64_t v;
+   if (im->map && munmap(im->map, (size_t)im->va_pages * PAGE) < 0)
+      return -errno;
+   bool mapped = im->map != NULL;
+   im->map = NULL;
+   if (mapped && mem_query(fd, im->gpu_va, KBASE_MEM_QUERY_VA_SIZE, &v) != 0) {
+      im->freed_by = "munmap";
+      return 0;
+   }
+   struct kbase_ioctl_mem_free f = { .gpu_addr = im->gpu_va };
+   if (ioctl(fd, KBASE_IOCTL_MEM_FREE, &f) < 0)
+      return -errno;
+   if (mem_query(fd, im->gpu_va, KBASE_MEM_QUERY_VA_SIZE, &v) == 0)
+      return -EBUSY;
+   im->freed_by = "MEM_FREE";
+   return 0;
+}
+
+/*
+ * Submit one WRITE_VALUE job that stores IMPORT_VALUE at gpu_va + IMPORT_OFFSET,
+ * optionally declaring the import as an exclusive external resource. Returns
+ * the completion event code in *code (0 when no event arrived).
+ */
+static int
+write_into_import(int fd, const struct options *o, uint64_t import_va, bool extres,
+                  uint8_t atom_number, uint32_t *code, uint32_t *job_exc)
+{
+   struct kbase_alloc buf;
+   uint64_t flags = 0;
+   int ret = alloc_same_va(fd, 2, 2, BASE_MEM_SAME_VA, 0, &buf, &flags);
+   if (ret)
+      return ret;
+   uint8_t *base = buf.cpu;
+   memset(base, 0, buf.size);
+   uint8_t *atoms = base + PAGE;
+   struct base_external_resource *res = (struct base_external_resource *)(base + 512);
+
+   write_value_job((uint32_t *)base, 1, 0, 0, import_va + IMPORT_OFFSET, IMPORT_VALUE);
+   res[0].ext_resource = import_va | BASE_EXT_RES_ACCESS_EXCLUSIVE;
+   uint32_t req = o->job_core_req | (extres ? BASE_JD_REQ_EXTERNAL_RESOURCES : 0);
+   put_atom(atoms, atom_number, req, buf.gpu_va, 0, 0);
+   if (extres) {
+      struct base_jd_atom *a = (struct base_jd_atom *)atoms;
+      a->extres_list = buf.gpu_va + 512;
+      a->nr_extres = 1;
+   }
+   __atomic_thread_fence(__ATOMIC_SEQ_CST);
+
+   *code = 0;
+   ret = submit_atoms(fd, atoms, 1, o->atom_stride);
+   if (!ret) {
+      struct ev_set set;
+      ret = collect_events(fd, 1, o->event_timeout_ms, &set);
+      if (!ret)
+         *code = set.ev[0].event_code;
+   }
+   *job_exc = ((volatile uint32_t *)base)[0];
+   int fret = free_alloc(fd, &buf);
+   return ret ? ret : fret;
+}
+
+/* Reads back through the exporter's own mapping, as a consumer would. */
+static int
+dmabuf_check(struct dmabuf *b, uint32_t *at_offset, unsigned *untouched_bad)
+{
+   int ret = dmabuf_sync(b->fd, DMA_BUF_SYNC_START | DMA_BUF_SYNC_READ);
+   if (ret)
+      return ret;
+   *at_offset = b->cpu[IMPORT_OFFSET / 4];
+   *untouched_bad = 0;
+   for (size_t i = 0; i < b->size / 4; i++)
+      if (i != IMPORT_OFFSET / 4 && b->cpu[i] != IMPORT_FILL)
+         (*untouched_bad)++;
+   return dmabuf_sync(b->fd, DMA_BUF_SYNC_END | DMA_BUF_SYNC_READ);
+}
+
+static int open_context(const struct options *o, void **tracking);
+
+static sigjmp_buf view_jmp;
+
+static void
+view_fault(int sig)
+{
+   siglongjmp(view_jmp, sig);
+}
+
+/*
+ * Reads the first and last word of the kbase CPU mapping of an import.
+ * On SM-A076B (r56p0) touching that mapping raises SIGBUS, so the access is
+ * guarded and the fault is reported instead of killing the probe.
+ */
+static int
+read_kbase_view(volatile uint32_t *k, uint32_t *first, uint32_t *last)
+{
+   struct sigaction sa, old_bus, old_segv;
+   memset(&sa, 0, sizeof(sa));
+   sa.sa_handler = view_fault;
+   sigemptyset(&sa.sa_mask);
+   sigaction(SIGBUS, &sa, &old_bus);
+   sigaction(SIGSEGV, &sa, &old_segv);
+   int sig = sigsetjmp(view_jmp, 1);
+   if (sig == 0) {
+      *first = k[0];
+      *last = k[IMPORT_PAGES * PAGE / 4 - 1];
+   }
+   sigaction(SIGBUS, &old_bus, NULL);
+   sigaction(SIGSEGV, &old_segv, NULL);
+   return sig;
+}
+
+static void
+check_import_no_extres(const struct options *o)
+{
+   void *tracking = NULL;
+   int fd = open_context(o, &tracking);
+   if (fd < 0) {
+      report(ST_WARN, "G1-19", "import-no-extres: fresh context: %s", strerror(-fd));
+      return;
+   }
+   struct dmabuf b = { .fd = -1 };
+   struct kbase_import im;
+   uint32_t code = 0, exc = 0, got = 0;
+   unsigned bad = 0;
+   int ret = dmabuf_alloc(o->heap, IMPORT_PAGES * PAGE, &b);
+   if (!ret)
+      ret = dmabuf_fill(&b, IMPORT_FILL);
+   if (ret) {
+      report(ST_WARN, "G1-19", "import-no-extres: dma-buf: %s", strerror(-ret));
+      goto out;
+   }
+   if ((ret = kbase_import_dmabuf(fd, b.fd, &im))) {
+      report(ST_WARN, "G1-19", "import-no-extres: MEM_IMPORT: %s", strerror(-ret));
+      goto out;
+   }
+   ret = write_into_import(fd, o, im.gpu_va, false, 51, &code, &exc);
+   int cret = dmabuf_check(&b, &got, &bad);
+   /* Either outcome is a valid kernel behaviour; the backend must know which. */
+   report(ST_INFO, "G1-19",
+          "import-no-extres: submit=%s event=0x%x job_exception=0x%x value=0x%08x -> %s",
+          ret ? strerror(-ret) : "ok", code, exc, cret ? 0 : got,
+          !ret && !cret && code == BASE_JD_EVENT_DONE && got == IMPORT_VALUE
+             ? "import is GPU-mapped at import time; extres optional"
+             : "import needs BASE_JD_REQ_EXTERNAL_RESOURCES on every atom");
+   kbase_import_release(fd, &im);
+out:
+   dmabuf_release(&b);
+   munmap(tracking, PAGE);
+   close(fd);
+}
+
+static void
+check_import(int fd, const struct options *o)
+{
+   struct dmabuf b = { .fd = -1 };
+   struct kbase_import im = { 0 };
+   bool imported = false;
+   int ret = dmabuf_alloc(o->heap, IMPORT_PAGES * PAGE, &b);
+   if (ret) {
+      report(ST_FAIL, "G1-17", "import: dma-buf alloc from %s: %s", o->heap, strerror(-ret));
+      return;
+   }
+   if ((ret = dmabuf_fill(&b, IMPORT_FILL))) {
+      report(ST_FAIL, "G1-17", "import: DMA_BUF_IOCTL_SYNC: %s", strerror(-ret));
+      goto out;
+   }
+   if ((ret = kbase_import_dmabuf(fd, b.fd, &im))) {
+      report(ST_FAIL, "G1-17", "import: MEM_IMPORT UMM: %s", strerror(-ret));
+      goto out;
+   }
+   imported = true;
+   uint64_t va_size = 0;
+   int qret = mem_query(fd, im.gpu_va, KBASE_MEM_QUERY_VA_SIZE, &va_size);
+   const char *view = "not CPU-mapped";
+   bool view_ok = true;
+   if (im.map && im.cpu_access) {
+      uint32_t first = 0, last = 0;
+      int sig = read_kbase_view(im.map, &first, &last);
+      if (sig) {
+         view = sig == SIGBUS ? "kbase CPU mapping faults (SIGBUS): CPU access must use the "
+                                "dma-buf mmap"
+                              : "kbase CPU mapping faults (SIGSEGV): CPU access must use the "
+                                "dma-buf mmap";
+      } else {
+         view_ok = first == IMPORT_FILL && last == IMPORT_FILL;
+         view = view_ok ? "kbase mapping shows dma-buf contents" : "kbase mapping differs";
+      }
+   }
+   bool ok = !qret && va_size == IMPORT_PAGES && im.va_pages == IMPORT_PAGES && view_ok;
+   report(ok ? ST_PASS : ST_FAIL, "G1-17",
+          "import: UMM %u pages gpu_va=0x%" PRIx64 " out_flags=0x%" PRIx64
+          " (same_va=%d need_mmap=%d cpu_access=%d) query=%s; %s",
+          IMPORT_PAGES, im.gpu_va, im.flags, !!(im.flags & BASE_MEM_SAME_VA),
+          !!(im.flags & BASE_MEM_NEED_MMAP), im.cpu_access,
+          qret ? strerror(-qret) : "ok", view);
+   if (!ok)
+      goto out;
+
+   uint32_t code = 0, exc = 0, got = 0;
+   unsigned bad = 0;
+   ret = write_into_import(fd, o, im.gpu_va, true, 50, &code, &exc);
+   int cret = ret ? 0 : dmabuf_check(&b, &got, &bad);
+   ok = !ret && !cret && code == BASE_JD_EVENT_DONE && got == IMPORT_VALUE && bad == 0;
+   report(ok ? ST_PASS : ST_FAIL, "G1-18",
+          "import-gpu-write: extres atom submit=%s event=0x%x job_exception=0x%x "
+          "dma-buf[0x%x]=0x%08x untouched_changed=%u sync=%s",
+          ret ? strerror(-ret) : "ok", code, exc, IMPORT_OFFSET, got, bad,
+          cret ? strerror(-cret) : "ok");
+
+out:
+   if (imported) {
+      ret = kbase_import_release(fd, &im);
+      if (ret)
+         report(ST_FAIL, "G1-17", "import: release: %s", strerror(-ret));
+      else
+         report(ST_INFO, "G1-17", "import: region released by %s (MEM_QUERY now fails)",
+                im.freed_by);
+   }
+   dmabuf_release(&b);
+   if (imported)
+      check_import_no_extres(o);
+}
+
+static int
+open_context(const struct options *o, void **tracking)
+{
+   int fd = open(o->device, O_RDWR | O_CLOEXEC);
+   if (fd < 0)
+      return -errno;
+   struct kbase_ioctl_version_check v;
+   struct kbase_ioctl_set_flags f = { 0 };
+   int r = handshake(fd, o->uk_minor, &v);
+   if (!r && ioctl(fd, KBASE_IOCTL_SET_FLAGS, &f) < 0)
+      r = -errno;
+   if (!r) {
+      *tracking = mmap(NULL, PAGE, PROT_NONE, MAP_SHARED, fd, BASE_MEM_MAP_TRACKING_HANDLE);
+      if (*tracking == MAP_FAILED)
+         r = -errno;
+   }
+   if (r) {
+      close(fd);
+      return r;
+   }
+   return fd;
+}
+
 static void
 check_reopen(const struct options *o)
 {
@@ -847,8 +1247,10 @@ main(int argc, char **argv)
       return 2;
    }
 
-   printf("kbase-g1-probe %s device=%s events=%d gpu_jobs=%d sync=%d atom_stride=%u job_core_req=0x%x\n",
-          PROBE_VERSION, o.device, o.events, o.gpu_jobs, o.sync, o.atom_stride, o.job_core_req);
+   printf("kbase-g1-probe %s device=%s events=%d gpu_jobs=%d sync=%d import=%d atom_stride=%u "
+          "job_core_req=0x%x\n",
+          PROBE_VERSION, o.device, o.events, o.gpu_jobs, o.sync, o.import, o.atom_stride,
+          o.job_core_req);
 
    int fd = open(o.device, O_RDWR | O_CLOEXEC);
    if (fd < 0) {
@@ -949,6 +1351,10 @@ main(int argc, char **argv)
       check_sync(fd, &o);
    else
       report(ST_SKIP, "G3-03", "sync-file: pass --sync to run");
+   if (o.import)
+      check_import(fd, &o);
+   else
+      report(ST_SKIP, "G1-17", "import: pass --import to run");
 
    munmap(tracking, PAGE);
 close_fd:

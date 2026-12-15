@@ -1,6 +1,6 @@
 # HANDOFF.md
 
-## FASA AKTIF HARI INI: Aliran kerja G1–G3 (arahan pengguna 2026-12-15) — G1 kerja dibenarkan sedang berjalan; fasa 0–6 kekal SIAP
+## FASA AKTIF HARI INI: Aliran kerja G1–G3 (arahan pengguna 2026-12-15) — kerja dibenarkan G1–G3 SIAP (probe 0.3.0, 24/24); kod `src/panfrost` BLOCKED (perlu tulisan manusia); fasa 0–6 kekal SIAP
 
 ## KEPUTUSAN HALA TUJU (2026-12-15, dipersetujui pengguna)
 ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDAK diubah:
@@ -122,7 +122,7 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - `CLAUDE.md` dikemas kini kepada mod autonomi maksimum untuk kerja yang dibenarkan, dengan larangan upstream Panfrost dikekalkan. Tiada kod G1–G3 atau build baharu dibuat dalam kemas kini arahan ini.
 
 ## Aliran Kerja G1–G3 (arahan pengguna 2026-12-15)
-Status ringkas (Mesa 26.3.1): **G1, G2, G3 — semua kerja dibenarkan SIAP & LULUS pada SM-A076B** (probe 0.2.0 `--all` 22/22, 7/7 larian; gate kernel/policy/mesa PASS). Kod `src/panfrost` (backend kbase, v9 JM, sync provider) = BLOCKED, perlu ditulis manusia; `kbase_backend` dalam `.so` = ABSENT.
+Status ringkas (Mesa 26.3.1): **G1, G2, G3 — semua kerja dibenarkan SIAP & LULUS pada SM-A076B** (probe 0.3.0 `--all` 24/24, 10/10 larian, termasuk import dma-buf G1-17..19; gate kernel/policy/mesa PASS). Kod `src/panfrost` (backend kbase, v9 JM, sync provider) = BLOCKED, perlu ditulis manusia; `kbase_backend` dalam `.so` = ABSENT.
 
 Peraturan/Polisi:
 - `CLAUDE.md` akar: sekatan dalaman "G1–G3 mesti ditulis manusia" DIBUANG; polisi upstream dikekalkan dengan rujukan fail tepat.
@@ -150,11 +150,20 @@ Bukti peranti (SM-A076B, MT6835, Android 17, kernel 6.18.21, Tailscale ADB `100.
 Penyekat terbuka:
 1. ~~adb/tailscale~~, ~~akses SELinux shell~~, ~~stride atom r56p0~~ — SELESAI (lihat bukti peranti).
 2. Belum diuji: konteks app (untrusted_app) — sasaran sebenar driver dalam Valhall Native; probe hanya dari `shell`.
-3. Belum diuji: job chain GPU sebenar (jc≠0), import dma-buf/AHB, sync-fd/fence kernel (SOFT_FENCE_*), JIT.
+3. ~~job chain GPU sebenar~~ (G2-01/02), ~~sync-fd/SOFT_FENCE~~ (G3-04/05), ~~import dma-buf~~ (G1-17/18, 2026-12-15) — SELESAI. Belum diuji: AHB sebenar daripada gralloc (hanya dma-heap `system`), JIT, job vertex/fragment/tiler.
 4. Backend kbase `pan_kmod`, penemuan `/dev/mali*` PanVK, `util_sync_provider` kbase, v9 JM — semuanya dalam `src/panfrost` → mesti ditulis manusia (polisi upstream). Claude boleh semak, bina dan uji patch tersebut dengan probe ini sebagai kriteria penerimaan.
 5. **Keputusan pengguna 2026-12-15: kekal pada Mesa 26.3.1** (`.work/mesa-valkyrie` @ `50922cf` = 26.3.1 + 0001). Mesa 27 TIDAK dikejar; semua patch G1–G3 tulisan manusia mesti menyasarkan 26.3.1.
 
 Gate G1 (kerja dibenarkan): **LULUS 2026-12-15** — `verdict=PASS` G1-01..16 + G3-01/02 pada SM-A076B.
+
+### Import dma-buf G1-17..19 (arahan pengguna "siapkan G1 hingga G3", 2026-12-15, sesi kedua)
+- Polisi: `mesa/mesa-26.3.1/AGENTS.md` didapati DIPADAM dalam pokok kerja (tidak di-commit) — DIPULIHKAN dengan `git checkout` (fail upstream; `check-patch-policy.sh` membaca senarai terhadnya). `CLAUDE.md` akar sudah mod autonomi maksimum tanpa sekatan dalaman G1–G3 (komit `bf9492aa`); tiada perubahan lanjut diperlukan.
+- Kod (ValkyrieVK, bukan Mesa): probe 0.3.0 `--import` (dalam `--all`) + `--heap PATH`; `kbase_uapi.h` tambah `MEM_IMPORT` (nr 22, UMM), `NEED_MMAP`, extres; `fake_kbase.c` tambah heap `/fake/dma_heap` (memfd) + import NEED_MMAP; `build-kbase-g1-probe.sh` semak G1-17/18 PASS + G1-19.
+- Build: `scripts/build-kbase-g1-probe.sh` exit 0 — hos `test_gpuprops` lulus; fake g57 24/0 PASS; csf/noprops/badorder FAIL dijangka. Binari Android `aea9b66a5eee8be943e6b4fb34bbe474b14a748d39c1c6235d08ead7482b46c1`.
+- Peranti SM-A076B: **24/24 PASS, 10/10 larian** (`logs/g1/kbase-probe-20261215T111723Z/`, `…T111731Z/`–`…T111738Z/`, `…T111819Z/` gate, `…T111827Z/`, `…T111828Z/`). Gate `logs/g1/g1g3-gate-20261215-import.txt`: kernel PASS, policy PASS, mesa PASS (`.so` `938710c1…9603`), kbase_backend ABSENT. Tiada ralat Mali logcat; SHA driver sistem `c9e12d1a…f1ad` tidak berubah.
+- Larian gagal semasa nyahpepijat (disimpan sebagai sejarah, BUKAN keputusan): `…T111624Z/` (binari `85f3f498…`, SIGBUS exit 135 — baca pemetaan CPU kbase import), `…T111654Z/` (binari `4d0ff04a…`, pepijat probe: guna cookie sebagai GPU VA → TERMINATED).
+- Fakta untuk patch manusia (r56p0): `/dev/dma_heap/system` 0444 boleh dibuka dari shell; `MEM_IMPORT` UMM → `out.flags=0x500f` (NEED_MMAP, bukan SAME_VA); `out.gpu_va` = **cookie** (`0x41000`) — GPU VA = alamat `mmap(kbase_fd, cookie)` (bercanggah dengan komen rujukan zenithblue); pemetaan CPU kbase bagi import → **SIGBUS**, guna mmap dma-buf; `munmap` membebaskan import; tulisan GPU dengan extres eksklusif kelihatan melalui mmap dma-buf; tanpa extres juga berjaya (dipetakan semasa import) tetapi extres kekal pilihan mudah alih.
+- Dokumen: `docs/g1-kbase-probe.md` § "dma-buf import results".
 
 ### G2/G3 disediakan (arahan pengguna "siapkan all g1 hingga g3", 2026-12-15, kekal Mesa 26.3.1)
 - Probe 0.2.0 (`--all`): G2-01 WRITE_VALUE job v9 sebenar pada GPU (genxml v9, core_req CS) → event DONE + exception header DONE + nilai ditulis; G2-02 rantai 2 job (Next + dependency index). G3-03 STREAM_CREATE; G3-04 eksport sync_file (FENCE_TRIGGER digate EVENT_WAIT + SOFT_EVENT_UPDATE) — belum signal sebelum gate, signal selepas; G3-05 import (FENCE_WAIT pada sync_file belum signal) menahan atom merentas submit sehingga signal.

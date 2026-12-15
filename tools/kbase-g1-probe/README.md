@@ -6,7 +6,7 @@ ValkyrieVK code. It is not Mesa code and it does not change any driver.
 
 - `kbase_uapi.h`: minimal kbase JM ABI (UK 11.x)
 - `gpuprops.[ch]`: GET_GPUPROPS blob parser and GPU-ID → Panfrost model lookup
-- `kbase_g1_probe.c`: the probe (checks G1-01..16, G2-01..02, G3-01..05; `--all`)
+- `kbase_g1_probe.c`: the probe (checks G1-01..19, G2-01..02, G3-01..05; `--all`; `--import` covers dma-buf import G1-17..19)
 - `test_gpuprops.c`: host unit tests
 - `fake_kbase.c`: host-only LD_PRELOAD fake kbase node used to test the probe
 

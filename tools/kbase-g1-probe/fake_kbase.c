@@ -3,12 +3,16 @@
  * Host-only LD_PRELOAD shim emulating a Mali-G57 JM kbase node at
  * /fake/mali0 so the probe's success and failure paths can be exercised
  * without hardware. FAKE_KBASE_MODE: "g57" (default), "csf", "noprops",
- * "badorder" (events out of dependency order).
+ * "badorder" (events out of dependency order). /fake/dma_heap is a dma-buf
+ * heap whose buffers are memfds; imports behave like SM-A076B r56p0
+ * (NEED_MMAP cookie, released by munmap).
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <linux/dma-buf.h>
+#include <linux/dma-heap.h>
 #include <poll.h>
 #include <stdarg.h>
 #include <stdbool.h>
@@ -23,6 +27,8 @@
 #include "kbase_uapi.h"
 
 #define FAKE_PATH "/fake/mali0"
+#define FAKE_HEAP "/fake/dma_heap"
+#define MAX_DMABUFS 16
 #define MAX_REGIONS 32
 #define MAX_EVENTS 16
 
@@ -30,7 +36,22 @@ struct region {
    bool used, mapped;
    uint64_t cookie, va_pages, commit_pages, flags;
    uintptr_t addr;
+   int import_fd;
 };
+
+/* Kept outside fk: dma-bufs outlive any one kbase context. */
+static int heap_fd = -1;
+static int dmabufs[MAX_DMABUFS];
+static unsigned n_dmabufs;
+
+static bool
+is_dmabuf(int fd)
+{
+   for (unsigned i = 0; i < n_dmabufs; i++)
+      if (dmabufs[i] == fd)
+         return true;
+   return false;
+}
 
 static struct {
    int fd;
@@ -93,6 +114,10 @@ open(const char *path, int flags, ...)
          memset(fk.regions, 0, sizeof(fk.regions));
       }
       return fd;
+   }
+   if (!strcmp(path, FAKE_HEAP)) {
+      heap_fd = memfd_create("fake-heap", MFD_CLOEXEC);
+      return heap_fd;
    }
    return (int)syscall(SYS_openat, AT_FDCWD, path, flags, m);
 }
@@ -238,6 +263,19 @@ ioctl(int fd, unsigned long req, ...)
    void *arg = va_arg(ap, void *);
    va_end(ap);
 
+   if (fd >= 0 && fd == heap_fd && req == DMA_HEAP_IOCTL_ALLOC) {
+      struct dma_heap_allocation_data *d = arg;
+      if (n_dmabufs == MAX_DMABUFS)
+         return fail(ENOMEM);
+      int b = memfd_create("fake-dmabuf", MFD_CLOEXEC);
+      if (b < 0 || ftruncate(b, (off_t)d->len) < 0)
+         return fail(ENOMEM);
+      dmabufs[n_dmabufs++] = b;
+      d->fd = (uint32_t)b;
+      return 0;
+   }
+   if (fd >= 0 && req == DMA_BUF_IOCTL_SYNC && is_dmabuf(fd))
+      return 0;
    if (fd != fk.fd || fd < 0)
       return (int)syscall(SYS_ioctl, fd, req, arg);
 
@@ -307,6 +345,29 @@ ioctl(int fd, unsigned long req, ...)
          r->flags = a->in.flags | BASE_MEM_SAME_VA;
          a->out.flags = r->flags;
          a->out.gpu_va = r->cookie;
+         return 0;
+      }
+      return fail(ENOMEM);
+   }
+   case KBASE_IOCTL_MEM_IMPORT: {
+      union kbase_ioctl_mem_import *im = arg;
+      int bfd = *(int *)(uintptr_t)im->in.phandle;
+      off_t size = lseek(bfd, 0, SEEK_END);
+      if (im->in.type != BASE_MEM_IMPORT_TYPE_UMM || !is_dmabuf(bfd) || size <= 0)
+         return fail(EINVAL);
+      for (int i = 0; i < MAX_REGIONS; i++) {
+         struct region *r = &fk.regions[i];
+         if (r->used)
+            continue;
+         memset(r, 0, sizeof(*r));
+         r->used = true;
+         r->cookie = (64ull + (uint64_t)i) << 12;
+         r->va_pages = r->commit_pages = (uint64_t)size / 4096u;
+         r->flags = (im->in.flags & ~BASE_MEM_SAME_VA) | BASE_MEM_NEED_MMAP | (1ull << 12);
+         r->import_fd = bfd;
+         im->out.flags = r->flags;
+         im->out.gpu_va = r->cookie;
+         im->out.va_pages = r->va_pages;
          return 0;
       }
       return fail(ENOMEM);
@@ -382,7 +443,9 @@ mmap(void *addr, size_t len, int prot, int flags, int fd, off_t off)
             errno = EINVAL;
             return MAP_FAILED;
          }
-         void *p = real(NULL, len, prot, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+         void *p = r->import_fd > 0
+                      ? real(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, r->import_fd, 0)
+                      : real(NULL, len, prot, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
          if (p != MAP_FAILED) {
             r->mapped = true;
             r->addr = (uintptr_t)p;

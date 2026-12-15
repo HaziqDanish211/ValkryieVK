@@ -28,7 +28,7 @@ fake_run() {
     local mode="$1" want_rc="$2"; shift 2
     local log="$out/host/fake-$mode.txt" rc=0
     FAKE_KBASE_MODE="$mode" LD_PRELOAD="$out/host/fake_kbase.so" \
-        "$out/host/kbase-g1-probe" --device /fake/mali0 --all "$@" > "$log" 2>&1 || rc=$?
+        "$out/host/kbase-g1-probe" --device /fake/mali0 --heap /fake/dma_heap --all "$@" > "$log" 2>&1 || rc=$?
     if [[ "$rc" != "$want_rc" ]]; then
         echo "fake kbase mode $mode: exit $rc, expected $want_rc" >&2
         cat "$log" >&2
@@ -39,9 +39,10 @@ fake_run() {
 fake_run g57 0
 grep -q '^\[PASS\] G3-02' "$out/host/fake-g57.txt"
 grep -q '^\[PASS\] G1-16' "$out/host/fake-g57.txt"
-for id in G2-01 G2-02 G3-03 G3-04 G3-05; do
+for id in G2-01 G2-02 G3-03 G3-04 G3-05 G1-17 G1-18; do
     grep -q "^\[PASS\] $id" "$out/host/fake-g57.txt"
 done
+grep -q '^\[INFO\] G1-19 .*extres optional' "$out/host/fake-g57.txt"
 fake_run csf 1
 grep -q 'CSF VERSION_CHECK 1.22' "$out/host/fake-csf.txt"
 fake_run noprops 1

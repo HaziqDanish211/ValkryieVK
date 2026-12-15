@@ -43,9 +43,12 @@ acceptance tests.
 | G3-03 | (`--sync`) `STREAM_CREATE` timeline | needed for sync_file export |
 | G3-04 | (`--sync`) FENCE_TRIGGER gated by a CPU soft event (EVENT_WAIT + `SOFT_EVENT_UPDATE`): sync_file unsignaled before the gate, signaled after | `vkQueueSubmit` signal → exportable `SYNC_FD`, Android release fence |
 | G3-05 | (`--sync`) FENCE_WAIT on an imported unsignaled sync_file holds a dependent atom across submits until the producer signals | `SYNC_FD` import / Android acquire fence; cross-submit waits |
+| G1-17 | (`--import`) dma-buf from `/dev/dma_heap/system` → `MEM_IMPORT` UMM → mmap cookie → `MEM_QUERY` size; CPU view through kbase mapping (SIGBUS guarded) | BO import for AHB/WSI/external memory |
+| G1-18 | (`--import`) v9 WRITE_VALUE into the import with an exclusive extres entry; CPU reads it through the dma-buf mmap under `DMA_BUF_IOCTL_SYNC`; release by munmap | GPU writes visible to dma-buf consumers (compositor, emulator AHB path) |
+| G1-19 | (`--import`, info) same write without extres in a fresh context | whether the backend must list imported BOs on every atom |
 
-No GPU job chain is executed (`jc = 0`, `core_req = BASE_JD_REQ_DEP`), and no
-system driver is touched. The atom stride defaults to 64 bytes. That layout is
+Without `--gpu-jobs`/`--import` no GPU job chain is executed (`jc = 0`,
+`core_req = BASE_JD_REQ_DEP`). No system driver is touched in any mode. The atom stride defaults to 64 bytes. That layout is
 UK 11.20+ and has so far been observed only on MT6789/r54p1 (Noysz
 reference). On SM-A076B (r56p0) it has to be confirmed with `--events`.
 
@@ -111,6 +114,43 @@ All 22 checks pass in 6 out of 6 runs (`logs/g1/kbase-probe-20261215T110752Z/`,
 - logcat showed no Mali/kbase errors, and the system driver SHA-256 is
   unchanged (`c9e12d1a…f1ad`).
 
+## dma-buf import results (probe 0.3.0, `--all`, 2026-12-15)
+
+`--import` (part of `--all`) covers G1-17 to G1-19. It allocates a 4-page
+dma-buf from `/dev/dma_heap/system`. That node is `0444`, labelled
+`dmabuf_system_heap_device`, and readable from `shell`. The probe imports the
+buffer with `KBASE_IOCTL_MEM_IMPORT` (nr 22, type UMM). A v9 WRITE_VALUE job
+then writes into it, and the CPU reads the result back through the dma-buf's
+own mmap between `DMA_BUF_IOCTL_SYNC` start and end.
+
+All 24 checks passed in 10 out of 10 runs with binary SHA-256
+`aea9b66a5eee8be943e6b4fb34bbe474b14a748d39c1c6235d08ead7482b46c1`
+(`logs/g1/kbase-probe-20261215T111723Z/`, `…T111731Z/`–`…T111738Z/`,
+`…T111819Z/` from the gate, `…T111827Z/`, `…T111828Z/`). logcat showed no
+Mali/kbase errors, and the system driver SHA-256 is unchanged.
+
+Observed on SM-A076B (r56p0, UK 11.46):
+
+- The import is accepted with CPU and GPU RD/WR plus `SAME_VA` requested.
+  `out.flags` = `0x500f`: `NEED_MMAP` (bit 14) and bit 12, not `SAME_VA`.
+- `out.gpu_va` is an **mmap cookie** (`0x41000` = 65 << 12), not a GPU
+  address. The address `mmap(kbase_fd, cookie)` returns is the GPU VA.
+  Using the cookie as a GPU address faults: TERMINATED, an earlier buggy run
+  `…T111654Z/`. The zenithblue reference comment says NEED_MMAP returns a real
+  GPU VA. On this kernel it does not.
+- Touching the kbase CPU mapping of the import raises **SIGBUS**. The first
+  build crashed on it (`…T111624Z/`, exit 135). CPU access must use the
+  dma-buf mmap.
+- `munmap` of the kbase mapping releases the import. `MEM_QUERY` fails
+  afterwards, and no `MEM_FREE` is needed.
+- With `BASE_JD_REQ_EXTERNAL_RESOURCES` and one exclusive extres entry, the
+  GPU write lands (event DONE, value `0x56414c4b`), and every other word is
+  unchanged.
+- G1-19, informational, run in a fresh context: the same job **without**
+  extres also lands. The import is GPU-mapped at import time on this kernel,
+  so per-atom extres is optional here. It is still the portable choice for
+  kernels built with `CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND`.
+
 ## What this means for the human-written Mesa 26.3.1 patches
 
 Facts the `src/panfrost` work can rely on for SM-A076B (r56p0, UK 11.46):
@@ -118,7 +158,10 @@ Facts the `src/panfrost` work can rely on for SM-A076B (r56p0, UK 11.46):
 1. **G1 kmod:** identify JM with `VERSION_CHECK` nr 0 at major 11. Properties
    can be read before a context exists. Free SAME_VA BOs with `munmap`, not
    `MEM_FREE`. `MEM_COMMIT` and `EXEC_INIT` are available. The device node
-   opens from the shell domain and from apps (`0666`).
+   opens from the shell domain and from apps (`0666`). For BO import
+   (AHB/WSI dma-bufs), take the GPU VA from `mmap(kbase_fd, out.gpu_va
+   cookie)`, map the CPU view through the dma-buf fd and not the kbase
+   mapping (SIGBUS), and release with `munmap`.
 2. **G2 v9 JM:** submit job chains with one atom per chain (core_req CS for
    compute/write-value), using the genxml v9 header as-is.
 3. **G3 sync:** the kernel provides everything a `util_sync_provider` and
