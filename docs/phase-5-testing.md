@@ -92,3 +92,58 @@ User question: why not reduce textures, and the crowd still shows.
   build-specific game patch (cheat or code patch). None is published for
   1.8d.f570; writing one means reverse-engineering FC 27, outside
   ValkyrieVK's scope.
+
+## Phase 5 closed (2026-12-15, at the user's instruction)
+
+The user chose not to run more sessions. `DM_FPS_TARGET=30` was approved but
+**not set and not tested**; it stays an option (see the slow-motion note
+above). No env.txt is on the phone.
+
+### 5.1 — Selected: Valhall Native 2.1.0
+Graphics path: Peanuts NVN→Vulkan translation; a custom Vulkan driver is
+imported per app (*Settings › GPU driver*, stored under
+`/data/user/0/dev.nxnative.android.mali/files/gpu_drivers/<meta name>/`).
+Prerequisites: Android 13+, Vulkan 1.3, timeline semaphores, dynamic
+rendering, and guest-address memory, which Valhall Native supplies through a
+GPU-coherent AHardwareBuffer dmabuf alias when the driver lacks
+`VK_EXT_map_memory_placed` (this is what lets MaliSX2 work).
+
+### 5.2 — Driver bring-up vs emulator issues
+| Issue | Driver or emulator | Evidence |
+|---|---|---|
+| Zenithblue hang, Noysz crash | driver (same in two hosts) | 4.2-Z1, pre-4.2 Valhall logs |
+| MaliSX2 draws nothing in Peanuts Native, works in Valhall Native | emulator (AHB alias only in Valhall) | 4.2-M1, 4.3-V2 |
+| Dual-source blend warnings | emulator/game profile (same count with system driver) | 4.6 T5 |
+| 12–18 fps in FC 27 | device GPU limit (both drivers), thermal | 4.7, 5.2-P1 |
+
+### 5.3 — Integration kept separate
+ValkyrieVK changes nothing in the emulator or the driver: packages carry
+unmodified third-party drivers; all emulator-side behaviour comes from
+Valhall Native itself (its auto-tune and FC 27 profile). The only
+emulator-side change tried, `env.txt`, is per app and was removed.
+
+### 5.4 — Repeatable results (Valhall Native 2.1.0, FC 27 1.8d.f570, SM-A076B)
+Setup: import `ValkyrieVK-MaliG57-Switch-Peanuts.zip` (SHA `5cb25c6a…`) in
+*Settings › GPU driver*; app defaults (60 fps target, 0.5 render scale,
+handheld, Mali auto profile); evidence by `scripts/phase4_collect.sh`.
+
+| Run | Start-up (shader prewarm) | Session | fps median | GPU busy p50 | Crash |
+|---|---|---|---|---|---|
+| V2 (same library, ALT name) | 676 s, new cache | 15 min | 15.1 | 41.5 ms | no |
+| D1 (default) | 560 s, new cache | 13 min | 12.9 | 44.7 ms | no |
+| P1 (default + `DM_RES_SCALE_POT=1`) | **1.6 s**, cache reused | 9 min | 14.1 | 43.5 ms | no |
+
+Known limitations: one phone and one game; first start with a new driver
+name takes 9–11 min; 12–18 fps, thermally limited; no way to reduce
+textures or crowd; possible slow motion below 60 fps; faux123 not pursued;
+MaliPeanutGPT untested with ValkyrieVK packages.
+
+### 5.5 — Expand gradually: no new target added
+Vita3K-Plus (`org.vita3kplus.emulator`) and Eden nightly are installed, and
+the Winlator / Vita3K / MaliSX2 zips are built, but none has a reproducible
+test. Following the rule "add targets only when their setup and tests can
+be reproduced", no target was added. Not a pass for those emulators.
+
+**Exit gate:** met for Valhall Native on one device (documented setup,
+compatibility reported apart from driver bring-up). The device is the only
+one tested; "validated" means validated on SM-A076B only.

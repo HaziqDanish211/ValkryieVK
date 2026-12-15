@@ -224,16 +224,21 @@ validated.
 
 ### Phase 5 — Evaluate emulator integration
 
-- [ ] **5.1 — Select one feasible emulator:** choose a reference project and
+- [x] **5.1 — Select one feasible emulator:** choose a reference project and
   document its graphics path and prerequisites.
-- [ ] **5.2 — Test on a validated driver/device setup:** separate driver
+  Valhall Native 2.1.0. See [the record](docs/phase-5-testing.md).
+- [x] **5.2 — Test on a validated driver/device setup:** separate driver
   bring-up issues from emulator-specific issues.
-- [ ] **5.3 — Isolate emulator integration:** keep emulator-specific changes
+  Driver issues kept apart from emulator issues. See [the record](docs/phase-5-testing.md).
+- [x] **5.3 — Isolate emulator integration:** keep emulator-specific changes
   out of the shared driver path.
-- [ ] **5.4 — Record repeatable results:** include startup, workload,
+  ValkyrieVK changes nothing in the emulator or the driver. See [the record](docs/phase-5-testing.md).
+- [x] **5.4 — Record repeatable results:** include startup, workload,
   stability, settings, and known limitations.
-- [ ] **5.5 — Expand gradually:** add targets only when their setup and tests
+  FC 27: 12–18 fps, no crash in 3 runs; limits recorded. See [the record](docs/phase-5-testing.md).
+- [x] **5.5 — Expand gradually:** add targets only when their setup and tests
   can be reproduced.
+  No new target added: Vita3K, Winlator and MaliSX2 packages are built but not tested. See [the record](docs/phase-5-testing.md).
 
 **Exit gate:** the selected emulator works through a documented setup on a
 validated device; emulator compatibility is reported separately from driver
