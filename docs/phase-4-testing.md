@@ -310,3 +310,50 @@ per-game dual-source list, not from the driver (`dualSrcBlend=1`).
 Whether they are the player-model glitch needs a look at the video around
 that time and a run with those shader keys added to the profile; both are
 4.6 work. Frames were not extracted from the video in this session.
+
+---
+
+## Driver-first triage (user priority, 2026-12-15)
+
+The user set the priority: a ValkyrieVK driver package must launch and be
+playable first; visual glitches come after. Findings so far (analysis only;
+no PanVK code was written or changed):
+
+**Zenithblue (default) — startup hang.** In both Peanuts Native 0.1.11
+(4.2-Z1, pre-4.1 `141932`) and Valhall Native 2.1.0 (`20261215-142031`) the
+log stops right after `guest placed memory: passed`. In every run that gets
+further (Noysz, faux123), the next line is `timelines: a zero-timeout fence
+query returned at once … the GPU signals the timelines`. So the hang is in
+the host's first timeline/fence check, i.e. in the driver's kbase sync path
+(G3 area). faux123's v1.1.9 notes list "a startup hang in Peanuts Native" as
+fixed; faux123 builds on an earlier Zenithblue kbase series (`v0.1.0-rc4`).
+
+**Noysz test9 — crash.** `lr` `libvulkan_panfrost.so+0xb41700` in both hosts
+resolves (full `.symtab`) to `panvk_v9_CmdClearDepthStencilImage`, the return
+from `bl memcpy@plt` with `x1 = sp+0x88` and size `w28 << 5`. The fault is a
+read past the stack (`SEGV_ACCERR`, `addr=stack`): the copy length exceeds
+the on-stack source array. A driver bug for the Noysz maintainer; not
+patchable here.
+
+**malisx2 0.7.1 — no placed memory**, so Peanuts Native turns draws off
+(4.2-M1). Untested under Valhall Native's AHB alias fallback.
+
+**New candidate: PanVK faux123 universal v2.0.0** (`profiles/drivers/faux123-universal-v2.0.0.json`,
+MIT, archive SHA-256 `8f22191c…5f1b`, library `31fdc15e…15ba`, NEEDED only
+system libraries). Pre-4.1 Valhall Native log `20261212-160051` on this phone:
+placed maps yes, timelines pass, prewarm 630/630 (117 s), frame 386 at
+134.6 s, no crash, stopped by the user. Packaged as
+`releases/*-ALT-faux123-universal-v2.0.0.zip` (hashes appended to
+`logs/release-sha256-phase4.txt`); the Switch/Peanuts zip was pushed to
+`/sdcard/Download/` and its SHA-256 matched on the device.
+
+Driver-first run order:
+
+| Run | Host | Driver | Question |
+|---|---|---|---|
+| 4.3-F1 | Peanuts Native 0.1.11 | `…-ALT-faux123-universal-v2.0.0` | Does a ValkyrieVK package launch and play FC 27 with placed memory? |
+| 4.3-F2 | Valhall Native 2.1.0 | same | Same, second host |
+| 4.3-V2 | Valhall Native 2.1.0 | `…-ALT-malisx2-v0.7.1` | Does malisx2 draw with the AHB alias fallback? |
+
+If F1/F2 pass, the default driver record should change from Zenithblue to
+faux123; that is the user's decision.

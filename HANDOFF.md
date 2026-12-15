@@ -80,12 +80,18 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 ## Bukti Phase 4.3 (2026-12-15)
 - 4.3-V1 Valhall Native 2.1.0 + driver sistem, FC 27: **LULUS fungsi dengan kecacatan visual diketahui.** 9 min (564 s), frame 9414, tiada crash, AHB alias ON, imej dilukis. Laporan app: 17.3 fps purata, 1% low 10.0, 519 stutter, 3.5 W. GPU-bound + thermal status 2; rakaman skrin menambah beban → bukan data 4.7. Glitch model pemain (pengguna, ada video `video/4.3-V1-20261215-153348.mp4`, 644 MB, tidak di-commit). 16 `[RED]` dual-source (2 shader) pada ~131 s sesi (~0:36 video). Bukti: `logs/phase4/4.3-V1-valhall-system-20261215T074227Z/`.
 
+## Keutamaan pengguna (2026-12-15)
+Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual kemudian.
+- Zenithblue: hang pada semakan timeline/fence pertama (selepas `guest placed memory: passed`), dua host → laluan sync kbase (G3) driver.
+- Noysz: crash dalam `panvk_v9_CmdClearDepthStencilImage` (memcpy baca melepasi stack), dua host → pepijat driver.
+- Driver baharu: `profiles/drivers/faux123-universal-v2.0.0.json` (MIT). Log Valhall pra-4.1: placed + timeline lulus, frame 386, tiada crash. Zip `releases/*-ALT-faux123-universal-v2.0.0.zip`; zip Peanuts sudah di `/sdcard/Download/` (SHA sepadan).
+
 ## Langkah Seterusnya
-Phase 4.3 (ujian fungsi, FC 27, SM-A076B), satu perubahan setiap larian, `phase4_collect.sh 4.3-<run>` selepas setiap satu:
-1. 4.3-V1 SIAP.
-2. 4.3-P1: MaliPeanutGPT CP2 + driver sistem (bina semula shader dahulu).
-3. 4.3-V2: Valhall Native + zip asal malisx2 0.7.1 (`/sdcard/Download/malisx2-0.7.1-11f03ca291.zip`).
-4. Zenithblue/Noysz: hanya untuk triage 4.6 (hang/crash disahkan merentas dua host).
+1. 4.3-F1: Peanuts Native + `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-faux123-universal-v2.0.0` pada FC 27 (lancar + main).
+2. 4.3-F2: Valhall Native + zip yang sama.
+3. 4.3-V2: Valhall Native + `…-ALT-malisx2-v0.7.1`.
+4. Jika F1/F2 lulus: cadang tukar driver lalai Zenithblue → faux123 (keputusan pengguna).
+5. Glitch visual (dual-source, MaliPeanutGPT CP2) ditangguh.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude
