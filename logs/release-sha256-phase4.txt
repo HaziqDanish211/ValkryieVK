@@ -10,3 +10,7 @@ bff080550ad7db5bfadd89daa3853bca38c0e1d813a475713763685f1d825c6c  releases/Valky
 3766565f69f64003893d1c81c753fe7e42ec9a5fda54c64894aba2cc2544384b  releases/ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4.zip
 e035a24ed08db9e70ee3b90544db5224d518fc3f120f539bcf3d8b5365c8afb9  releases/ValkyrieVK-MaliG57-Vita3K-ALT-malisx2-0.7.0-valhall-fix-v4.zip
 0ec9ac3a5d91866f0b34b7d114f6c10d584626c8fd46a0f313952c270ad604f8  releases/ValkyrieVK-MaliG57-Winlator-ALT-malisx2-0.7.0-valhall-fix-v4.zip
+a79c35561422bf1cf35394d8d7b097a3e5b5e0bc4780b29a1b583b659068972e  releases/ValkyrieVK-MaliG57-MaliSX2-ALT-malisx2-v0.7.0.zip
+f79a652da1c1ed014415e1ca428c05f7340b057a22a6e1a7e6d27e7eec89f967  releases/ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-v0.7.0.zip
+0e1317e08fa199d42a92a061de80d8738e22c0f29d5f521850533ec61adc2e9f  releases/ValkyrieVK-MaliG57-Vita3K-ALT-malisx2-v0.7.0.zip
+a4a6f6eb42f6ca32a7ba1ecf5da78256d2d887108be8f73676da7308df3c72df  releases/ValkyrieVK-MaliG57-Winlator-ALT-malisx2-v0.7.0.zip

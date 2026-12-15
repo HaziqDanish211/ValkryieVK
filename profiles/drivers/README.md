@@ -8,6 +8,7 @@ driver binary, unchanged. ValkyrieVK verifies, credits, packages and tests it.
 |---|---|---|
 | `zenithblue-v26.3.1.json` | alternative (default until 2026-12-15) | minApi 29, no libdrm/libc++ dependency, published source pin and license notice |
 | `noysz-fourfectvk-test9.json` | alternative | G57/G99-specific test build; bundles its own libraries |
+| `malisx2-v0.7.0.json` | alternative | bmdhacks malisx2 0.7.0 (MIT); the version seen passing Valhall Native readiness on SM-A076B |
 | `malisx2-v0.7.1.json` | alternative | Independent clean-room kbase driver (bmdhacks/malisx2, MIT); `libvulkan_malisx2.so`, needs only libc/libm/libdl/liblog |
 | `faux123-universal-v2.0.0.json` | **default** (since 2026-12-15) | PanVK faux123 universal (MIT), Zenithblue rc4 kbase series + faux123 fixes; only PanVK build seen passing placed memory and the timeline check on SM-A076B |
 | `malisx2-0.7.0-valhall-fix-v4.json` | alternative | MaliSX2 0.7.0 patched for Valhall Native (as shipped in its v2.1.0 release), MIT; stated for G310–G720 |

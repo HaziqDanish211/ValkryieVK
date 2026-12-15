@@ -1,0 +1,23 @@
+{
+  "id": "malisx2-v0.7.0",
+  "role": "alternative",
+  "displayName": "malisx2 0.7.0 (bmdhacks/malisx2, clean-room kbase Vulkan driver)",
+  "upstream": "https://github.com/bmdhacks/malisx2/releases/tag/v0.7.0",
+  "sourceCommit": "7ff78affed53397fa66ff4599735129cad2083b7",
+  "mesaBase": "Mesa sources from bmdhacks/armsx2-turnip branch malisx2 (commit pinned in malisx2 meson.build); shared Vulkan runtime and kraid compiler only",
+  "archive": "mesa/releases/bmdhacks/malisx2/v0.7.0/malisx2-0.7.0-7ff78affed.zip",
+  "archiveSha256": "34d98310f1ab69f9f858ed77fe2e716c843065e01259e39b9e297def258cf031",
+  "library": "libvulkan_malisx2.so",
+  "vendor": "malisx2",
+  "files": {
+    "libvulkan_malisx2.so": "891d84bd02383857c7e78e7ee8c9b1a762b5ea93794aea2363d9a45ff8608346"
+  },
+  "minApi": 29,
+  "driverVersion": "44.1.0 (malisx2 0.7.0+7ff78affed)",
+  "licenseFiles": {
+    "LICENSE-malisx2.txt": "mesa/references/bmdhacks/malisx2/LICENSE",
+    "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
+  },
+  "upstreamEvidence": "On SM-A076B in Valhall Native 2.1.0 (original release zip): driverInfo v1.r44p1-malisx2.0.7.0.s564adafc16b0, readiness PASS on every check through the AHardwareBuffer dmabuf alias (user-pasted report 2026-12-15, Phase 4.3-V2). Not verified by ValkyrieVK as a package.",
+  "reason": "The malisx2 version the user has seen working in Valhall Native; same-version comparison against the original zip."
+}

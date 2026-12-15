@@ -93,10 +93,12 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 
 - Driver baharu (permintaan pengguna): `profiles/drivers/malisx2-0.7.0-valhall-fix-v4.json` (zip dari keluaran Valhall Native v2.1.0, MIT). Zip asal + zip ValkyrieVK untuk valhall-fix-v4 dan malisx2 0.7.1 semua di `/sdcard/Download/` (SHA disahkan) untuk ujian sebelah-menyebelah.
 
+- 4.3-V2a: Valhall Native + malisx2 0.7.0 ASAL → readiness LULUS semua (Memory map 2 & Placed melalui AHB dmabuf alias GPU-coherent). Bukti `logs/phase4/4.3-V2-readiness-malisx2-070-20261215T081230Z/`. Perbandingan "asal boleh, kita tak boleh" tadi ialah 0.7.0 vs 0.7.1 (versi berbeza). Ditambah `profiles/drivers/malisx2-v0.7.0.json` + `releases/*-ALT-malisx2-v0.7.0.zip` (di telefon). Pembetulan: log Valhall 14 Dis `s564adafc16b0` = 0.7.0 asal, bukan build Valhall.
+
 ## Langkah Seterusnya
 1. 4.3-F1 SIAP (lulus).
 2. 4.3-F2: Valhall Native + zip yang sama.
-3. 4.3-V2: Valhall Native, FC 27: zip asal vs zip ValkyrieVK bagi malisx2 0.7.1 dan valhall-fix-v4 (asingkan isu pembungkusan).
+3. 4.3-V2b: Valhall + zip asal malisx2 0.7.1; 4.3-V2c: Valhall + `…-ALT-malisx2-v0.7.0` (FC 27, lancar + main).
 4. Driver lalai SUDAH ditukar ke faux123 (2026-12-15; pengguna serahkan keputusan). F2 akan mengesahkan dalam host kedua.
 5. Glitch visual (dual-source, MaliPeanutGPT CP2) ditangguh.
 

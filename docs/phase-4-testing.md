@@ -228,7 +228,7 @@ All on EA SPORTS FC 27 `0100C49025D3E000`, from `logs/phase4/4.2-post-install-20
 |---|---|---|---|
 | `20261212-130434`, `-160511`, `-195841`, `20261213-072349` | 2.0.0 | system ARM r56p0 | no placed maps; no crash; ran to frames 21459 (1041 s), 7562 (505 s), 22221 (1249 s), 20386 (1323 s) |
 | `20261212-160051` | 2.0.0 | panvk_faux123 v2.0.0 | placed memory passed; frame 31; stopped by user |
-| `20261214-142049` | 2.1.0 | malisx2 `0.7.0.s564adafc16b0` (Valhall build) | **AHardwareBuffer guest memory alias: on**; prewarm only, log ends |
+| `20261214-142049` | 2.1.0 | malisx2 `0.7.0.s564adafc16b0` (original bmdhacks 0.7.0; corrected 2026-12-15, was listed as the Valhall build) | **AHardwareBuffer guest memory alias: on**; prewarm only, log ends |
 | `20261214-142103`, `-143009` | 2.1.0 | system ARM r56p0 | **AHB alias on**; draws not turned off; no crash; frames 10442 (527 s) and 13050 (929 s); 19 `[RED]` lines, 16 of them dual-source blend |
 | `20261215-142031` | 2.1.0 | Zenithblue `795ca7ff3e` | placed memory passed, then **the same stop point as 4.2-Z1** in Peanuts Native; stopped by user |
 | `20261215-142114` | 2.1.0 | Noysz `74915219da` | placed probe failed; SIGSEGV with `lr` `libvulkan_panfrost.so+0xb41700`, **the same address as in Peanuts Native** |
@@ -366,7 +366,7 @@ Native). The pulled logs agree on launch, not yet on play:
 
 | Log | Host | Driver (as logged) | Observed |
 |---|---|---|---|
-| Valhall `20261214-142049` | Valhall Native 2.1.0 | `v1.r44p1-malisx2.0.7.0.s564adafc16b0` (Valhall build) | initialized; **AHB guest memory alias: on**; log ends during prewarm (216 lines, no frame lines) |
+| Valhall `20261214-142049` | Valhall Native 2.1.0 | `v1.r44p1-malisx2.0.7.0.s564adafc16b0` (original bmdhacks 0.7.0, corrected) | initialized; **AHB guest memory alias: on**; log ends during prewarm (216 lines, no frame lines) |
 | Peanuts `20261215-151910` (4.2-M1) | Peanuts Native 0.1.11 | `v1.r44p1-malisx2.0.7.1.s0df442a59f8f` | initialized; ran to frame 665; draws turned off (no placed memory) |
 
 The "missing" items the user saw are the readiness lines for
@@ -466,3 +466,31 @@ plays FC 27 in Peanuts Native, 4.3-F1). Reversible: set `DEFAULT_SOURCE` in
 - The default and the old Zenithblue default have the same `meta.json` name,
   so importing the new default in an app replaces an installed Zenithblue
   copy of that name.
+
+### 4.3-V2a — Valhall Native readiness with the original malisx2 0.7.0
+
+Evidence: `logs/phase4/4.3-V2-readiness-malisx2-070-20261215T081230Z/user-pasted-valhall-readiness-excerpt.txt` (user-pasted global
+report) and the zip on the phone, `Download/malisx2-0.7.0-7ff78affed.zip`,
+SHA-256 `34d98310…f031` = the bmdhacks v0.7.0 release digest.
+
+- Driver: `Mali-G57 (v1.r44p1-malisx2.0.7.0.s564adafc16b0)`, Vulkan 1.3.368,
+  driver ID 9. The string `s564adafc16b0` is inside the v0.7.0 library, so
+  the 2026-12-14 Valhall run was this original build too (corrected above).
+- Every check PASS, including **Memory map 2** and **Placed memory maps**,
+  through a GPU-coherent AHardwareBuffer dmabuf alias
+  (`memory.ahbAlias=1`, `memory.ahbGpuCoherent=1`). In Peanuts Native the
+  same checks FAIL for malisx2 because that host has no AHB alias.
+- Readiness only; launch and play not yet recorded with this driver.
+
+The earlier "original works, ValkyrieVK zip does not" comparison was between
+**different versions** (original 0.7.0 vs ValkyrieVK 0.7.1). Added
+`profiles/drivers/malisx2-v0.7.0.json` (archive
+`mesa/releases/bmdhacks/malisx2/v0.7.0/`, digest-checked; library
+`891d84bd…8346`) and built `releases/*-ALT-malisx2-v0.7.0.zip`; the
+Switch/Peanuts one (`f79a652d…f967`) is on the phone. Same-version tests
+now separate a 0.7.0→0.7.1 change from a packaging problem:
+
+| Run | Zip in Valhall Native | Tells us |
+|---|---|---|
+| V2b | original `malisx2-0.7.1-11f03ca291.zip` | whether 0.7.1 itself fails on this phone |
+| V2c | `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-v0.7.0.zip` | whether the ValkyrieVK packaging of 0.7.0 works |
