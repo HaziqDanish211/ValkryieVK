@@ -607,3 +607,22 @@ the primary target app. The second-start cache check moves to 4.4.
 | Valhall Native 2.1.0 (primary) | **pass** — D1 (13 min), V2 (15 min, identical library) | system driver pass (V1) |
 | Peanuts Native 0.1.11 | fail — draws off (no placed memory; 4.2-M1, same kind of driver) | faux123 ALT pass (F1), not pursued |
 | MaliPeanutGPT CP2 | **not tested** — gap, closed by the user's instruction | user report: runs with system driver |
+
+## 4.6 — Triage (draft, 2026-12-15; finalised after 4.4)
+
+Sources: every Phase 4 log above. Warning classes compared between the
+system ARM driver (V1) and malisx2 Valhall Fix v4 (V2, D1) in Valhall Native.
+
+| # | Finding | Seen with | Class | Owner / action |
+|---|---|---|---|---|
+| T1 | Zenithblue hangs after `guest placed memory: passed`, before the first timeline query | Peanuts Native, Valhall Native (3/3 runs) | **driver** (kbase sync path, G3 area) | upstream Zenithblue; restricted area for ValkyrieVK — no patch |
+| T2 | Noysz SIGSEGV at `libvulkan_panfrost.so+0xb41700` in `panvk_v9_CmdClearDepthStencilImage` (memcpy reads past the stack) | both hosts | **driver** (PanVK v9, G2 area) | upstream Noysz; no patch |
+| T3 | malisx2 draws nothing in Peanuts Native | Peanuts Native only | **application** (host lacks an AHB alias; driver lacks `VK_EXT_map_memory_placed`) | use Valhall Native; documented in README |
+| T4 | faux123 grey-colour graphics glitch | 3 hosts (user report) | undetermined | not pursued (user decision) |
+| T5 | 16× `MOD_DUAL` dual-source blend lines, 2 fragment shaders | system driver **and** malisx2, identical count | **application / game profile** (missing `dual_want.tsv` keys), not driver | host profile; candidate cause of the player-model glitch, unconfirmed |
+| T6 | `virtual pool … aliasing physical pool pages is not yet on Android`, `indirect draws … base instance`, `no Lossless.dll` | all drivers | **application** (host limitations / optional feature) | none |
+| T7 | `res scale: … no blit for the format` | malisx2 only (V2, D1); not with system driver | **driver** feature gap (format blit) | upstream malisx2; low impact (image redrawn) |
+| T8 | thermal status 2 (`throttle red`, headroom 0.80–0.88) in every long session | all drivers | **device** (thermal) | affects 4.7 numbers |
+
+No kernel or firmware fault was seen: no kbase/GPU fault lines in logcat,
+system Vulkan SHA unchanged in every run.
