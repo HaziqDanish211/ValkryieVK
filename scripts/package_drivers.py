@@ -22,7 +22,8 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NDK_BIN = ROOT / ".tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin"
-DEFAULT_SOURCE = "malisx2-0.7.0-valhall-fix-v4"
+DEFAULT_SOURCE = "malisx2-0.7.1-valhall-valkyrievk"
+PACKAGE_VERSION = "0.2.0"
 LOCAL_BUILD = ROOT / "mesa/builds/valkyrie-android-api35-patched/src/panfrost/vulkan/libvulkan_panfrost.so"
 
 # Libraries an Adrenotools-loaded Vulkan HAL module may take from the system.
@@ -159,7 +160,7 @@ def main():
                                if has_kbase else
                                f"{prof['displayName']}. LOADER TEST ONLY: no Mali kbase backend.",
                 "author": "ValkyrieVK (packaging); driver by its upstream authors",
-                "packageVersion": "0.1.0",
+                "packageVersion": PACKAGE_VERSION,
                 "vendor": src.get("vendor", "Mesa"),
                 "driverVersion": src["driverVersion"],
                 "minApi": src["minApi"],

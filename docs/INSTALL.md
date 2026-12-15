@@ -21,7 +21,8 @@ Mali-G57 MC2, Android 17). On other phones it may not work. See
 
 | App | Package | Status on the test phone |
 |---|---|---|
-| **Valhall Native 2.1.0** (recommended) | `ValkyrieVK-MaliG57-Switch-Peanuts.zip` (MaliSX2 0.7.0 Valhall Fix v4) | plays EA SPORTS FC 27 at 12–18 fps |
+| **Valhall Native 2.1.0** (recommended) | `ValkyrieVK-MaliG57-Switch-Peanuts.zip` (0.2.0: malisx2 0.7.1 + Valhall fix) | plays EA SPORTS FC 27 at 12–18 fps |
+| Valhall Native 2.1.0, fallback | `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4.zip` (the 0.1.0 default) | plays FC 27 at 12–18 fps |
 | Peanuts Native 0.1.11 | **not supported**: the default draws nothing there | see the [compatibility warning](../README.md) |
 | MaliPeanutGPT, Eden, Vita3K, Winlator, ARMSX2 | the `-Vita3K`, `-Winlator` and `-MaliSX2` zips exist | **not tested** |
 
@@ -49,7 +50,7 @@ and the library's SHA-256.
 2. In Valhall Native, open **Settings › GPU driver**, import the zip, and
    pick it.
 3. Start the game. **The first start builds every shader and takes about
-   9–11 minutes.** Do not close the app during this step. Later starts read
+   3–4 minutes with the 0.2.0 default (9–11 with Valhall Fix v4).** Do not close the app during this step. Later starts read
    the cache and take seconds.
 4. If you want to report a result, the app's readiness report and its
    session report (in `Android/data/dev.nxnative.android.mali/files/`) hold
@@ -81,4 +82,4 @@ Other apps are never affected, because the package lives inside one app.
 - EA SPORTS FC 27 runs at 12–18 fps on Mali-G57 MC2. The limit is the GPU.
   Below 60 fps the game may run in slow motion.
 - Crowd and texture detail cannot be lowered from the emulator.
-- Each new driver name needs another 9–11 minute shader build.
+- Each new driver name needs another shader build (3–4 min with the 0.2.0 default).

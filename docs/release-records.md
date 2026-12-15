@@ -157,3 +157,24 @@ with `scripts/package_drivers.sh --driver-source <id>` (hashes below).
 - Evidence level: **untested on device; cannot find a Mali-G57** (Mesa 26.3.1 has
   no kbase, no PanVK v9 JM and no kbase sync provider; these G1–G3 pieces must be
   written by a human under Mesa's Panfrost policy).
+
+## Release 0.2.0 (2026-12-15)
+
+- Default driver: malisx2 0.7.1 + Valhall fix, built by ValkyrieVK.
+  - Source: bmdhacks/malisx2 `v0.7.1` (`11f03ca291aa19fe2c26e88abe80a50e3ba20859`)
+    + cherry-pick of NeeKinG-bot `65a6e6c6959aa2ad3aa2bbea59c636753eb85f91`
+    (branch `valhall-afbc-astc-gpl`), applied without conflicts; Mesa sources from
+    bmdhacks/armsx2-turnip `2b7d7b56958ec5d5eecf30ca49df443085645fd1`, unmodified.
+  - Build: `scripts/build-malisx2-valhall.sh` (NDK r30, API 29, rustc 1.100.1,
+    bindgen 0.71.1, meson 1.12.1); 840/840, exit 0; repeated from a fresh clone.
+  - Library: `libvulkan_malisx2.so` (stripped) SHA-256
+    `728f8b43f8f4ae532f0259b44a093cef4fcbccc3ecaabb345adddedb99c27bd8`; exports `HMI` and
+    three `vk_icd*`; NEEDED liblog, libm, libdl, libc.
+  - Profile: `profiles/drivers/malisx2-0.7.1-valhall-valkyrievk.json`.
+- Fallback: MaliSX2 0.7.0 Valhall Fix v4 (the 0.1.0 default), unmodified.
+- Packaging: `scripts/package_drivers.sh` (default) and `--driver-source
+  malisx2-0.7.0-valhall-fix-v4`; `meta.json` packageVersion `0.2.0`; two runs give
+  identical bytes. Release hashes: `logs/release-sha256-v0.2.0.txt`.
+- Evidence level: **one session on one device** (MV1, Valhall Native 2.1.0, FC 27,
+  815 s, no crash, prewarm 213.3 s vs 559.6 s for the fallback, same frame rate).
+  Winlator, Vita3K and ARMSX2 profiles are untested.

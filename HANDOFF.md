@@ -118,6 +118,11 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - Keputusan pengguna 2026-12-15 19:55 (+08): tidak menguji sekarang. Pakej kekal ALT "belum diuji"; lalai tidak berubah. Zip masih di `/sdcard/Download/` untuk ujian kemudian. Sesi terakhir di peranti (log `…20261215-175021.log`) = pakej lalai (malisx2 0.7.0+valhall-v4), bukan pakej ini.
 - **MV1 LULUS (2026-12-15 19:59–20:13 +08):** pengguna main FC 27 di Valhall Native dengan pakej ini. Readiness PASS, 815 s, frame 10509, tiada crash. **Prewarm 213.3 s vs 559.6 s D1** (731 kunci, cache baharu kedua-duanya; −62 %, berkemungkinan GPL fast-link — belum dibuktikan). Prestasi sama: fps median 13.4 vs 12.9, GPU busy p50 44.4 vs 44.7 ms, app 18.0 vs 18.1 fps purata, 576 stutter. Bukti `logs/phase4/5.x-MV1-malisx2-071-valhall-20261215T121351Z/summary.txt`. Pakej lalai TIDAK ditukar (keputusan pengguna diperlukan).
 
+## Keluaran 0.2.0 (2026-12-15, arahan pengguna: release baharu, v0.1.0 tidak diganti)
+- Lalai baharu: malisx2 0.7.1 + Valhall fix (`profiles/drivers/malisx2-0.7.1-valhall-valkyrievk.json` role `default`; `DEFAULT_SOURCE` dalam `package_drivers.py`; `PACKAGE_VERSION = "0.2.0"`). Valhall Fix v4 → `alternative` (zip `*-ALT-malisx2-0.7.0-valhall-fix-v4.zip`).
+- Zip dibina dua kali → bait sama. Hash `logs/release-sha256-v0.2.0.txt`. Dokumen: `docs/RELEASE_NOTES.md` § 0.2.0, `docs/INSTALL.md`, `docs/release-records.md` § Release 0.2.0, README.
+- GitHub: tag `v0.2.0`, release baharu "latest"; v0.1.0 kekal tanpa perubahan.
+
 ## Langkah Seterusnya
 1. Semua fasa 0–6 siap. Keluaran 0.1.0 = eksperimen, satu telefon.
 2. Pilihan terbuka: `DM_FPS_TARGET=30` (belum diuji); uji Vita3K/Eden/Winlator; MaliPeanutGPT; peranti kedua; sesi >15 min; ujian semula selepas binaan deterministik.

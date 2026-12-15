@@ -1,0 +1,5 @@
+db7ccca576e4ea46800301ac46bb1b7760dd56df0bce226728d17831b19a0351  ValkyrieVK-MaliG57-MaliSX2.zip
+ff83835eccbc5841af84e5aa17a4b5fd4a2c1d8581a256441e84760421a399f2  ValkyrieVK-MaliG57-Switch-Peanuts.zip
+bd157b4ecf162749cafcde7525b76ab4ec022e0c9cb4cc3eca66253a5fbf9cac  ValkyrieVK-MaliG57-Vita3K.zip
+c0e0693ac8ea89549409d2c43213361dd4846b1e3083bb5b534d25d4fa8e4874  ValkyrieVK-MaliG57-Winlator.zip
+fb982f9680735ccd891fbf6ee0c8aafe83b9bc58f003c71b1d6369ebd5b5da8f  ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4.zip

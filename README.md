@@ -20,19 +20,22 @@
 ---
 
 > **Project status:** ValkyrieVK is an early-stage **testing and packaging**
-> project for Mali-G57 Vulkan drivers. Its packages carry **unmodified
-> third-party drivers**. The primary target app is
+> project for Mali-G57 Vulkan drivers. Its packages carry **third-party
+> drivers whose code ValkyrieVK does not write**. The primary target app is
 > [Valhall Native](https://github.com/NeeKinG-bot/valhall-native). Since
-> 2026-12-15 the default driver is MaliSX2 0.7.0 Valhall Fix v4, as shipped
-> with Valhall Native v2.1.0 (based on [malisx2](https://github.com/bmdhacks/malisx2)).
-> Alternatives: malisx2 0.7.0 / 0.7.1,
+> release 0.2.0 (2026-12-15) the default driver is **malisx2 0.7.1 + Valhall
+> fix** ([malisx2](https://github.com/bmdhacks/malisx2) v0.7.1 with
+> NeeKinG-bot's commit `65a6e6c` cherry-picked, built by ValkyrieVK with
+> `scripts/build-malisx2-valhall.sh`). The 0.1.0 default, MaliSX2 0.7.0
+> Valhall Fix v4 as shipped with Valhall Native v2.1.0, is the fallback.
+> Other alternatives: malisx2 0.7.0 / 0.7.1,
 > [PanVK faux123](https://github.com/faux123/panvk-faux123-driver-rg556) universal v2.0.0 (not pursued: graphics glitch),
 > [Zenithblue](https://github.com/zenithblue-oss/panvk-kbase-android) PanVK-kbase
 > 26.3.1 and [Noysz](https://github.com/Noysz/panvk-g99-jm) FourFectVK test9.
 > ValkyrieVK selects and verifies these drivers, credits their authors,
 > packages them for emulators and tests them. It does not write the driver
 > code: Mesa's Panfrost AI policy reserves that code for human authors.
-> Device testing is done on **one phone only**; release 0.1.0 is
+> Device testing is done on **one phone only**; release 0.2.0 is
 > experimental. Start with [installation](docs/INSTALL.md) and the
 > [release notes](docs/RELEASE_NOTES.md). See [the Phase 4 record](docs/phase-4-testing.md).
 
@@ -43,7 +46,8 @@
 >
 > | ValkyrieVK package | Valhall Native 2.1.0 (**primary**) | Peanuts Native 0.1.11 |
 > |---|---|---|
-> | **Default** (`ValkyrieVK-MaliG57-*.zip`, MaliSX2 Valhall Fix v4) | ✅ launches and plays (first start compiles shaders for ~9–11 min) | ❌ starts, **draws nothing** |
+> | **Default 0.2.0** (`ValkyrieVK-MaliG57-*.zip`, malisx2 0.7.1 + Valhall fix) | ✅ launches and plays, 1 session of 13.5 min (first start compiles shaders for ~3.5 min) | not tested (malisx2: draws nothing) |
+> | Fallback (`*-ALT-malisx2-0.7.0-valhall-fix-v4.zip`, the 0.1.0 default) | ✅ launches and plays (first start compiles shaders for ~9–11 min) | ❌ starts, **draws nothing** |
 > | malisx2 0.7.0 / 0.7.1 (removed) | readiness passes (0.7.0); play not logged | ❌ starts, draws nothing |
 > | faux123 (removed) | launches (pre-Phase-4 log); grey-colour graphics glitch | ✅ launches and plays; grey-colour graphics glitch |
 > | Zenithblue (removed) | ❌ hangs at loading | ❌ hangs at loading |
@@ -252,7 +256,7 @@ bring-up.
   Deterministic packaging; [release records](docs/release-records.md) and `logs/release-sha256.txt`. See [the record](docs/phase-6-release.md).
 - [x] **6.2 — Prepare release notes and notices:** state changes, limitations,
   maturity, and third-party attribution.
-  [Release notes 0.1.0](docs/RELEASE_NOTES.md), experimental, with attribution. See [the record](docs/phase-6-release.md).
+  [Release notes 0.2.0 and 0.1.0](docs/RELEASE_NOTES.md), experimental, with attribution. See [the record](docs/phase-6-release.md).
 - [x] **6.3 — Document installation and rollback:** explain prerequisites and
   recovery steps for unsuccessful tests.
   [Installation and rollback](docs/INSTALL.md). See [the record](docs/phase-6-release.md).

@@ -1,5 +1,38 @@
 # ValkyrieVK release notes
 
+## 0.2.0 — 2026-12-15 (experimental)
+
+**Maturity: experimental.** Same scope as 0.1.0: one phone (Samsung
+SM-A076B, Mali-G57 MC2, Android 17), one game (EA SPORTS FC 27), one
+session with the new default driver.
+
+### Changes in this release
+- New default driver: **malisx2 0.7.1 + Valhall fix**, built by ValkyrieVK.
+  It is bmdhacks/malisx2 v0.7.1 with NeeKinG-bot's commit `65a6e6c`
+  (`VK_EXT_graphics_pipeline_library`, `VK_EXT_astc_decode_mode`, AFBC for
+  v10+) cherry-picked on top. The cherry-pick applies cleanly; ValkyrieVK
+  wrote no driver code. Build script: `scripts/build-malisx2-valhall.sh`
+  (NDK r30). Library SHA-256 `728f8b43f8f4ae532f0259b44a093cef4fcbccc3ecaabb345adddedb99c27bd8`.
+- The 0.1.0 default, **MaliSX2 0.7.0 Valhall Fix v4**, is kept as an
+  alternative: `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4.zip`.
+- Package version in `meta.json` is now `0.2.0`.
+
+### Result on the test phone (Valhall Native 2.1.0, FC 27)
+| | 0.1.0 default (Valhall Fix v4) | 0.2.0 default (0.7.1 + Valhall fix) |
+|---|---|---|
+| Crash | none | none (815 s, frame 10509) |
+| First-start shader build (731 pipelines) | 559.6 s | **213.3 s** |
+| fps median / app average | 12.9 / 18.1 | 13.4 / 18.0 |
+| GPU busy p50 | 44.7 ms | 44.4 ms |
+
+The frame rate is unchanged (the GPU is the limit); the first start is
+about 62 % shorter. Evidence: `logs/phase4/5.x-MV1-malisx2-071-valhall-20261215T121351Z/`.
+
+### Known limitations
+Those of 0.1.0 apply, except the first shader build now takes about
+3–4 minutes. Upstream Peanuts Native still draws nothing with malisx2.
+A new driver name starts a new shader cache.
+
 ## 0.1.0 — 2026-12-15 (experimental)
 
 **Maturity: experimental.** Tested on one phone (Samsung SM-A076B,
