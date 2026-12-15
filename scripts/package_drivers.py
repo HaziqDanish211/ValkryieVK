@@ -5,6 +5,7 @@ Driver sources (see profiles/drivers/README.md):
   default                      third-party driver from profiles/drivers/<id>.json
   --driver-source <id>         pick another driver source record
   --local-build [path]         ValkyrieVK's own Mesa build (loader tests only)
+  --out-dir DIR                where zips go (default: releases/)
 
 Every package for one run carries the same driver binary. Emulator profiles
 only change names and metadata.
@@ -98,8 +99,8 @@ def stage_local(path, staging, allow_no_kbase):
         "id": "valkyrievk-local",
         "role": "local",
         "displayName": "ValkyrieVK Mesa 26.3.1 build",
-        "upstream": None,
-        "sourceCommit": None,
+        "upstream": "https://gitlab.freedesktop.org/mesa/mesa/-/tags/mesa-26.3.1",
+        "sourceCommit": "fec8830e9c94b1d67f3d8469467d5529fb2978cd + patches/valkyrie/series",
         "minApi": 35,
         "driverVersion": "Mesa 26.3.1 (PanVK, ValkyrieVK)",
         "allowNoKbase": allow_no_kbase,
@@ -111,9 +112,10 @@ def main():
     ap.add_argument("--driver-source", default=DEFAULT_SOURCE)
     ap.add_argument("--local-build", nargs="?", const=str(LOCAL_BUILD))
     ap.add_argument("--allow-no-kbase", action="store_true")
+    ap.add_argument("--out-dir", default=str(ROOT / "releases"))
     args = ap.parse_args()
 
-    out_dir = ROOT / "releases"
+    out_dir = pathlib.Path(args.out_dir)
     out_dir.mkdir(exist_ok=True)
     profiles = sorted((ROOT / "profiles/emulators").glob("*.json"))
     if not profiles:
@@ -173,7 +175,7 @@ def main():
                 "driverSha256": driver_sha,
                 "needed": needed,
                 "kbaseBackend": has_kbase,
-                "modifiedByValkyrieVK": False,
+                "modifiedByValkyrieVK": src["role"] == "local",
                 "validatedByValkyrieVK": False,
             }
             stage = pathlib.Path(tmp) / name

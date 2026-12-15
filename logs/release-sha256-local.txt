@@ -1,0 +1,5 @@
+# ValkyrieVK own Mesa 26.3.1 build (fec8830e + patches/valkyrie/series), loader test only, not in releases/; attached to GitHub pre-release v0.1.0. libvulkan_panfrost.so SHA-256 938710c1da8af536d658e52b4922426368843410dcd15a5b91c796755b219603
+ea8537e292f9fbad1e210b2b555c4b05690d1a172143c6dc255c4bdcf2eb5a5a  local/ValkyrieVK-MaliG57-MaliSX2-LOCAL-NO-KBASE-TEST.zip
+c0219dcfb7981755f1999fee3c23325cba457efadef5ae37ad19329af4c386f4  local/ValkyrieVK-MaliG57-Switch-Peanuts-LOCAL-NO-KBASE-TEST.zip
+faac7e824542f589087bd134e62f85edafc6193c4cc154ee5309f516662bd2bc  local/ValkyrieVK-MaliG57-Vita3K-LOCAL-NO-KBASE-TEST.zip
+7339eded8e792732ec9428977a1283eae00f19978440dd55a38a7acd56f2b3d5  local/ValkyrieVK-MaliG57-Winlator-LOCAL-NO-KBASE-TEST.zip

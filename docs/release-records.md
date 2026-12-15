@@ -135,3 +135,21 @@ update 1.8d.f570. Not tested: MaliPeanutGPT CP2, Eden, Vita3K-Plus, Winlator, AR
 - FristOneRR v1.2.0-beta: `minApi` 36; needs `libdrm.so`, `libzstd.so.1`, `libc++_shared.so`, none bundled.
 - JimVulkan v1.3.0: no Mali v9 support in its Mesa 26 line.
 - Local Mesa 26.3.1 builds (`*-LOCAL-*`): loader tests only; upstream Mesa 26.3.1 has no Mali v9 kbase backend.
+
+## ValkyrieVK's own Mesa 26.3.1 build (loader test only)
+
+- Source: Mesa tag `mesa-26.3.1` (`fec8830e9c94b1d67f3d8469467d5529fb2978cd`) plus
+  `patches/valkyrie/series` (0001: export the Android ICD entry points; outside
+  `src/panfrost`). Tree: `.work/mesa-valkyrie`, from `scripts/prepare-valkyrie-tree.sh`.
+- Build: `scripts/build-mesa-android-api35.sh --tree valkyrie` (NDK r30, API 35),
+  rebuilt 2026-12-15, exit 0, no compile errors.
+- Library: `libvulkan_panfrost.so` SHA-256 `938710c1da8af536d658e52b4922426368843410dcd15a5b91c796755b219603`;
+  exports `HMI` and three `vk_icd*`; **no `/dev/mali` kbase backend**. The library
+  hash differs from the Phase 3 build (`1ea6a425…`); the compiler output is not
+  byte-reproducible across rebuilds, the zips around a given library are.
+- Packages: `*-LOCAL-NO-KBASE-TEST.zip` (`scripts/package_drivers.sh --local-build
+  --allow-no-kbase --out-dir …`), hashes in `logs/release-sha256-local.txt`. Not kept
+  in `releases/`; attached to the GitHub pre-release only.
+- Evidence level: **untested on device; cannot find a Mali-G57** (Mesa 26.3.1 has
+  no kbase, no PanVK v9 JM and no kbase sync provider; these G1–G3 pieces must be
+  written by a human under Mesa's Panfrost policy).
