@@ -50,3 +50,11 @@ Remaining levers to test (host switches, one at a time, A/B against D1):
 
 Sources: https://github.com/NeeKinG-bot/valhall-native (docs/env_switches.tsv,
 dm/games/0100C49025D3E000/README.md), https://github.com/hamza-sahin/fc27-60fps-eden.
+
+## 5.2-P1 — `DM_RES_SCALE_POT=1` (set 2026-12-15 17:13, user-approved)
+
+Wrote `/sdcard/Android/data/dev.nxnative.android.mali/files/env.txt` with
+the single line `DM_RES_SCALE_POT=1` (no env.txt existed before). Rollback:
+delete that file. Pending: one FC 27 session with the default package; the
+log must show the switch was read (`[nxlaunch] env DM_RES_SCALE_POT=1`),
+then compare against D1 (12.9 fps median, GPU busy p50 44.7 ms).
