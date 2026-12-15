@@ -115,6 +115,7 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - Build: `scripts/build-malisx2-valhall.sh <WORKDIR>` (rustup/bindgen 0.71.1/meson 1.12.1 dipasang dalam WORKDIR; Mesa armsx2-turnip `2b7d7b56` tidak diubah). NDK r30 perlu `-D__ANDROID_MIN_SDK_VERSION__` untuk bindgen (hanya dalam salinan fail cross). 840/840 exit 0, larian bersih dari klon baharu. `.so` stripped `728f8b43f8f4ae532f0259b44a093cef4fcbccc3ecaabb345adddedb99c27bd8`: HMI + 3 `vk_icd*`, NEEDED liblog/libm/libdl/libc sahaja.
 - Pakej: profil `profiles/drivers/malisx2-0.7.1-valhall-valkyrievk.json` (arkib `mesa/releases/valkyrievk/malisx2-0.7.1-valhall/`, `modifiedByValkyrieVK: true`); 4 zip `releases/*-ALT-malisx2-0.7.1-valhall-valkyrievk.zip`, hash `logs/release-sha256-malisx2-valhall-valkyrievk.txt`. Zip Switch-Peanuts di-push ke `/sdcard/Download/` (SHA `dcc58ae9…ba06` sepadan di peranti).
 - Status: **BELUM DIUJI pada peranti.** Langkah: pengguna import zip dalam Valhall Native → FC 27 → Claude tarik log, banding dengan D1/V2.
+- Keputusan pengguna 2026-12-15 19:55 (+08): tidak menguji sekarang. Pakej kekal ALT "belum diuji"; lalai tidak berubah. Zip masih di `/sdcard/Download/` untuk ujian kemudian. Sesi terakhir di peranti (log `…20261215-175021.log`) = pakej lalai (malisx2 0.7.0+valhall-v4), bukan pakej ini.
 
 ## Langkah Seterusnya
 1. Semua fasa 0–6 siap. Keluaran 0.1.0 = eksperimen, satu telefon.
