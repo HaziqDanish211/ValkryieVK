@@ -7,6 +7,10 @@ db132de27d4d2e900c165202c7d24feacc6ac23a950d1b2bf03e4b6b212485ab  mesa/releases/
 6cf90c228eddf3835e37c06d3d3cf0247680710a1924001b97ce788952ad17d4  mesa/releases/bmdhacks/malisx2/v0.6.2/malisx2-0.6.2-07bfdbfd86.zip.sha256
 b5b2596660d5ca59cda975c1c66e5b935047c3946f3fa8433187a5d57c33778a  mesa/releases/bmdhacks/malisx2/v0.6.2/malisx2-0.6.2-aarch64.tar.gz
 85d6f0f2deb730b1eafa1958cc384efa315070c7681a7da1b6efd445d373bfe5  mesa/releases/bmdhacks/malisx2/v0.6.2/malisx2-0.6.2-aarch64.tar.gz.sha256
+0bbaebb4cad149abd194b0d285d9f9c5f938294a08121544124bda1ef172162f  mesa/releases/bmdhacks/malisx2/v0.7.1/malisx2-0.7.1-11f03ca291.zip
+d06fc872ff6f6674fc4776080778956fba877d02e131daaf47e2176123f951f9  mesa/releases/bmdhacks/malisx2/v0.7.1/malisx2-0.7.1-11f03ca291.zip.sha256
+1d1aca39b50db6d6baa563016a1d5ee85363a6bdee76f1adfbb792deb04efa26  mesa/releases/bmdhacks/malisx2/v0.7.1/malisx2-0.7.1-aarch64.tar.gz
+05a2b1d270147ffee92872c128e340b273e8838c97b64df8bf23442133ec61b3  mesa/releases/bmdhacks/malisx2/v0.7.1/malisx2-0.7.1-aarch64.tar.gz.sha256
 7e2e9987bbebefb06f52b2570e61e6208503d4d3a10a395b97aea9b6e1fad9e4  mesa/releases/zenithblue-oss/panvk-kbase-v26.3.1/Mesa-PanVK-Android-v26.3.1-795ca7ff-adrenotools.zip
 9e0dd17a0f2e5c0b21782a135b8ce9651daf1d030d4d1343faa660304c55324a  mesa/releases/zenithblue-oss/panvk-kbase-v26.3.1/Mesa-PanVK-Android-v26.3.1-795ca7ff-bannerlator.zip
 46107201543395a9c4a378f5e6ba074db139851e60a43b884a19385efbdf39b2  mesa/releases/zenithblue-oss/panvk-kbase-v26.3.1/Mesa-PanVK-Android-v26.3.1-795ca7ff-cmod.zip

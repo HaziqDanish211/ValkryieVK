@@ -31,7 +31,7 @@ verified. They are separate applications, not PanVK driver outputs.
 | `references/zenithblue-oss/panvk-kbase-android/` | [zenithblue-oss/panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android) | `3c82008657f3edd44cc5fbed4c2f80f8a29c90fc` |
 | `references/FristOneRR-Admin/FristOneRR-Panvk-Source/` | [FristOneRR-Admin/FristOneRR-Panvk-Source](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Source) | `efd07bab401b263a9ac114560ecdb9a2934f5d43` |
 | `references/Noysz/panvk-g99-jm/` | [Noysz/panvk-g99-jm](https://github.com/Noysz/panvk-g99-jm) | `7f28e47db6e50215fbe2935cecaf048f23d6dbfb` |
-| `references/bmdhacks/malisx2/` | [bmdhacks/malisx2](https://github.com/bmdhacks/malisx2) | `07bfdbfd86a726f8bcc12e72f1c52c41d0bb8958` (`v0.6.2`) |
+| `references/bmdhacks/malisx2/` | [bmdhacks/malisx2](https://github.com/bmdhacks/malisx2) | `11f03ca291aa19fe2c26e88abe80a50e3ba20859` (`v0.7.1`) |
 | `references/JimVulkan/mali-panvk/` | [JimVulkan/mali-panvk](https://github.com/JimVulkan/mali-panvk) | `fb3b49d016544c19d83e558462f2d29470e77c28` (`v1.3.0`) |
 
 These are source snapshots, not full Git clones; history remains available at
