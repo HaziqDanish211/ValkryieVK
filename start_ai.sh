@@ -134,13 +134,23 @@ if [[ ! -f HANDOFF.md ]]; then
 cat > HANDOFF.md <<'EOF'
 # HANDOFF.md
 
-## FASA AKTIF HARI INI: PHASE 3 (Fokus 100% pada Phase 3.1 – 3.6 sahaja; berhenti selepas Phase 3 siap)
+## FASA AKTIF HARI INI: PHASE 4 (Fokus 100% pada Phase 4.1 – 4.7 sahaja; berhenti selepas Phase 4 siap)
 
 ## Status Fasa Semasa
-- Fasa aktif: Phase 3.1–3.6
-- Subphase semasa: Claude mengendalikan Phase 3.1–3.6
-- Larangan: jangan mula Phase 4–6 tanpa arahan jelas pengguna.
+- Fasa aktif: Phase 4.1–4.7
+- Subphase semasa: 4.1 — sediakan pelan ujian selamat dan rollback sebelum sebarang pemasangan/pengujian driver.
+- Larangan: jangan mula Phase 5–6 tanpa arahan jelas pengguna.
 - Status build/ujian: belum direkodkan.
+
+## Tugasan Phase 4 (Claude)
+- [ ] 4.1 — Sediakan prosedur ujian selamat dan rollback per-app.
+- [ ] 4.2 — Semak Tailscale ADB/discovery dan initialization; rekod bukti.
+- [ ] 4.3 — Jalankan ujian fungsi Peanuts Native, Peanuts Native Mali dan sasaran Switch; simpan log.
+- [ ] 4.4 — Ulang ujian kestabilan/lifecycle.
+- [ ] 4.5 — Bandingkan peranti berbeza apabila bukti/peranti tersedia.
+- [ ] 4.6 — Triage log/regression.
+- [ ] 4.7 — Analisis prestasi selepas ujian fungsi/kestabilan.
+- Jangan tandakan lulus atau nyatakan pakej validated tanpa bukti yang boleh diperiksa.
 
 ## Kekangan Dasar
 - Ikut semua `AGENTS.md`/`CLAUDE.md` dan polisi Panfrost dalam checkout Mesa aktif.
@@ -327,7 +337,7 @@ EOF
 chmod +x scripts/package_drivers.sh
 fi
 
-claude_prompt="Baca CLAUDE.md dahulu, kemudian baca HANDOFF.md. Kendalikan tugasan Phase 3.1–3.6 sahaja mengikut fasa aktif. Jangan mulakan Phase 4 hingga 6 atau lompat fasa tanpa arahan jelas pengguna."
+claude_prompt="Baca CLAUDE.md dahulu, kemudian HANDOFF.md. Fasa 4 telah dibuka oleh pengguna. Mulakan dengan subphase aktif pertama dalam HANDOFF.md (4.1), ikut tertib, rekodkan bukti sebenar dan kemas kini status tanpa menganggap ujian lulus. Jangan lompat ke Phase 5–6 tanpa arahan jelas pengguna."
 
 if tmux has-session -t ValkyrieVK 2>/dev/null; then
     tmux attach-session -t ValkyrieVK
