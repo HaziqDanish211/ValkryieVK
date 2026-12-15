@@ -1,6 +1,6 @@
 {
   "id": "faux123-universal-v2.0.0",
-  "role": "alternative",
+  "role": "default",
   "displayName": "PanVK faux123 universal v2.0.0 (faux123)",
   "upstream": "https://github.com/faux123/panvk-faux123-driver-rg556/releases/tag/v2.0.0",
   "sourceCommit": "59ba7584074e0917cfeed9b35e7bfbab7bffb7e0",

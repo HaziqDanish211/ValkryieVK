@@ -1,0 +1,8 @@
+1b3b0f34233278e42477029af1b1e1506772046c7dd586a3734095211401db86  releases/ValkyrieVK-MaliG57-MaliSX2.zip
+1cd6846ee3fb5b22796aed4e530489d87c1433c36be3df74eeada69d4688bf03  releases/ValkyrieVK-MaliG57-Switch-Peanuts.zip
+8451d2810cc9a8394977604b341d98adaa2d0671e279b85dd40adb207b3d1363  releases/ValkyrieVK-MaliG57-Vita3K.zip
+017da8c4478f532c01fe6e762362fb35c754c579f87385d02e936083e9f9dfd9  releases/ValkyrieVK-MaliG57-Winlator.zip
+db3a4b38f586e20b43aaaafd75fed3348a74418860ae13268e68e26eee175654  releases/ValkyrieVK-MaliG57-MaliSX2-ALT-zenithblue-v26.3.1.zip
+f611947935e1731093dc20f91af2c48fa4c744f6254dbcfd5033be9b06ee7158  releases/ValkyrieVK-MaliG57-Switch-Peanuts-ALT-zenithblue-v26.3.1.zip
+2d64da82f1cc088ba1a076143e5a29d032b57094f30ae3f4ebddc2c65f7524dc  releases/ValkyrieVK-MaliG57-Vita3K-ALT-zenithblue-v26.3.1.zip
+7035b59f46cc488f6c97a5a223dedf40441046d310214d2943053898e781c8ae  releases/ValkyrieVK-MaliG57-Winlator-ALT-zenithblue-v26.3.1.zip

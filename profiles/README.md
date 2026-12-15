@@ -6,7 +6,7 @@ Phase 3.3 boundary between the shared driver path and device or emulator data.
 
 1. **One driver per release run.** Every package carries the same
    `libvulkan_panfrost.so`, chosen from [`drivers/`](drivers/README.md)
-   (default: Zenithblue 26.3.1 build 122i, unmodified).
+   (default: PanVK faux123 universal v2.0.0, unmodified; Zenithblue 26.3.1 build 122i is an alternative since 2026-12-15).
    `patches/valkyrie/` remains for ValkyrieVK's own loader-test builds.
 2. **Device profiles (`devices/`) are data, not code.** They record the GPU ID,
    kbase UAPI, kernel and evidence level for a candidate device. A device

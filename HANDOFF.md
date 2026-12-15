@@ -4,7 +4,8 @@
 
 ## KEPUTUSAN HALA TUJU (2026-12-15, dipersetujui pengguna)
 ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDAK diubah:
-- Lalai: Zenithblue Mesa PanVK-kbase 26.3.1 build 122i (`profiles/drivers/zenithblue-v26.3.1.json`), minApi 29.
+- Lalai (sejak 2026-12-15): PanVK faux123 universal v2.0.0 (`profiles/drivers/faux123-universal-v2.0.0.json`), minApi 29. Sebab: Zenithblue hang pada semakan timeline di SM-A076B (2 host); faux123 lulus 4.3-F1. Hash pakej baharu: `logs/release-sha256-default-faux123.txt`.
+- Alternatif: Zenithblue 26.3.1 build 122i (`*-ALT-zenithblue-v26.3.1.zip`, bekas lalai), malisx2 0.7.1, malisx2 0.7.0 valhall-fix-v4.
 - Alternatif: Noysz FourFectVK test9 (`profiles/drivers/noysz-fourfectvk-test9.json`), nama zip `*-ALT-noysz-fourfectvk-test9.zip`.
 - Ditolak: FristOneRR v1.2.0-beta (minApi 36, libdrm/libzstd/libc++ tidak dibundel), JimVulkan v1.3.0 (tiada v9).
 - Pakej: `scripts/package_drivers.sh` (→ `package_drivers.py`) semak SHA-256 arkib & fail, eksport HMI, NEEDED (sistem atau dibundel), backend kbase; sertakan lesen + NOTICE + PROVENANCE.json. Hash zip: `logs/release-sha256-phase3.txt`.
@@ -96,7 +97,7 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 1. 4.3-F1 SIAP (lulus).
 2. 4.3-F2: Valhall Native + zip yang sama.
 3. 4.3-V2: Valhall Native, FC 27: zip asal vs zip ValkyrieVK bagi malisx2 0.7.1 dan valhall-fix-v4 (asingkan isu pembungkusan).
-4. Jika F1/F2 lulus: cadang tukar driver lalai Zenithblue → faux123 (keputusan pengguna).
+4. Driver lalai SUDAH ditukar ke faux123 (2026-12-15; pengguna serahkan keputusan). F2 akan mengesahkan dalam host kedua.
 5. Glitch visual (dual-source, MaliPeanutGPT CP2) ditangguh.
 
 ## Pembahagian Tugasan Phase 3–6

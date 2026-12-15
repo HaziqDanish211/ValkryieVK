@@ -444,3 +444,25 @@ side-by-side test that separates the driver from the ValkyrieVK packaging:
 
 The `(1)` copies of the ValkyrieVK zips in `Download/` have the same SHA-256
 as the originals.
+
+### Default driver changed to faux123 (2026-12-15)
+
+The user left the decision open ("entah"); changed on the evidence above
+(Zenithblue hangs at the first timeline check in two hosts, 4.2-Z1; faux123
+plays FC 27 in Peanuts Native, 4.3-F1). Reversible: set `DEFAULT_SOURCE` in
+`scripts/package_drivers.py` and the two `role` fields back.
+
+- `ValkyrieVK-MaliG57-{MaliSX2,Switch-Peanuts,Vita3K,Winlator}.zip` now carry
+  faux123 (library byte-identical to the `-ALT-faux123-universal-v2.0.0`
+  zips); Zenithblue moved to `*-ALT-zenithblue-v26.3.1.zip`. New hashes:
+  `logs/release-sha256-default-faux123.txt`. The four default-zip lines in
+  `logs/release-sha256-phase3.txt` now describe the superseded Zenithblue
+  packages and no longer match `releases/`.
+- `validatedByValkyrieVK` stays `false`.
+- On the phone, `Download/ValkyrieVK-MaliG57-Switch-Peanuts.zip` was replaced
+  by the faux123 default (`1cd6846e…bf03`); the Zenithblue package was pushed
+  first as `…-ALT-zenithblue-v26.3.1.zip` (`f6119479…7158`). Both checked on
+  the device.
+- The default and the old Zenithblue default have the same `meta.json` name,
+  so importing the new default in an app replaces an installed Zenithblue
+  copy of that name.

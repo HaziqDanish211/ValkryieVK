@@ -21,7 +21,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NDK_BIN = ROOT / ".tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin"
-DEFAULT_SOURCE = "zenithblue-v26.3.1"
+DEFAULT_SOURCE = "faux123-universal-v2.0.0"
 LOCAL_BUILD = ROOT / "mesa/builds/valkyrie-android-api35-patched/src/panfrost/vulkan/libvulkan_panfrost.so"
 
 # Libraries an Adrenotools-loaded Vulkan HAL module may take from the system.

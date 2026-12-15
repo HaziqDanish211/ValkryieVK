@@ -1,6 +1,6 @@
 {
   "id": "zenithblue-v26.3.1",
-  "role": "default",
+  "role": "alternative",
   "displayName": "Mesa PanVK-kbase 26.3.1 build 122i (zenithblue-oss)",
   "upstream": "https://github.com/zenithblue-oss/panvk-kbase-android/releases/tag/panvk-kbase-v26.3.1",
   "sourceCommit": "3c82008657f3edd44cc5fbed4c2f80f8a29c90fc",
