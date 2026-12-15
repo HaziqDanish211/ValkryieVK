@@ -113,7 +113,7 @@ are git-ignored, so the run directories are kept locally; commit the
 
 | Run | App | Driver (as logged) | Readiness | Result | Evidence |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 4.2-R1-a | Peanuts Native | `ValkyrieVK-MaliG57-Switch-Peanuts` (readiness file unchanged since 14:19) | not re-run | **not verified** — user reported R1 done, but no file under the app's data or `Download/` changed after 14:25 (device time 15:08) and logcat has no `nxnative` lines | `logs/phase4/4.2-rollback-drill-20261215T070841Z/` |
 
 ### Runs found on the device before 4.1 (not Phase 4 results)
 

@@ -1,0 +1,1 @@
+timestamp_ms,fps,frame_time_ms,gpu_busy_ms,cpu_replay_ms,current_ua,voltage_mv,power_w,battery_temp_c,thermal_status,res_scale,cpu_affinity,charging

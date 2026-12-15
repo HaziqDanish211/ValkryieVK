@@ -67,6 +67,9 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 - Rollback R1–R6 didokumenkan; R1–R3 perlukan sentuhan pengguna dan BELUM dilatih.
 - Larian sebelum 4.1 (BUKAN keputusan Phase 4): Peanuts Native sudah import Zenithblue (readiness PASS, `795ca7ff3e`) dan Noysz ALT (readiness PASS, kemudian SIGSEGV `lr` dalam `libvulkan_panfrost.so+0xb41700`, log `…20261215-141829.log`). Peanuts Native Mali masih driver sistem (readiness FAIL: tiada `VK_EXT_map_memory_placed`).
 
+## Bukti Phase 4.2 (2026-12-15)
+- 4.2-R1-a (latihan rollback Peanuts Native): BELUM DISAHKAN. Pengguna kata R1 sudah dibuat, tetapi `readiness-0100C49025D3E000.txt` masih 14:19 dengan `driver.custom=ValkyrieVK-MaliG57-Switch-Peanuts`; tiada fail baru selepas 14:25; tiada baris `nxnative` dalam logcat. Driver sistem SHA tidak berubah. Bukti: `logs/phase4/4.2-rollback-drill-20261215T070841Z/`.
+
 ## Langkah Seterusnya
 Phase 4.2: (1) pengguna set Peanuts Native → System driver (R1), jalankan readiness, `phase4_collect.sh 4.2-rollback-drill`; sahkan `driver.custom=` kosong. (2) Pilih semula `ValkyrieVK-MaliG57-Switch-Peanuts` (Zenithblue) untuk satu game, readiness, `phase4_collect.sh 4.2-zenithblue`. (3) Ulang untuk Peanuts Native Mali. Rekod dalam matriks `docs/phase-4-testing.md`.
 

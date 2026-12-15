@@ -1,0 +1,16 @@
+== dev.nxnative.android.peanuts
+    versionCode=101100 minSdk=31 targetSdk=35
+    versionName=0.1.11
+    lastUpdateTime=2026-12-03 20:51:22
+== dev.nxnative.peanutmali.m9b4.test
+    versionCode=2200001 minSdk=31 targetSdk=35
+    versionName=0.22.0-community-preview.1
+    lastUpdateTime=2026-12-08 12:20:30
+== dev.eden.eden_emulator.nightly
+    versionCode=34528196 minSdk=33 targetSdk=36
+    versionName=84aa4b9
+    lastUpdateTime=2026-12-10 21:26:40
+== org.vita3kplus.emulator
+    versionCode=140 minSdk=28 targetSdk=35
+    versionName=1.4
+    lastUpdateTime=2026-12-01 11:38:38
