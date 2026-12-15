@@ -195,7 +195,7 @@ them as test targets and records where they come from.
 
 | Project | Pin | Release used | Mali fix relevant to SM-A076B |
 |---|---|---|---|
-| Valhall Native (`NeeKinG-bot/valhall-native`) | `db974fa5dfae2a427a5d65c61653f3614fb73ab4` | v2.1.0, `valhall-native-2.1.0.apk` SHA-256 `236bbd0852e2c2348bebab6a7f340d060c276245850941579b9dad41141e00b6`; package `dev.nxnative.android.mali` (installs beside the other apps) | AHardwareBuffer dmabuf guest-memory aliasing as a `VK_EXT_map_memory_placed` fallback; based on Peanuts Native 0.2.0. Its bundled `malisx2-0.7.0-valhall-fix-v4` is stated for G310–G720, not G57. Repo description says GPL-3.0, `LICENSE` file says MIT. |
+| Valhall Native (`NeeKinG-bot/valhall-native`) | `db974fa5dfae2a427a5d65c61653f3614fb73ab4` | v2.1.0, `valhall-native-2.1.0.apk` SHA-256 `236bbd0852e2c2348bebab6a7f340d060c276245850941579b9dad41141e00b6`; package `dev.nxnative.android.mali` (already installed since 2026-12-11; upgraded to 2.1.0 on 2026-12-15) | AHardwareBuffer dmabuf guest-memory aliasing as a `VK_EXT_map_memory_placed` fallback; based on Peanuts Native 0.2.0. Its bundled `malisx2-0.7.0-valhall-fix-v4` is stated for G310–G720, not G57. Repo description says GPL-3.0, `LICENSE` file says MIT. |
 | MaliPeanutGPT (`Elphari97/MaliPeanutGPT`, was `peanuts-native-mali`) | `6a7563f172cd1a39a29ee43e1e7ce06e4d815be2` | community-preview-2, `MaliPeanutGPT-CommunityPreview-2.apk` SHA-256 `b844456eebedfebab957972031e7b401678d2605feefe259bbe794b95aa26685`; package `dev.nxnative.peanutmali.m9b4.test` (upgrades the installed preview.1) | Stock-driver path: copy-mode shadow sync (`DM_VK_MALI_STAGING`), host-pointer import, uncached staging (`HOST_CACHED=0`). FC 27 listed Playable on Mali-G925 `r49p1` only; maintainer states G57 is untested. Asks for a clean shader rebuild when upgrading. |
 
 Both APKs were downloaded from the GitHub release pages and checked against
@@ -206,3 +206,39 @@ The original, unwrapped malisx2 release pack
 SHA-256 `0bbaebb4…162f`) was pushed to `/sdcard/Download/` and verified on the
 device, so it can be imported as published. Its `libvulkan_malisx2.so` is
 byte-identical to the one in the `-ALT-malisx2-v0.7.1` ValkyrieVK zips.
+
+### Installs on 2026-12-15 (user-approved)
+
+- Saves of `dev.nxnative.peanutmali.m9b4.test` backed up first:
+  `logs/phase4/4.2-pre-install-backup-20261215T072558Z/` (7 save files + `ctl.txt`, `SHA256SUMS-saves.txt`).
+- `adb install` Valhall Native 2.1.0 (versionCode 27) → Success. It was an
+  upgrade: the package had been on the phone since 2026-12-11 (2.0.0, then
+  2.1.0 builds); the 4.1 package search missed it because its id has no
+  "valhall" in it.
+- `adb install -r` MaliPeanutGPT CP2 (`0.22.0-community-preview.2`, versionCode
+  2200002) → Success; save files still present afterwards.
+- `scripts/phase4_collect.sh` now also collects `dev.nxnative.android.mali`.
+  Post-install snapshot: `logs/phase4/4.2-post-install-20261215T072653Z/`.
+
+### Valhall Native runs found on the device before 4.2 (not Phase 4 results)
+
+All on EA SPORTS FC 27 `0100C49025D3E000`, from `logs/phase4/4.2-post-install-20261215T072653Z/dev.nxnative.android.mali/logs/`.
+
+| Log | Host | Driver (as logged) | Observed |
+|---|---|---|---|
+| `20261212-130434`, `-160511`, `-195841`, `20261213-072349` | 2.0.0 | system ARM r56p0 | no placed maps; no crash; up to frame 366 |
+| `20261212-160051` | 2.0.0 | panvk_faux123 v2.0.0 | placed memory passed; frame 31; stopped by user |
+| `20261214-142049` | 2.1.0 | malisx2 `0.7.0.s564adafc16b0` (Valhall build) | **AHardwareBuffer guest memory alias: on**; prewarm only, log ends |
+| `20261214-142103`, `-143009` | 2.1.0 | system ARM r56p0 | **AHB alias on**; draws not turned off; frames 120–122; 19 `[RED]` lines (mostly dual-source blend) |
+| `20261215-142031` | 2.1.0 | Zenithblue `795ca7ff3e` | placed memory passed, then **the same stop point as 4.2-Z1** in Peanuts Native; stopped by user |
+| `20261215-142114` | 2.1.0 | Noysz `74915219da` | placed probe failed; SIGSEGV with `lr` `libvulkan_panfrost.so+0xb41700`, **the same address as in Peanuts Native** |
+
+Triage notes (for 4.6, not conclusions yet):
+
+- The Zenithblue stop point and the Noysz crash address are identical in two
+  different hosts (Peanuts Native 0.1.11 and Valhall Native 2.1.0), which
+  points at the driver rather than the host.
+- Valhall Native's AHB alias fallback is active with the system driver and
+  with malisx2, so the missing `VK_EXT_map_memory_placed` no longer turns
+  draws off there. Whether the picture is correct needs a run with an
+  on-screen check.

@@ -33,7 +33,7 @@ fi
   echo "system_vulkan_sha256=$(adb shell sha256sum /vendor/lib64/hw/vulkan.mali.so | awk '{print $1}')"
 } > "$out/device-facts.txt"
 
-pkgs=(dev.nxnative.android.peanuts dev.nxnative.peanutmali.m9b4.test
+pkgs=(dev.nxnative.android.peanuts dev.nxnative.peanutmali.m9b4.test dev.nxnative.android.mali
       dev.eden.eden_emulator.nightly org.vita3kplus.emulator)
 for p in "${pkgs[@]}"; do
   echo "== $p"
@@ -51,7 +51,7 @@ for d in "$primary" "$fallback"; do
   fi
 done
 
-for p in dev.nxnative.android.peanuts dev.nxnative.peanutmali.m9b4.test; do
+for p in dev.nxnative.android.peanuts dev.nxnative.peanutmali.m9b4.test dev.nxnative.android.mali; do
   base=/sdcard/Android/data/$p/files
   mkdir -p "$out/$p"
   adb pull "$base/logs/." "$out/$p/logs" >/dev/null 2>&1 || true
