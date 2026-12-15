@@ -78,3 +78,17 @@ spread between sessions; thermal status 2 again. env.txt removed
 
 Side result for 4.4: the shader cache **is reused** on a second start with
 the same driver name (prewarm 1.6 s vs 559.6 s).
+
+### Texture and crowd reduction (checked 2026-12-15)
+
+User question: why not reduce textures, and the crowd still shows.
+- Valhall Native `docs/env_switches.tsv` (898 switches, fetched 2026-12-15):
+  no switch lowers texture size, mip level or LOD, and none skips draws or
+  crowd. `DM_GFX_QUALITY` works only for games whose profile has a
+  `render_cfg` row; FC 27's `dm/games/0100C49025D3E000/game.tsv` has none.
+- Game mode is already handheld (`DM_OPMODE=0`) and render targets are
+  already at 0.5 scale.
+- Crowd and texture choices are the game's own; changing them needs a
+  build-specific game patch (cheat or code patch). None is published for
+  1.8d.f570; writing one means reverse-engineering FC 27, outside
+  ValkyrieVK's scope.
