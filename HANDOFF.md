@@ -77,9 +77,12 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 - Laporan pengguna: FC 27 di Valhall Native + driver sistem pernah dimain, lancar, hanya glitch visual pada model pemain. Log menyokong: 6 sesi 8–22 minit, tiada crash. Petunjuk 4.6: 2 shader fragmen guna SRC1 blend tanpa modul dual-source (`dual_want.tsv` profil host) → "second source reads as zero"; belum disahkan ia shader model pemain.
 - Driver baharu (permintaan pengguna): `profiles/drivers/malisx2-v0.7.1.json` (bmdhacks/malisx2 v0.7.1, `libvulkan_malisx2.so`, kbase bersih, bukan PanVK). `package_drivers.py` kini sokong medan `library`/`vendor`. Zip `releases/*-ALT-malisx2-v0.7.1.zip`, hash `logs/release-sha256-phase4.txt`. Zip Peanuts sudah di-push ke `/sdcard/Download/` (SHA disahkan di peranti). Pembetulan malisx2 TIDAK di-port ke Zenithblue/Noysz (binari pihak ketiga + polisi Panfrost).
 
+## Bukti Phase 4.3 (2026-12-15)
+- 4.3-V1 Valhall Native 2.1.0 + driver sistem, FC 27: **LULUS fungsi dengan kecacatan visual diketahui.** 9 min (564 s), frame 9414, tiada crash, AHB alias ON, imej dilukis. Laporan app: 17.3 fps purata, 1% low 10.0, 519 stutter, 3.5 W. GPU-bound + thermal status 2; rakaman skrin menambah beban → bukan data 4.7. Glitch model pemain (pengguna, ada video `video/4.3-V1-20261215-153348.mp4`, 644 MB, tidak di-commit). 16 `[RED]` dual-source (2 shader) pada ~131 s sesi (~0:36 video). Bukti: `logs/phase4/4.3-V1-valhall-system-20261215T074227Z/`.
+
 ## Langkah Seterusnya
 Phase 4.3 (ujian fungsi, FC 27, SM-A076B), satu perubahan setiap larian, `phase4_collect.sh 4.3-<run>` selepas setiap satu:
-1. 4.3-V1: Valhall Native 2.1.0 + driver sistem, 10 minit perlawanan; pengguna catat apa yang dipaparkan (menu/perlawanan/glitch model pemain) + tangkapan skrin glitch.
+1. 4.3-V1 SIAP.
 2. 4.3-P1: MaliPeanutGPT CP2 + driver sistem (bina semula shader dahulu).
 3. 4.3-V2: Valhall Native + zip asal malisx2 0.7.1 (`/sdcard/Download/malisx2-0.7.1-11f03ca291.zip`).
 4. Zenithblue/Noysz: hanya untuk triage 4.6 (hang/crash disahkan merentas dua host).

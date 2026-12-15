@@ -55,6 +55,7 @@ for p in dev.nxnative.android.peanuts dev.nxnative.peanutmali.m9b4.test dev.nxna
   base=/sdcard/Android/data/$p/files
   mkdir -p "$out/$p"
   adb pull "$base/logs/." "$out/$p/logs" >/dev/null 2>&1 || true
+  adb pull "$base/reports/." "$out/$p/reports" >/dev/null 2>&1 || true
   for f in ctl.txt env.txt; do
     adb pull "$base/$f" "$out/$p/" >/dev/null 2>&1 || true
   done

@@ -1,7 +1,7 @@
 # Phase 4 — Device testing record
 
 **Record date:** 2026-12-15
-**Status:** 4.1 and 4.2 complete. 4.3 next. 4.4–4.7 not started.
+**Status:** 4.1 and 4.2 complete. 4.3 in progress. 4.4–4.7 not started.
 No driver in `releases/` is validated by this document.
 
 ---
@@ -275,3 +275,38 @@ system driver:
 | Noysz test9 | panvk `74915219da`, ID 20 | 1.3.363 | pass in pre-4.1 logs only; not re-run under the procedure |
 
 Functional results start in 4.3.
+
+## 4.3 — Functional tests
+
+### 4.3-V1 — Valhall Native 2.1.0 + system driver, EA SPORTS FC 27
+
+Evidence: `logs/phase4/4.3-V1-valhall-system-20261215T074227Z/`.
+
+| Item | Value |
+|---|---|
+| Host | Valhall Native 2.1.0 (`dev.nxnative.android.mali`), auto-tune "Mali Entry" profile |
+| Game | EA SPORTS FC 27 `0100C49025D3E000`, version 1.8d.f570 |
+| Driver (as logged) | `Mali-G57 MC2 (v1.r56p0-19eac0…)`, ID 9, conformance 1.4.1.0, system |
+| Memory path | `AHardwareBuffer guest memory alias: on`; draws not turned off |
+| Shaders | pipeline cache 15.5 MB read (622 shaders, 0 stale); prewarm 731/731 in 2.1 s |
+| Session | log `0100C49025D3E000-20261215-153213.log` (3518 lines), last frame 9414 at 564.4 s; "stopped by the user"; **no crash** |
+| App report | played 9 min (564 s); 17.3 fps average, 1% low 10.0 fps; 519 stutters; 3.5 W average, 0.53 Wh |
+| GPU load | 5-s pace windows: start 28.9 fps, GPU busy p50 13.4 ms; end 18.2 fps, GPU busy p50 34.8 ms |
+| Thermal | `throttle red: thermal status 2, headroom 0.80`, CPU caps 2000/2400 MHz |
+| `[RED]` lines | 19: 16 dual-source blend (shaders `1156eacb8bf7c705`, `bb5a9abd45b6e603`), 1 indirect-draw base instance, 1 no `Lossless.dll` (frame generation), 1 virtual-pool aliasing not on Android |
+| Video | user's Samsung screen recording `DCIM/SRecorder/Recording at December15-033348pm..mp4`, 15:33:48–15:41, 644 MB, SHA-256 `945c1f5b…c9db` (verified on device and after pull); kept locally in `video/`, not committed |
+| User observation | match played to half-time; runs, visual glitch on player models (reported earlier and recorded on video) |
+
+Result: **functional pass with known visual defect** — the game starts, a
+match half is played to the end without a crash, and the picture is drawn.
+Player models show a visual glitch (user-reported, on video). Frame rate is
+low (17 fps average, GPU-bound, rising GPU time and thermal status 2 over the
+session); the screen recording itself added load, so these figures are not
+4.7 performance data.
+
+Dual-source warnings occur once, at about 131 s of the session
+(frames 4190–4196), roughly 0:36 into the video. They come from the host's
+per-game dual-source list, not from the driver (`dualSrcBlend=1`).
+Whether they are the player-model glitch needs a look at the video around
+that time and a run with those shader keys added to the profile; both are
+4.6 work. Frames were not extracted from the video in this session.

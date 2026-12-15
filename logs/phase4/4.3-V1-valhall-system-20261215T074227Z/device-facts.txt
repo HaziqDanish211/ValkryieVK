@@ -1,0 +1,13 @@
+ro.product.model=SM-A076B
+ro.product.device=a07x
+ro.build.fingerprint=samsung/a07xxx/a07x:17/CP2A.260605.016/A076BXXU5CZJ5_OLM5CZJ5:user/release-keys
+ro.build.version.release=17
+ro.build.version.sdk=37
+ro.board.platform=mt6835
+ro.soc.model=MT6835
+ro.hardware.vulkan=mali
+ro.hardware.egl=mali
+ro.debuggable=0
+kernel=6.18.21-android17-5-pe204580-abogkiA076BXXU5CZJ5-4k
+system_vulkan=/vendor/lib64/hw/mt6835/vulkan.mali.so
+system_vulkan_sha256=c9e12d1a17cbcc73e2d2f33efd71e288856a5dd99aebf5be13bab7c7896cf1ad

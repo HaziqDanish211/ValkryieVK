@@ -1,0 +1,26 @@
+== log digest: 0100C49025D3E000-20261212-160511.log (2809 lines, 1.5 MB)
+-- error
+  oom-android: Android closed the game to free memory.
+  do: Close other apps before playing, or turn on ⋯ › Game settings › RAM saver.
+  tech: oom-android: out of memory, Android low_memory status 0
+  fact: end kind=out_of_memory rule=- android=low_memory status=0 bg=0
+-- Settings changed from the defaults (6)
+  DM_LSFG_MIN_FPS=30 (Advanced, game)
+  DM_VK_SKIP_WARN=10 (Advanced, game)
+  DM_MII_DB=<path> (Extra environment)
+  DM_SHARED_FONT=<path> (Extra environment)
+  DM_SHARED_FONT_EXT=<path> (Extra environment)
+  DM_MII_MODEL=<path> (Extra environment)
+-- verdict
+  out of memory: Android closed it: the phone ran out of memory. Closing other apps before playing can help.
+-- [RED] / error lines (18 in 3 groups)
+  ×1 L409: [dm] [RED] vk: frame generation unavailable: no Lossless.dll (the launcher looks in Documents/Emulation/bios, Switch2 and the app's files; or pick it in the launcher)
+  ×1 L987: [dm] [RED] vk: indirect draws: outside vertex shaders, the driver segment's base instance (c0 + 0x644) reads the record's, not the GPU's
+  ×16 L1365–L1389: [dm] [RED] vk: fragment shader 1029fc461a009a04: a SRC1 blend factor with no dual-source module (MOD_DUAL; add its key to the profile's dual_want.tsv) or no dualSrcBlend: the second source reads as z…
+  expected stubs ("not yet on Android/Vulkan"): 1 lines in 1 groups
+-- rules
+  [heat-throttle] perf ×1 L93: The phone was hot and slowed its CPU or GPU down; frame rate drops follow.
+  [shader-update] info ×1 L148: The pack's shaders are an older version; the app's shader update makes the current one. (peanuts-docs/development/android/SHADERS.md#versions)
+  [dlc-none] info ×1 L235: The game sees no DLC; if you own some, check the dump's dlc folder. (peanuts-docs/reference/packing.md#dlc-links-in-shared-storage-android)
+  [game-catchup-stall] perf ×25 L521: The game's own threads held a frame for 200 ms or more while the GPU was idle and nothing was loading. (peanuts-docs/reference/frame-rate.md#a-fixed-step-mode-chosen-by-a-frame-limit-catches-up-until-the-frame-rate-collapses-android)
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)
