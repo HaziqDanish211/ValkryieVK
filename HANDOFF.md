@@ -107,6 +107,8 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 
 - 4.3-D1 **LULUS**: Valhall Native + pakej LALAI `ValkyrieVK-MaliG57-Switch-Peanuts` (Valhall Fix v4) → lancar & main FC 27, 13 min, frame 4659, tiada crash, 18.1 fps purata. Prewarm 559.6 s (cache baharu kerana nama driver baharu; cache 11.6 MB ditulis). Bukti `logs/phase4/4.3-D1-valhall-default-20261215T085507Z/`.
 
+- 2026-12-15: Pre-release GitHub **v0.1.0** diterbitkan (arahan pengguna): https://github.com/HaziqDanish211/ValkryieVK/releases/tag/v0.1.0 — 28 pakej teruji/ALT + 4 `*-LOCAL-NO-KBASE-TEST.zip` (binaan Mesa 26.3.1 kita, ujian loader sahaja, tiada kbase) + `release-sha256.txt`. Tag `v0.1.0`. Dua aset dimuat turun semula & checksum OK.
+
 ## Langkah Seterusnya
 1. Semua fasa 0–6 siap. Keluaran 0.1.0 = eksperimen, satu telefon.
 2. Pilihan terbuka: `DM_FPS_TARGET=30` (belum diuji); uji Vita3K/Eden/Winlator; MaliPeanutGPT; peranti kedua; sesi >15 min; ujian semula selepas binaan deterministik.
