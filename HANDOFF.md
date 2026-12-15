@@ -1,6 +1,6 @@
 # HANDOFF.md
 
-## FASA AKTIF HARI INI: PHASE 4 (Fokus 100% pada Phase 4.1 – 4.7 sahaja; berhenti selepas Phase 4 siap)
+## FASA AKTIF HARI INI: PHASE 5 (dibuka oleh pengguna 2026-12-15; Phase 4 siap; jangan mula Phase 6 tanpa arahan)
 
 ## KEPUTUSAN HALA TUJU (2026-12-15, dipersetujui pengguna)
 ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDAK diubah:
@@ -17,8 +17,8 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 
 ## Status Fasa Semasa
 - Fasa aktif: Phase 4.1–4.7
-- Subphase semasa: TIADA — Phase 4 DITUTUP 2026-12-15 atas arahan pengguna. Menunggu arahan jelas pengguna untuk Phase 5.
-- Larangan: jangan mula Phase 5–6 tanpa arahan jelas pengguna.
+- Subphase semasa: 5.1 — pilih emulator (Valhall Native, sasaran utama) + matlamat pengguna: prestasi FC 27 35–55 fps, kurangkan penonton stadium.
+- Larangan: jangan mula Phase 6 tanpa arahan jelas pengguna.
 - Status build/ujian: Phase 3 siap. Phase 4 siap (had: satu peranti, satu game; MaliPeanutGPT, cache shader, sesi >15 min belum diuji).
 
 ## Tugasan Phase 4 (Claude)
@@ -108,7 +108,7 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - 4.3-D1 **LULUS**: Valhall Native + pakej LALAI `ValkyrieVK-MaliG57-Switch-Peanuts` (Valhall Fix v4) → lancar & main FC 27, 13 min, frame 4659, tiada crash, 18.1 fps purata. Prewarm 559.6 s (cache baharu kerana nama driver baharu; cache 11.6 MB ditulis). Bukti `logs/phase4/4.3-D1-valhall-default-20261215T085507Z/`.
 
 ## Langkah Seterusnya
-1. Phase 4 ditutup. JANGAN mula Phase 5 tanpa arahan jelas pengguna.
+1. Phase 4 ditutup. Phase 5 dibuka (pengguna, 2026-12-15). Rekod: `docs/phase-5-testing.md`.
 2. Jurang terbuka (boleh diuji bila pengguna mahu): guna semula cache shader di Valhall Native, sesi >15 min, MaliPeanutGPT + pakej lalai, peranti kedua (4.5).
 3. Glitch visual: T5 dual-source (profil host) — tidak ditangani dalam Phase 4.
 
