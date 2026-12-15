@@ -229,7 +229,7 @@ them does not imply endorsement, affiliation, or upstream support.
 - [zenithblue-oss/panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android)
 - [funnymdzz/mesa](https://github.com/funnymdzz/mesa)
 - [JimVulkan/mali-panvk](https://github.com/JimVulkan/mali-panvk)
-- [bmdhacks/malisx2](https://github.com/bmdhacks/malisx2)
+- [bmdhacks/malisx2 v0.7.1](https://github.com/bmdhacks/malisx2/releases/tag/v0.7.1)
 - [apexspan-svg/mesa-panvk-mali-g57](https://github.com/apexspan-svg/mesa-panvk-mali-g57)
 - [ZyqDriversMali — starting-point revision](https://github.com/HaziqDanish211/ZyqDriversMali/tree/f6f231b994f15addd40a5d40a35b522371d2e72)
 
@@ -243,7 +243,7 @@ they are not confirmed to work with ValkyrieVK.
 
 - [Lemon Project — GitHub](https://github.com/Ghael-V/Lemon-Project)
 - [Lemon Project — official repository](https://git.lemon-emu.org/Lemon/Lemon-Project)
-- [Sakura](https://github.com/911TOAST/Sakura)
+- [Valhall Native](https://github.com/NeeKinG-bot/valhall-native)
 - [peanuts-native-mali](https://github.com/Elphari97/peanuts-native-mali)
 - [peanuts-native](https://github.com/igawa6/peanuts-native)
 - [nx2android](https://github.com/shirai91/nx2android)
