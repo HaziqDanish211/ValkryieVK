@@ -1,0 +1,145 @@
+nxnative readiness report: MaliPeanutGPT-0.22.0-community-preview.1-dev
+Signer: af3f1f346201c66d (SHA-256 of the signing certificate, first 16 hex digits)
+Phone: samsung SM-A076B (Mediatek MT6835), Android 17 (SDK 37), arm64-v8a
+Game: EA SPORTS FC 27 0100C49025D3E000 (start-up check)
+GPU: Mali-G57 MC2, Vulkan 1.4.343; driver Mali-G57 MC2 (v1.r56p0-19eac0.0995095d97c86405bd65beb5f50ec96a), driver ID 9, version 0xe000000, the system's driver
+RAM: 7.3 GiB; Android SDK 37
+[PASS] Android 13 or newer: Present (Android SDK 37, needs 33).
+[PASS] Vulkan 1.3 loader: Present (vk.instance: 1.4.0, needs 1.3).
+[PASS] Vulkan 1.3 GPU driver: Present (vk.api: 1.4.343, needs 1.3).
+[PASS] A graphics and compute queue: Present (queue.graphicsCompute: 1, needs 1).
+[PASS] Timeline semaphores: Present (feature.timelineSemaphore: 1, needs 1).
+[PASS] Dynamic rendering: Present (feature.dynamicRendering: 1, needs 1).
+[PASS] Swapchain: Present (ext.VK_KHR_swapchain: 1, needs 1).
+[PASS] Memory map 2: Present (ext.VK_KHR_map_memory2: 1, needs 1).
+[FAIL] Placed memory maps: This device lacks it; this game needs it. The game's GPU memory is mapped at the game's own addresses; without them nothing is drawn. (ext.VK_EXT_map_memory_placed: not reported, needs 1)
+[PASS] Texture tables (update after bind): Present (feature.descriptorBindingSampledImageUpdateAfterBind: 1, needs 1).
+[PASS] Texture tables (partially bound): Present (feature.descriptorBindingPartiallyBound: 1, needs 1).
+[PASS] Texture tables (runtime arrays): Present (feature.runtimeDescriptorArray: 1, needs 1).
+-- facts --
+driver.custom=
+vk.instance=1.4.0
+gpu.name=Mali-G57 MC2
+gpu.vendor=0x13b5
+gpu.device=0x90930010
+driver.version=0xe000000
+vk.api=1.4.343
+ext.VK_KHR_swapchain=1
+ext.VK_KHR_map_memory2=1
+ext.VK_KHR_external_memory_fd=1
+ext.VK_KHR_push_descriptor=1
+ext.VK_EXT_vertex_input_dynamic_state=1
+ext.VK_KHR_robustness2=1
+ext.VK_EXT_robustness2=1
+ext.VK_KHR_index_type_uint8=1
+ext.VK_EXT_index_type_uint8=1
+ext.VK_KHR_vertex_attribute_divisor=1
+ext.VK_EXT_graphics_pipeline_library=1
+ext.VK_GOOGLE_display_timing=1
+ext.VK_EXT_transform_feedback=1
+ext.VK_EXT_custom_border_color=1
+ext.VK_EXT_depth_clip_enable=1
+ext.VK_EXT_provoking_vertex=1
+ext.VK_EXT_external_memory_host=1
+ext.VK_ANDROID_external_memory_android_hardware_buffer=1
+ext.count=161
+placed.probe.map2Available=1
+memory.placedUsable=0
+memory.placedProbe=failed guest-buffer map/remap (exact address, 0)
+memory.fdAlias=0
+memory.fdAliasProbe=export allocation failed (-8)
+memory.hostPointerAlign=4096
+memory.hostPointerUsable=1
+memory.hostPointerTypeBits=0x2
+memory.hostPointerProbe=ok (type 1, flags 0xb, align 4096)
+driver.id=9
+driver.name=Mali-G57 MC2
+driver.info=v1.r56p0-19eac0.0995095d97c86405bd65beb5f50ec96a
+driver.conformance=1.4.1.0
+driver.kind=arm-prop
+driver.armMajor=56
+driver.armMinor=0
+limit.subgroupSize=16
+limit.subgroupStages=0x30
+limit.minSubgroupSize=16
+limit.maxSubgroupSize=16
+limit.maxComputeSharedMemorySize=32768
+limit.maxImageDimension2D=16384
+limit.maxImageArrayLayers=4096
+limit.maxStorageBufferRange=2147483648
+limit.maxPerStageDescriptorSampledImages=8388608
+limit.maxPerStageDescriptorStorageImages=8388608
+limit.maxBoundDescriptorSets=7
+limit.maxMemoryAllocationCount=16384
+limit.sparseAddressSpaceMiB=0
+feature.geometryShader=1
+feature.tessellationShader=1
+feature.textureCompressionBC=0
+feature.textureCompressionASTC_LDR=1
+feature.textureCompressionETC2=1
+feature.shaderInt64=1
+feature.shaderInt16=1
+feature.shaderFloat64=0
+feature.shaderStorageImageReadWithoutFormat=1
+feature.shaderStorageImageWriteWithoutFormat=1
+feature.shaderStorageImageExtendedFormats=1
+feature.shaderImageGatherExtended=1
+feature.dualSrcBlend=1
+feature.logicOp=1
+feature.depthClamp=1
+feature.fillModeNonSolid=0
+feature.multiViewport=0
+feature.imageCubeArray=1
+feature.independentBlend=1
+feature.sparseBinding=0
+feature.sparseResidencyBuffer=0
+feature.sparseResidencyImage2D=0
+feature.sparseResidencyImage3D=0
+feature.sparseResidencyAliased=0
+feature.shaderDrawParameters=1
+feature.storageBuffer16BitAccess=1
+feature.timelineSemaphore=1
+feature.bufferDeviceAddress=1
+feature.runtimeDescriptorArray=1
+feature.descriptorBindingPartiallyBound=1
+feature.descriptorBindingSampledImageUpdateAfterBind=1
+feature.shaderFloat16=1
+feature.storageBuffer8BitAccess=1
+feature.scalarBlockLayout=1
+feature.drawIndirectCount=0
+feature.dynamicRendering=1
+feature.synchronization2=1
+feature.subgroupSizeControl=1
+queue.graphicsCompute=1
+queue.sparseBinding=0
+sparse.standard2DBlockShape=0
+sparse.nonResidentStrict=0
+sparse.residencyImages=0
+format.rgba8=1
+sparse.format.rgba8=0
+format.rgba16f=1
+sparse.format.rgba16f=0
+format.bc1=0
+sparse.format.bc1=0
+format.bc6h=0
+sparse.format.bc6h=0
+format.bc7=0
+sparse.format.bc7=0
+format.astc4x4=1
+sparse.format.astc4x4=0
+format.astc8x8=1
+sparse.format.astc8x8=0
+memory.deviceLocalMiB=7593
+memory.typeCount=4
+memory.type.0=flags=0x7,heap=0
+memory.type.1=flags=0xb,heap=0
+memory.type.2=flags=0x11,heap=0
+memory.type.3=flags=0x21,heap=1
+memory.maliStaging=1
+feature.imagelessFramebuffer=1
+feature.extendedDynamicState=1
+mali.initCheck=1
+mali.initReason=ok
+mali.policy=Performance
+ram_gib=7.3
+android.sdk=37

@@ -1,6 +1,6 @@
 # HANDOFF.md
 
-## FASA AKTIF HARI INI: PHASE 3 (Fokus 100% pada Phase 3.1 – 3.6 sahaja; berhenti selepas Phase 3 siap)
+## FASA AKTIF HARI INI: PHASE 4 (Fokus 100% pada Phase 4.1 – 4.7 sahaja; berhenti selepas Phase 4 siap)
 
 ## KEPUTUSAN HALA TUJU (2026-12-15, dipersetujui pengguna)
 ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDAK diubah:
@@ -10,13 +10,24 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 - Pakej: `scripts/package_drivers.sh` (→ `package_drivers.py`) semak SHA-256 arkib & fail, eksport HMI, NEEDED (sistem atau dibundel), backend kbase; sertakan lesen + NOTICE + PROVENANCE.json. Hash zip: `logs/release-sha256-phase3.txt`.
 - Zip lama yang membawa ICD baseline sudah DITIMPA. Pakej `*-LOCAL-*` (binaan sendiri) hanya untuk ujian loader.
 - Kerja tulis G1–G3 sendiri DIBATALKAN (polisi Panfrost + pilihan pengguna). Spesifikasi M1 kekal dalam docs sebagai rujukan.
-- Phase 3 SIAP (skop baharu). Seterusnya Phase 4 — TUNGGU arahan pengguna.
+- Phase 3 SIAP (skop pakej pihak ketiga). Pengguna telah mengarahkan Phase 4 bermula; jangan lompat ke Phase 5.
 
 ## Status Fasa Semasa
-- Fasa aktif: Phase 3.1–3.6
-- Subphase semasa: Claude mengendalikan Phase 3.1–3.6
-- Larangan: jangan mula Phase 4–6 tanpa arahan jelas pengguna.
-- Status build/ujian: Phase 3 siap 2026-12-15. Pakej sedia; TIADA ujian peranti lagi (Phase 4 belum dibuka).
+- Fasa aktif: Phase 4.1–4.7
+- Subphase semasa: 4.2 — discovery/initialization + latihan rollback pertama (4.1 SIAP 2026-12-15).
+- Larangan: jangan mula Phase 5–6 tanpa arahan jelas pengguna.
+- Status build/ujian: Phase 3 siap. 4.1 siap (prosedur + snapshot asas). Tiada keputusan ujian Phase 4 direkodkan lagi.
+
+## Tugasan Phase 4 (Claude)
+- [x] 4.1 — Sediakan prosedur ujian selamat dan rollback per-app; jangan gantikan system driver. Rekod: `docs/phase-4-testing.md`.
+- [ ] 4.2 — Semak Tailscale ADB/discovery dan initialization dengan driver/profile yang dipilih; rekod bukti.
+- [ ] 4.3 — Jalankan ujian fungsi Peanuts Native, Peanuts Native Mali dan sasaran Switch yang disokong; simpan log.
+- [ ] 4.4 — Ulang ujian kestabilan/lifecycle selepas persediaan dan rollback disahkan.
+- [ ] 4.5 — Bandingkan peranti berbeza hanya apabila bukti/peranti tersedia.
+- [ ] 4.6 — Triage log/regression dan bezakan isu driver, peranti, kernel, firmware, userspace atau aplikasi.
+- [ ] 4.7 — Analisis prestasi hanya selepas ujian fungsi/kestabilan; rekod kaedah dan keputusan.
+
+Jangan tandakan subphase lulus atau ubah status pakej kepada validated tanpa bukti yang boleh diperiksa. Pakej pihak ketiga dalam `releases/` belum disahkan melalui ujian peranti ValkyrieVK.
 
 ## Tugasan Claude
 - [x] 3.1 — Trace baseline & compare references
@@ -47,8 +58,17 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 - Patch 0001 (`src/vulkan`): komen kod jana-AI dibuang; header ada `Generated-by: LLM`.
 - Spesifikasi M1 untuk patch 0002 tulisan manusia: `docs/phase-3-integration.md` § "M1 specification".
 
+## Bukti Phase 4.1 (2026-12-15)
+- Peranti: Samsung A07 5G `SM-A076B`, MT6835 / Mali-G57 MC2 (`0x90930010`), Android 17 API 37, kernel `6.18.21-android17-5-…`, tidak root (`ro.debuggable=0`). Profil: `profiles/devices/samsung-sm-a076b-mt6835.json`.
+- Tailscale: `100.104.68.4` (samsung-galaxy-a07-5g) aktif, direct; ADB `100.104.68.4:34903` = `device`.
+- Driver sistem: `/vendor/lib64/hw/mt6835/vulkan.mali.so` SHA-256 `c9e12d1a…f1ad` (ARM r56p0). Mesti sama selepas setiap sesi.
+- Skrip bukti baca-sahaja: `scripts/phase4_collect.sh <label> [serial]` → `logs/phase4/<label>-<UTC>/` + `SHA256SUMS`. `*.log`/`logcat*.txt`/`*.png` git-ignored (simpan setempat).
+- Snapshot asas: `logs/phase4/4.1-baseline-20261215T070428Z/` (44 fail). Laluan `/sdcard/Download/logs/peanutsnatice-peanutsnativemali/` wujud tetapi kosong; laluan sandaran tiada.
+- Rollback R1–R6 didokumenkan; R1–R3 perlukan sentuhan pengguna dan BELUM dilatih.
+- Larian sebelum 4.1 (BUKAN keputusan Phase 4): Peanuts Native sudah import Zenithblue (readiness PASS, `795ca7ff3e`) dan Noysz ALT (readiness PASS, kemudian SIGSEGV `lr` dalam `libvulkan_panfrost.so+0xb41700`, log `…20261215-141829.log`). Peanuts Native Mali masih driver sistem (readiness FAIL: tiada `VK_EXT_map_memory_placed`).
+
 ## Langkah Seterusnya
-Phase 3 selesai di bawah skop pakej pihak ketiga. Tunggu arahan jelas pengguna sebelum memulakan Phase 4; belum ada keputusan ujian peranti.
+Phase 4.2: (1) pengguna set Peanuts Native → System driver (R1), jalankan readiness, `phase4_collect.sh 4.2-rollback-drill`; sahkan `driver.custom=` kosong. (2) Pilih semula `ValkyrieVK-MaliG57-Switch-Peanuts` (Zenithblue) untuk satu game, readiness, `phase4_collect.sh 4.2-zenithblue`. (3) Ulang untuk Peanuts Native Mali. Rekod dalam matriks `docs/phase-4-testing.md`.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

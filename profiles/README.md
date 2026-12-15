@@ -31,6 +31,7 @@ Phase 3.3 boundary between the shared driver path and device or emulator data.
 | `devices/lenovo-tb336fu-mt6835.json` | Device data | Phase 4 test matrix |
 | `devices/infinix-x6853-mt6789.json` | Device data | Phase 4 test matrix |
 | `devices/mt6835-generic.json` | SoC-level data | Phase 4 test matrix |
+| `devices/samsung-sm-a076b-mt6835.json` | Device data (ADB-observed) | Phase 4 test device |
 | `emulators/switch-peanuts.json` | Package (primary) | `scripts/package_drivers.sh` |
 | `emulators/winlator.json` | Package (secondary) | `scripts/package_drivers.sh` |
 | `emulators/vita3k.json` | Package (secondary) | `scripts/package_drivers.sh` |

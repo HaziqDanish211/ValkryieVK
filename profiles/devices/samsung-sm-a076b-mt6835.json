@@ -1,0 +1,25 @@
+{
+  "id": "samsung-sm-a076b-mt6835",
+  "device": "Samsung Galaxy A07 5G (SM-A076B)",
+  "soc": "MediaTek MT6835 (Dimensity 6300 class)",
+  "gpu": "Mali-G57 MC2",
+  "gpuId": "0x90930010",
+  "panProdId": "PAN_PROD_ID(9, 0, 3)",
+  "panArch": 9,
+  "frontend": "JM",
+  "kernelInterface": "mali_kbase",
+  "kernel": "6.18.21-android17-5-pe204580-abogkiA076BXXU5CZJ5-4k",
+  "androidApi": 37,
+  "build": "samsung/a07xxx/a07x:17/CP2A.260605.016/A076BXXU5CZJ5_OLM5CZJ5:user/release-keys",
+  "systemVulkan": {
+    "path": "/vendor/lib64/hw/mt6835/vulkan.mali.so",
+    "sha256": "c9e12d1a17cbcc73e2d2f33efd71e288856a5dd99aebf5be13bab7c7896cf1ad",
+    "driverInfo": "v1.r56p0-19eac0.0995095d97c86405bd65beb5f50ec96a",
+    "apiVersion": "1.4.343"
+  },
+  "rooted": false,
+  "evidence": "adb-observed",
+  "evidenceSource": "logs/phase4/4.1-baseline-20261215T070428Z (Tailscale ADB, 2026-12-15)",
+  "quirks": [],
+  "notes": "ValkyrieVK Phase 4 test device. Facts observed only; no driver validated."
+}

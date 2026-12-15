@@ -1,0 +1,144 @@
+# Phase 4 — Device testing record
+
+**Record date:** 2026-12-15
+**Status:** 4.1 complete (procedure and baseline). 4.2–4.7 not started.
+No driver in `releases/` is validated by this document.
+
+---
+
+## 4.1 — Safe testing and per-app rollback
+
+### Rules
+
+1. **Never replace the system driver.** The device is a locked retail build
+   (`ro.debuggable=0`, `ro.secure=1`, no root), so `/vendor` cannot be written
+   anyway. The system Vulkan driver's SHA-256 is recorded below and is checked
+   again after every session; a change means the test session is void.
+2. **Per-app only.** A ValkyrieVK zip is imported through the app's own GPU
+   driver picker, which copies it into the app's private directory
+   (`/data/user/0/<package>/files/gpu_drivers/<zip name>/`). Nothing outside
+   that app is affected.
+3. **One variable per run.** Change only the driver *or* a setting between runs.
+   Record the driver name the app logs, not the one you meant to pick.
+4. **Evidence or nothing.** A result counts only if a log, report or screenshot
+   pulled by `scripts/phase4_collect.sh` shows it. No entry is marked as a pass
+   from memory or from an app's on-screen summary alone.
+5. **Import only checksummed zips.** Before copying a zip to the phone, check it
+   against `logs/release-sha256-phase3.txt`:
+   `sha256sum -c --ignore-missing logs/release-sha256-phase3.txt`.
+
+### Test device (observed over Tailscale ADB, 2026-12-15)
+
+| Field | Value |
+|---|---|
+| Model | Samsung Galaxy A07 5G, `SM-A076B` (`a07x`) |
+| SoC / GPU | MediaTek MT6835 / Mali-G57 MC2, GPU ID `0x90930010` |
+| Android | 17, API 37, security patch 2026-10-05 |
+| Build | `samsung/a07xxx/a07x:17/CP2A.260605.016/A076BXXU5CZJ5_OLM5CZJ5:user/release-keys` |
+| Kernel | `6.18.21-android17-5-pe204580-abogkiA076BXXU5CZJ5-4k` |
+| System Vulkan | `/vendor/lib64/hw/mt6835/vulkan.mali.so`, ARM `v1.r56p0`, Vulkan 1.4.343 |
+| System Vulkan SHA-256 | `c9e12d1a17cbcc73e2d2f33efd71e288856a5dd99aebf5be13bab7c7896cf1ad` |
+| Game driver | `com.mediatek.mt6835.gamedriver` (not used by ValkyrieVK) |
+| `/dev/mali0` | present, `crw-rw-rw-` |
+
+Profile: `profiles/devices/samsung-sm-a076b-mt6835.json`.
+
+### Apps under test
+
+| App | Package | Version | Driver location |
+|---|---|---|---|
+| Peanuts Native | `dev.nxnative.android.peanuts` | 0.1.11 (101100) | private `files/gpu_drivers/` |
+| Peanuts Native Mali | `dev.nxnative.peanutmali.m9b4.test` | 0.22.0-community-preview.1 | private (custom driver empty at baseline) |
+| Eden (Switch) | `dev.eden.eden_emulator.nightly` | `84aa4b9` | `Android/data/…/files/gpu_drivers/` |
+| Vita3K Plus | `org.vita3kplus.emulator` | 1.4 | Phase 5 — not tested in Phase 4 |
+
+Peanuts Native picks the driver per game in
+**⋯ › Game settings › GPU driver**. A `DM_VK_DRIVER=` line in the app's
+`env.txt` overrides the picker. No `env.txt` exists in shared storage at
+baseline. The log's `[dm] [vk] driver:` line states which driver actually ran.
+
+### Install procedure (per app)
+
+1. Run `scripts/phase4_collect.sh pre-<run>` (snapshot before the change).
+2. Copy the checksummed zip to `/sdcard/Download/`
+   (`adb push releases/<zip> /sdcard/Download/`).
+3. In the app, import the zip through its GPU driver picker and select it for
+   **one** game only.
+4. Run the app's readiness check, then the test. Do not change other settings.
+5. Run `scripts/phase4_collect.sh post-<run>` and record the result in the
+   matrix below.
+
+### Rollback (in order; stop at the first that works)
+
+| Level | Action | Who | Data loss |
+|---|---|---|---|
+| R1 | In the app, set the game's GPU driver back to **System driver** (Peanuts: ⋯ › Game settings › GPU driver). | User (tap) | none |
+| R2 | If an `env.txt` with a `DM_VK_DRIVER=` line exists, remove that line. | Claude via ADB / user | none |
+| R3 | Delete the imported driver in the app's driver list. | User (tap) | the driver copy only |
+| R4 | Delete the driver's pipeline caches: `files/temp/<title id>/vk_pipelines-<driver name>-*` in `Android/data/<package>/`. | Claude via ADB, after user approval | shader cache for that driver |
+| R5 | `adb shell am force-stop <package>`, then reboot the phone if the GPU stays hung. | Claude / user | none |
+| R6 | `adb shell pm clear <package>` — **last resort**, wipes the app's settings and imported drivers. Pull saves first. | Only with explicit user approval | app data |
+
+Rollback is verified when a fresh readiness report shows
+`driver.custom=` empty and `driver.name` / `driver.info` of the system driver
+(`Mali-G57 MC2`, `v1.r56p0-…`), and the system Vulkan SHA-256 is unchanged.
+
+The ValkyrieVK zips never touch `/vendor`, so a reboot always restores the
+system path for every other app.
+
+### Evidence collection
+
+`scripts/phase4_collect.sh <label> [serial]` (read-only on the device):
+
+- checks `adb devices`;
+- records device facts, app versions and the system Vulkan SHA-256;
+- pulls `/sdcard/Download/logs/peanutsnatice-peanutsnativemali/`, and the
+  fallback `/sdcard/Download/logs/peanutsnative-peanutsnativemali/`
+  (both missing at baseline);
+- pulls each Peanuts app's `files/logs/`, `ctl.txt`, `env.txt` and readiness
+  reports;
+- saves `adb logcat -d`;
+- takes a screenshot if no text report was found;
+- writes `SHA256SUMS` for the run directory.
+
+Output: `logs/phase4/<label>-<UTC time>/`. `*.log`, `*.png` and `logcat*.txt`
+are git-ignored, so the run directories are kept locally; commit the
+`SHA256SUMS`, digests and readiness reports.
+
+### Baseline snapshot
+
+`logs/phase4/4.1-baseline-20261215T070428Z/` (44 files, 8.5 MB).
+
+### Results matrix (filled from 4.2 on)
+
+| Run | App | Driver (as logged) | Readiness | Result | Evidence |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
+
+### Runs found on the device before 4.1 (not Phase 4 results)
+
+The user had already imported two ValkyrieVK zips into Peanuts Native before
+this procedure existed. They are recorded so that 4.2 can repeat them under the
+procedure; they are **not** counted as Phase 4 results.
+
+| Log | Driver (as logged) | Observed |
+|---|---|---|
+| `0100C49025D3E000-20261215-122310.log` | `ValkyrieVK-MaliG57-Switch-Peanuts` — panvk, Mesa 26.3.0-devel `795ca7ff3e` p0175 (matches Zenithblue profile) | readiness PASS |
+| `0100C49025D3E000-20261215-141829.log` | `…-ALT-noysz-fourfectvk-test9` — panvk `74915219da` | readiness PASS; SIGSEGV, `lr` in `libvulkan_panfrost.so+0xb41700` |
+| `0100C49025D3E000-20261215-141932.log` | `…-ALT-noysz-fourfectvk-test9` | short run, not analysed |
+
+The readiness report for the Zenithblue driver lists `VK_EXT_map_memory_placed`
+and `memoryMapPlaced=1`, which the system driver lacks (Peanuts Native Mali
+readiness on the system driver: `[FAIL] Placed memory maps`). This is a
+readiness fact, not a gameplay result.
+
+### Known gaps
+
+- The copy inside the app's private directory cannot be hashed over ADB
+  (`run-as` is unavailable on release builds). The driver version string in the
+  log (`git-795ca7ff3e` / `git-74915219da`) is the only on-device link to the
+  imported zip.
+- Rollback levels R1–R3 need taps on the phone; they have not been exercised
+  yet. The first rollback drill is part of 4.2.
+- Only one device is available; 4.5 cannot start until a second device is
+  connected.
