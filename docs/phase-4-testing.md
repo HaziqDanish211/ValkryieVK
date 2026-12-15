@@ -1,7 +1,7 @@
 # Phase 4 — Device testing record
 
 **Record date:** 2026-12-15
-**Status:** 4.1–4.3 complete. 4.4 in progress. 4.5–4.7 not started.
+**Status:** Phase 4 closed 2026-12-15 (4.5 not applicable: one device). See the end of this file.
 No driver in `releases/` is validated by this document.
 
 ---
@@ -626,3 +626,65 @@ system ARM driver (V1) and malisx2 Valhall Fix v4 (V2, D1) in Valhall Native.
 
 No kernel or firmware fault was seen: no kbase/GPU fault lines in logcat,
 system Vulkan SHA unchanged in every run.
+
+## 4.4 — Stability and lifecycle (closed 2026-12-15 from existing runs)
+
+The user chose not to run new sessions; 4.4 is closed on the runs already
+pulled (`logs/phase4/4.3-D1-valhall-default-20261215T085507Z/dev.nxnative.android.mali/logs/`).
+No new test was run for 4.4.
+
+| Check | Evidence | Result |
+|---|---|---|
+| Repeat with the default library (`d54412b1…`) | V2 `20261215-161437` (15 min) and D1 `20261215-164100` (13 min), each a clean start | **2/2 no crash**, both stopped by the user |
+| Repeat with the system driver (baseline) | 5 sessions 12–15 Dec, 9–22 min each | 5/5 no crash |
+| Rollback | 4.2-R1-b (Peanuts Native: custom → System, readiness confirmed) | pass (in 4.2) |
+| Switching drivers inside Valhall Native | 15 Dec sequence: Noysz → System (V1) → malisx2 v4 ALT (V2) → default (D1), no reinstall | each start used the picked driver |
+| Shader cache reuse (second start, same driver name) | **not tested** — every malisx2 start used a new driver name, so each rebuilt 731 pipelines (676 s, 560 s); D1 wrote an 11.6 MB cache | open: expect the next start to skip the ~9–11 min build, unverified |
+| Long-session stability > 15 min with the default | not tested | open |
+
+## 4.5 — Compare distinct devices: not done
+
+Only one test device (SM-A076B) is available. No cross-device comparison was
+made; nothing here applies to other Mali-G57 phones. The task is conditional
+("only when devices are available") and is closed as **not applicable**, not
+as a pass.
+
+## 4.6 — Triage: final
+
+The draft table above is final. The 4.4 data adds nothing new: no crash, no
+GPU/kbase fault in any 4.3 logcat (grep for mali/kbase/GPU/job fault: 0 lines
+in all eight 4.3 runs).
+
+## 4.7 — Performance (Valhall Native, FC 27, SM-A076B)
+
+Method: from each session log, the per-5-second `pace up to` lines; the first
+fifth of each session is dropped (start-up and shader build); median, p10,
+p90 of fps and the median GPU-busy p50. App reports add whole-session
+averages. Same game, same app version for the 15 Dec rows, default app
+settings (60 fps cap, Balanced).
+
+| Session | Driver | Windows | fps median (p10–p90) | GPU busy p50 | App report avg |
+|---|---|---|---|---|---|
+| 12 Dec 19:58 | system r56p0 | 196 | 18.2 (11.2–20.4) | 32.9 ms | — |
+| 13 Dec 07:23 | system | 209 | 14.9 (11.3–17.0) | 35.0 ms | — |
+| 14 Dec 14:21 | system | 83 | 17.6 (13.0–21.1) | 32.7 ms | — |
+| 14 Dec 14:30 | system | 144 | 13.0 (10.7–14.7) | 35.6 ms | — |
+| 15 Dec 15:32 (V1, screen recording on) | system | 88 | 12.2 (7.7–15.2) | 37.0 ms | 17.3 |
+| 15 Dec 16:14 (V2) | malisx2 Valhall Fix v4 | 36 | 15.1 (11.0–19.2) | 41.5 ms | 20.9 |
+| 15 Dec 16:41 (D1) | malisx2 Valhall Fix v4 (default pkg) | 42 | 12.9 (9.0–15.1) | 44.7 ms | 18.1 |
+
+Findings:
+- Frame rate is in the same 12–18 fps band with both drivers; the spread
+  between sessions of the **same** driver (13.0–18.2 for system) is larger
+  than the gap between drivers, so no fps ranking is claimed.
+- GPU time per frame is higher with malisx2 (41.5–44.7 ms vs 32.7–37.0 ms,
+  about 20–30 %). This is the clearest driver difference, from few sessions.
+- Every long session hits thermal status 2; later sessions in a day run
+  slower. The numbers are thermally limited and not a controlled benchmark.
+- First start with a new malisx2 driver name costs 9–11 minutes of shader
+  building (system driver: about 2 s, it has its own cache).
+- One device, one game, few malisx2 sessions (36–42 windows each).
+
+**Status:** Phase 4 closed 2026-12-15 at the user's instruction. 4.1–4.4,
+4.6, 4.7 done within the limits written above; 4.5 not applicable (one
+device).

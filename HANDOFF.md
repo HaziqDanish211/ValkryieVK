@@ -17,18 +17,18 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 
 ## Status Fasa Semasa
 - Fasa aktif: Phase 4.1–4.7
-- Subphase semasa: 4.4 — kestabilan/lifecycle (4.1–4.3 SIAP 2026-12-15).
+- Subphase semasa: TIADA — Phase 4 DITUTUP 2026-12-15 atas arahan pengguna. Menunggu arahan jelas pengguna untuk Phase 5.
 - Larangan: jangan mula Phase 5–6 tanpa arahan jelas pengguna.
-- Status build/ujian: Phase 3 siap. 4.1 siap (prosedur + snapshot asas). Tiada keputusan ujian Phase 4 direkodkan lagi.
+- Status build/ujian: Phase 3 siap. Phase 4 siap (had: satu peranti, satu game; MaliPeanutGPT, cache shader, sesi >15 min belum diuji).
 
 ## Tugasan Phase 4 (Claude)
 - [x] 4.1 — Sediakan prosedur ujian selamat dan rollback per-app; jangan gantikan system driver. Rekod: `docs/phase-4-testing.md`.
 - [x] 4.2 — Semak Tailscale ADB/discovery dan initialization dengan driver/profile yang dipilih; rekod bukti. Sistem, Zenithblue, malisx2 lulus init di bawah prosedur; Noysz hanya log pra-4.1.
 - [x] 4.3 — Jalankan ujian fungsi Peanuts Native, Peanuts Native Mali dan sasaran Switch yang disokong; simpan log. SIAP 2026-12-15: lalai lulus di Valhall Native (D1, V2); Peanuts Native tiada draw dengan lalai (faux123 ALT lulus, diabaikan); jurang: MaliPeanutGPT tiada log dengan pakej ValkyrieVK (ditutup atas arahan pengguna).
-- [ ] 4.4 — Ulang ujian kestabilan/lifecycle selepas persediaan dan rollback disahkan.
-- [ ] 4.5 — Bandingkan peranti berbeza hanya apabila bukti/peranti tersedia.
-- [ ] 4.6 — Triage log/regression dan bezakan isu driver, peranti, kernel, firmware, userspace atau aplikasi.
-- [ ] 4.7 — Analisis prestasi hanya selepas ujian fungsi/kestabilan; rekod kaedah dan keputusan.
+- [x] 4.4 — Ulang ujian kestabilan/lifecycle selepas persediaan dan rollback disahkan. Ditutup daripada larian sedia ada (pengguna tidak mahu larian baru): lalai 2/2 tiada crash, sistem 5/5, rollback lulus (4.2). Belum diuji: guna semula cache shader, sesi >15 min.
+- [x] 4.5 — Bandingkan peranti berbeza hanya apabila bukti/peranti tersedia. TIDAK TERPAKAI: satu peranti sahaja; tiada perbandingan dibuat (bukan lulus).
+- [x] 4.6 — Triage log/regression dan bezakan isu driver, peranti, kernel, firmware, userspace atau aplikasi. Jadual T1–T8 dalam `docs/phase-4-testing.md`.
+- [x] 4.7 — Analisis prestasi hanya selepas ujian fungsi/kestabilan; rekod kaedah dan keputusan. fps 12–18 kedua-dua driver; malisx2 ~20–30 % lebih masa GPU; terhad thermal.
 
 Jangan tandakan subphase lulus atau ubah status pakej kepada validated tanpa bukti yang boleh diperiksa. Pakej pihak ketiga dalam `releases/` belum disahkan melalui ujian peranti ValkyrieVK.
 
@@ -108,10 +108,9 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - 4.3-D1 **LULUS**: Valhall Native + pakej LALAI `ValkyrieVK-MaliG57-Switch-Peanuts` (Valhall Fix v4) → lancar & main FC 27, 13 min, frame 4659, tiada crash, 18.1 fps purata. Prewarm 559.6 s (cache baharu kerana nama driver baharu; cache 11.6 MB ditulis). Bukti `logs/phase4/4.3-D1-valhall-default-20261215T085507Z/`.
 
 ## Langkah Seterusnya
-1. 4.3-D1 SIAP (lulus). Jurang 4.3: MaliPeanutGPT tiada log dengan pakej ValkyrieVK.
-2. Kemudian tutup 4.3 dan masuk 4.4 (ulang kestabilan di Valhall Native).
-3. F2 (faux123 di Valhall) DIBATALKAN — faux123 diabaikan.
-4. Glitch visual ditangguh (4.6).
+1. Phase 4 ditutup. JANGAN mula Phase 5 tanpa arahan jelas pengguna.
+2. Jurang terbuka (boleh diuji bila pengguna mahu): guna semula cache shader di Valhall Native, sesi >15 min, MaliPeanutGPT + pakej lalai, peranti kedua (4.5).
+3. Glitch visual: T5 dual-source (profil host) — tidak ditangani dalam Phase 4.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

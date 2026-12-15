@@ -205,14 +205,18 @@ statically. Runtime behaviour is unverified until Phase 4.
   with repeatable tests and record failures and device details.
   Done 2026-12-15 on one phone: the default package plays FC 27 in Valhall
   Native; MaliPeanutGPT not covered. See [the record](docs/phase-4-testing.md).
-- [ ] **4.4 — Repeat stability and lifecycle tests:** rerun after clean starts
+- [x] **4.4 — Repeat stability and lifecycle tests:** rerun after clean starts
   and longer sessions; test recovery where practical.
-- [ ] **4.5 — Compare distinct devices:** test different kernel/userspace
+  Closed from existing runs: 2/2 default-package sessions without a crash; shader-cache reuse not tested. See [the record](docs/phase-4-testing.md).
+- [x] **4.5 — Compare distinct devices:** test different kernel/userspace
   stacks and maintain a device/build/test matrix.
-- [ ] **4.6 — Triage regressions:** classify driver, profile, kernel, firmware,
+  Not applicable: one test device only; no comparison made. See [the record](docs/phase-4-testing.md).
+- [x] **4.6 — Triage regressions:** classify driver, profile, kernel, firmware,
   userspace, or test-environment causes.
-- [ ] **4.7 — Measure performance only after correctness:** use comparable
+  Findings classified as driver, application or device; no kernel/firmware fault seen. See [the record](docs/phase-4-testing.md).
+- [x] **4.7 — Measure performance only after correctness:** use comparable
   conditions and do not trade stability for benchmark results.
+  Frame rate 12–18 fps with both the phone's driver and MaliSX2; thermally limited. See [the record](docs/phase-4-testing.md).
 
 **Exit gate:** results are repeatable on multiple devices, critical issues are
 resolved or clearly documented, and no unsupported device is presented as
