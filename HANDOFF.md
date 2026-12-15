@@ -1,6 +1,6 @@
 # HANDOFF.md
 
-## FASA AKTIF HARI INI: TIADA — Phase 5 DITUTUP 2026-12-15 atas arahan pengguna; jangan mula Phase 6 tanpa arahan jelas pengguna
+## FASA AKTIF HARI INI: TIADA — Phase 6 SIAP 2026-12-15 (pelan hala tuju 0–6 selesai; kerja baru hanya atas arahan pengguna)
 
 ## KEPUTUSAN HALA TUJU (2026-12-15, dipersetujui pengguna)
 ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDAK diubah:
@@ -17,8 +17,8 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 
 ## Status Fasa Semasa
 - Fasa aktif: Phase 4.1–4.7
-- Subphase semasa: TIADA. Phase 5 siap (5.1–5.4 untuk Valhall Native pada satu telefon; 5.5 tiada sasaran baru ditambah). Matlamat 35–55 fps FC 27 TIDAK tercapai (had GPU); penonton tidak boleh dikurangkan dari emulator.
-- Larangan: jangan mula Phase 6 tanpa arahan jelas pengguna.
+- Subphase semasa: TIADA. Phase 6 siap (keluaran 0.1.0 eksperimen; rekod `docs/phase-6-release.md`). Phase 5 siap (5.1–5.4 untuk Valhall Native pada satu telefon; 5.5 tiada sasaran baru ditambah). Matlamat 35–55 fps FC 27 TIDAK tercapai (had GPU); penonton tidak boleh dikurangkan dari emulator.
+- Larangan: tiada fasa lagi; jangan hantar apa-apa ke projek Mesa.
 - Status build/ujian: Phase 3 siap. Phase 4 siap (had: satu peranti, satu game; MaliPeanutGPT, cache shader, sesi >15 min belum diuji).
 
 ## Tugasan Phase 4 (Claude)
@@ -108,9 +108,9 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - 4.3-D1 **LULUS**: Valhall Native + pakej LALAI `ValkyrieVK-MaliG57-Switch-Peanuts` (Valhall Fix v4) → lancar & main FC 27, 13 min, frame 4659, tiada crash, 18.1 fps purata. Prewarm 559.6 s (cache baharu kerana nama driver baharu; cache 11.6 MB ditulis). Bukti `logs/phase4/4.3-D1-valhall-default-20261215T085507Z/`.
 
 ## Langkah Seterusnya
-1. Phase 5 ditutup. JANGAN mula Phase 6 tanpa arahan jelas pengguna.
-2. Pilihan terbuka: `DM_FPS_TARGET=30` (diluluskan, belum dipasang/diuji); ujian Vita3K/Eden/Winlator (5.5); MaliPeanutGPT; sesi >15 min; peranti kedua.
-3. Rekod: `docs/phase-5-testing.md`.
+1. Semua fasa 0–6 siap. Keluaran 0.1.0 = eksperimen, satu telefon.
+2. Pilihan terbuka: `DM_FPS_TARGET=30` (belum diuji); uji Vita3K/Eden/Winlator; MaliPeanutGPT; peranti kedua; sesi >15 min; ujian semula selepas binaan deterministik.
+3. Pantau upstream (malisx2, valhall-native, Mesa 26.3.x) — lihat `docs/phase-6-release.md`.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

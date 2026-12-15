@@ -1,3 +1,4 @@
+# SUPERSEDED by release-sha256.txt (2026-12-15: deterministic zips; library hashes unchanged)
 c8c91ab3d83a35387211fb0af77b838fe7cae2c396d9b48aa162ac5dada8cb00  releases/ValkyrieVK-MaliG57-MaliSX2-ALT-malisx2-v0.7.1.zip
 6459a6c6ed632c6831338d48286f60cb859b02ff7eb5fe0a90525de7dfa55166  releases/ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-v0.7.1.zip
 d201ab28432fdfe71e1f47a2122e3a187746ead1acf641879b444de47af81d4d  releases/ValkyrieVK-MaliG57-Vita3K-ALT-malisx2-v0.7.1.zip

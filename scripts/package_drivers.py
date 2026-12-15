@@ -182,10 +182,15 @@ def main():
             (stage / "PROVENANCE.json").write_text(json.dumps(prov, indent=2) + "\n")
             out = out_dir / f"{name}.zip"
             out.unlink(missing_ok=True)
-            with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+            with zipfile.ZipFile(out, "w") as z:
                 for f in sorted(stage.rglob("*")):
                     if f.is_file():
-                        z.write(f, f.relative_to(stage).as_posix())
+                        info = zipfile.ZipInfo(f.relative_to(stage).as_posix(),
+                                               date_time=(1980, 1, 1, 0, 0, 0))
+                        info.compress_type = zipfile.ZIP_DEFLATED
+                        info.external_attr = 0o644 << 16
+                        info.create_system = 3
+                        z.writestr(info, f.read_bytes(), compresslevel=9)
             print(f"Created {out}")
 
 

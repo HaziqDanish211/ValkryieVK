@@ -1,3 +1,4 @@
+# SUPERSEDED by release-sha256.txt (2026-12-15: deterministic zips; library hashes unchanged)
 # 2026-12-15 default = malisx2-0.7.0-valhall-fix-v4 (Valhall Native primary target); faux123 rebuilt as ALT
 5cb25c6a42a08dcb07f3904df15a1976b31c7e1b1309fd36727097ed98aebc6e  releases/ValkyrieVK-MaliG57-Switch-Peanuts.zip
 41b753e8f4ff9d7fbefde69c0cb2191e909f8867e40e96325ceb6cec0f7320ff  releases/ValkyrieVK-MaliG57-Winlator.zip

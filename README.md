@@ -32,8 +32,9 @@
 > ValkyrieVK selects and verifies these drivers, credits their authors,
 > packages them for emulators and tests them. It does not write the driver
 > code: Mesa's Panfrost AI policy reserves that code for human authors.
-> Device testing (Phase 4) is done on **one phone only**; no package is
-> validated. See [the Phase 4 record](docs/phase-4-testing.md).
+> Device testing is done on **one phone only**; release 0.1.0 is
+> experimental. Start with [installation](docs/INSTALL.md) and the
+> [release notes](docs/RELEASE_NOTES.md). See [the Phase 4 record](docs/phase-4-testing.md).
 
 > [!WARNING]
 > **Which package works in which app depends on the app, not only the driver.**
@@ -246,16 +247,21 @@ bring-up.
 
 ### Phase 6 — Prepare releases and maintain compatibility
 
-- [ ] **6.1 — Publish reproducible build and device records:** include source,
+- [x] **6.1 — Publish reproducible build and device records:** include source,
   toolchain, tested devices, software stacks, and evidence levels.
-- [ ] **6.2 — Prepare release notes and notices:** state changes, limitations,
+  Deterministic packaging; [release records](docs/release-records.md) and `logs/release-sha256.txt`. See [the record](docs/phase-6-release.md).
+- [x] **6.2 — Prepare release notes and notices:** state changes, limitations,
   maturity, and third-party attribution.
-- [ ] **6.3 — Document installation and rollback:** explain prerequisites and
+  [Release notes 0.1.0](docs/RELEASE_NOTES.md), experimental, with attribution. See [the record](docs/phase-6-release.md).
+- [x] **6.3 — Document installation and rollback:** explain prerequisites and
   recovery steps for unsuccessful tests.
-- [ ] **6.4 — Rerun the regression matrix:** verify supported devices before
+  [Installation and rollback](docs/INSTALL.md). See [the record](docs/phase-6-release.md).
+- [x] **6.4 — Rerun the regression matrix:** verify supported devices before
   describing an update as stable.
-- [ ] **6.5 — Triage reports and Mesa updates:** collect setup details and
+  Matrix from the latest recorded runs; no new game session; not described as stable. See [the record](docs/phase-6-release.md).
+- [x] **6.5 — Triage reports and Mesa updates:** collect setup details and
   compare new Mesa revisions against the pinned baseline.
+  [Report guide](docs/REPORTING.md); upstreams checked, Mesa 26.3.2 compared with 26.3.1. See [the record](docs/phase-6-release.md).
 
 **Exit gate:** users can identify exactly what was tested, reproduce the build,
 and understand its limitations before installing it.
