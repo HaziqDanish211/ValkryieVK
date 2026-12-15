@@ -58,3 +58,23 @@ the single line `DM_RES_SCALE_POT=1` (no env.txt existed before). Rollback:
 delete that file. Pending: one FC 27 session with the default package; the
 log must show the switch was read (`[nxlaunch] env DM_RES_SCALE_POT=1`),
 then compare against D1 (12.9 fps median, GPU busy p50 44.7 ms).
+
+### 5.2-P1 result
+
+Evidence: `logs/phase5/5.2-P1-res-scale-pot-20261215T092422Z/`, log `…20261215-171456.log`.
+
+| | D1 (no env.txt) | P1 (`DM_RES_SCALE_POT=1`) |
+|---|---|---|
+| Switch read | — | yes (`[adv] DM_RES_SCALE_POT=1 (env.txt)`) |
+| Shader prewarm | 559.6 s (new cache) | **1.6 s** (cache from D1 reused) |
+| fps median (p10–p90), first fifth dropped | 12.9 (9.0–15.1) | 14.1 (12.3–15.6) |
+| GPU busy p50 | 44.7 ms | 43.5 ms |
+| App report avg | 18.1 fps, 13 min | 16.3 fps, 9 min, 341 stutters |
+| Crash | none | none (frame 8352, 544.9 s, stopped by the user) |
+
+Result: **no meaningful gain** — 1.2 ms (≈3 %) less GPU time, inside the
+spread between sessions; thermal status 2 again. env.txt removed
+2026-12-15 (back to defaults).
+
+Side result for 4.4: the shader cache **is reused** on a second start with
+the same driver name (prewarm 1.6 s vs 559.6 s).

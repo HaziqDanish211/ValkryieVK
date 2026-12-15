@@ -639,7 +639,7 @@ No new test was run for 4.4.
 | Repeat with the system driver (baseline) | 5 sessions 12–15 Dec, 9–22 min each | 5/5 no crash |
 | Rollback | 4.2-R1-b (Peanuts Native: custom → System, readiness confirmed) | pass (in 4.2) |
 | Switching drivers inside Valhall Native | 15 Dec sequence: Noysz → System (V1) → malisx2 v4 ALT (V2) → default (D1), no reinstall | each start used the picked driver |
-| Shader cache reuse (second start, same driver name) | **not tested** — every malisx2 start used a new driver name, so each rebuilt 731 pipelines (676 s, 560 s); D1 wrote an 11.6 MB cache | open: expect the next start to skip the ~9–11 min build, unverified |
+| Shader cache reuse (second start, same driver name) | 5.2-P1 (2026-12-15 17:14): prewarm 1.6 s after D1 wrote the cache | **pass** (recorded after Phase 4 closed) |
 | Long-session stability > 15 min with the default | not tested | open |
 
 ## 4.5 — Compare distinct devices: not done
