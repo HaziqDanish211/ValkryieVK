@@ -1,6 +1,6 @@
 # HANDOFF.md
 
-## FASA AKTIF HARI INI: TIADA — Phase 6 SIAP 2026-12-15 (pelan hala tuju 0–6 selesai; kerja baru hanya atas arahan pengguna)
+## FASA AKTIF HARI INI: Aliran kerja G1–G3 (arahan pengguna 2026-12-15) — G1 kerja dibenarkan sedang berjalan; fasa 0–6 kekal SIAP
 
 ## KEPUTUSAN HALA TUJU (2026-12-15, dipersetujui pengguna)
 ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDAK diubah:
@@ -12,7 +12,7 @@ ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDA
 - Ditolak: FristOneRR v1.2.0-beta (minApi 36, libdrm/libzstd/libc++ tidak dibundel), JimVulkan v1.3.0 (tiada v9).
 - Pakej: `scripts/package_drivers.sh` (→ `package_drivers.py`) semak SHA-256 arkib & fail, eksport HMI, NEEDED (sistem atau dibundel), backend kbase; sertakan lesen + NOTICE + PROVENANCE.json. Hash zip: `logs/release-sha256-phase3.txt`.
 - Zip lama yang membawa ICD baseline sudah DITIMPA. Pakej `*-LOCAL-*` (binaan sendiri) hanya untuk ujian loader.
-- Kerja tulis G1–G3 sendiri DIBATALKAN (polisi Panfrost + pilihan pengguna). Spesifikasi M1 kekal dalam docs sebagai rujukan.
+- ~~Kerja tulis G1–G3 sendiri DIBATALKAN~~ — DIBATALKAN SEMULA 2026-12-15 atas arahan pengguna: sekatan dalaman dibuang; hanya polisi upstream Mesa (src/panfrost) kekal. Lihat § "Aliran Kerja G1–G3".
 - Phase 3 SIAP (skop pakej pihak ketiga). Pengguna telah mengarahkan Phase 4 bermula; jangan lompat ke Phase 5.
 
 ## Status Fasa Semasa
@@ -56,7 +56,7 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 
 ## Kekangan Dasar (2026-12-15) — PENTING
 - `AGENTS.md`/`CLAUDE.md` dalam pokok Mesa melarang ejen AI mengubah `src/panfrost` dan `src/gallium/drivers/panfrost`. Dasar AI Panfrost (`docs/drivers/panfrost.rst`) meminta patch tidak dijana AI.
-- Maka G1/G2/G3 (kbase, v9 JM, sync) tidak boleh dijana oleh AI. Skop semasa ValkyrieVK tidak melaksanakannya; Claude menggunakan dan membungkus binari pihak ketiga yang tidak diubah serta boleh menganalisis, membina, menyemak dan menguji.
+- Maka bahagian G1/G2/G3 (kbase, v9 JM, sync) DALAM `src/panfrost` tidak boleh dijana oleh AI. Kod G1–G3 ValkyrieVK di luar Mesa (alat/ujian) dibenarkan dan kini sedang ditulis. Skop semasa ValkyrieVK tidak melaksanakannya; Claude menggunakan dan membungkus binari pihak ketiga yang tidak diubah serta boleh menganalisis, membina, menyemak dan menguji.
 - Percubaan M1 oleh Claude dalam `src/panfrost/lib/kmod` dihentikan dan dibuang (tiada build/commit).
 - Patch 0001 (`src/vulkan`): komen kod jana-AI dibuang; header ada `Generated-by: LLM`.
 - Spesifikasi M1 untuk patch 0002 tulisan manusia: `docs/phase-3-integration.md` § "M1 specification".
@@ -115,11 +115,57 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 3. Pantau upstream (malisx2, valhall-native, Mesa 26.3.x) — lihat `docs/phase-6-release.md`.
 
 ## Audit Permintaan G1–G3 (2026-12-15)
-- Audit dan pelan implementasi: [`docs/g1-g3-implementation-plan.md`](docs/g1-g3-implementation-plan.md). Status: penyelidikan/pelan sahaja; tiada kod G1–G3 dijana atau disepadukan.
+- Audit dan pelan implementasi: [`docs/g1-g3-implementation-plan.md`](docs/g1-g3-implementation-plan.md). Status (dikemas kini): lihat § "Aliran Kerja G1–G3" — kod probe G1 ValkyrieVK kini ditulis & dibina; tiada kod Mesa diubah.
 - Arahan Mesa dalam checkout aktif dan `docs/drivers/panfrost.rst` melarang ejen AI mengubah `src/panfrost`; permintaan untuk membuang sekatan dalaman tidak mengatasi polisi upstream. Patch G1–G3 perlu ditulis manusia; AI boleh membantu analisis, semakan, build dan ujian.
 - Checkout aktif `.work/mesa-valkyrie` kini pada `50922cf618e2747a4de0b0e40e9a7c03327a49fd` (26.3.1 + 0001), berbeza daripada hash lama yang dicatat di atas. Mesa 27 tiada dalam checkout atau build tempatan; target versi/commit perlu dipinkan sebelum build baharu.
 - G3 merangkumi dua API berbeza: `util_sync_provider` wajib untuk `pan_kmod_dev_init()`, dan `vk_sync_type` untuk semantik Vulkan. Rujukan CPU sync kbase sahaja tidak menyelesaikan keperluan provider kmod.
 - `CLAUDE.md` dikemas kini kepada mod autonomi maksimum untuk kerja yang dibenarkan, dengan larangan upstream Panfrost dikekalkan. Tiada kod G1–G3 atau build baharu dibuat dalam kemas kini arahan ini.
+
+## Aliran Kerja G1–G3 (arahan pengguna 2026-12-15)
+Status ringkas (Mesa 26.3.1): **G1, G2, G3 — semua kerja dibenarkan SIAP & LULUS pada SM-A076B** (probe 0.2.0 `--all` 22/22, 7/7 larian; gate kernel/policy/mesa PASS). Kod `src/panfrost` (backend kbase, v9 JM, sync provider) = BLOCKED, perlu ditulis manusia; `kbase_backend` dalam `.so` = ABSENT.
+
+Peraturan/Polisi:
+- `CLAUDE.md` akar: sekatan dalaman "G1–G3 mesti ditulis manusia" DIBUANG; polisi upstream dikekalkan dengan rujukan fail tepat.
+- Penyekat upstream (tepat): `.work/mesa-valkyrie/AGENTS.md` baris 20–29 ("Do not make changes to … `src/panfrost`, `src/gallium/drivers/panfrost`") dan `mesa/mesa-26.3.1/docs/drivers/panfrost.rst` § AI policy baris 142–144 ("refrain from using AI to generate patches"). Tiada fail Mesa diubah.
+
+Audit sumber (`.work/mesa-valkyrie` @ `50922cf`, baca sahaja):
+- G1: `src/panfrost/lib/kmod/pan_kmod.c:27-41` hanya daftar backend panfrost/panthor/virtio/vpipe; tiada kbase. `panvk_instance.c:258` hanya `try_create_for_drm` → `/dev/mali*` tidak ditemui.
+- G2: `src/panfrost/vulkan/meson.build:89` `jm_archs = [6, 7]`; gelung arch baris 145 `[6, 7, 10..14]` → tiada v9.
+- G3: `src/panfrost/lib/kmod/pan_kmod_backend.h:107` `pan_kmod_dev_init()` pulang -1 jika `sync_ops` NULL → G3 (util_sync_provider) ialah prasyarat G1 device init.
+- Rujukan: Noysz `docs/kbase-uapi-r54p1.md` (33 ioctl, UK 11.46, MT6789), `gpuprops-without-context.md`; zenithblue/FristOneRR `mali_kbase_ioctl.h`.
+
+Kod baharu (ValkyrieVK, MIT, `Generated-by: LLM`):
+- `tools/kbase-g1-probe/` — probe penerimaan G1 (G1-01..16) + G2 (G2-01/02, `--gpu-jobs`) + G3 (G3-01..05, `--events`/`--sync`): props pra-konteks, model G57 via PAN_PROD_ID, VERSION_CHECK JM/CSF, konteks, SAME_VA alloc/query/free, commit, EXEC_INIT, timeinfo, lifecycle, atom DEP + event + susunan dependency. Ujian hos `test_gpuprops.c` + `fake_kbase.c` (LD_PRELOAD).
+- `scripts/build-kbase-g1-probe.sh`, `scripts/run-kbase-g1-probe.sh`, `scripts/check-patch-policy.sh`, `scripts/g1g3-gate.sh` (Tailscale ADB → `logs/g1/kbase-probe-<UTC>/`).
+- Dokumen: `docs/g1-kbase-probe.md`.
+
+Bukti build (2026-12-15): `scripts/build-kbase-g1-probe.sh` exit 0 (`logs/g1/build-kbase-g1-probe-20261215.txt`). Ujian unit hos (ASan/UBSan) lulus; fake kbase: g57 17/0 PASS, csf/noprops/badorder FAIL dijangka (`logs/g1/fake-*.txt`). Binari Android arm64 NDK r30 API 35 `-Werror`, SHA-256 `d500d1c931e4e8a8e084b5629a1506ec5cb97c0d85d19bb8069a77ea8e718f71` (tidak di-commit; bina semula dengan skrip).
+
+Bukti peranti (SM-A076B, MT6835, Android 17, kernel 6.18.21, Tailscale ADB `100.104.68.4:34903`, `adb shell`, tiada root):
+- Larian 1 (binari `9523830e…`): 13 PASS, 1 FAIL — G1-12: `MEM_FREE` pada rantau SAME_VA yang masih dipetakan → EINVAL. `logs/g1/kbase-probe-20261215T110311Z/`.
+- Pembetulan: rantau SAME_VA dimiliki pemetaan CPU — dilepaskan dengan `munmap` (disahkan: `MEM_QUERY` gagal selepasnya); `MEM_FREE` hanya untuk bukan-SAME_VA. Fake kbase dikemas kini meniru kelakuan ini. **Implikasi untuk backend manusia: BO free = munmap untuk SAME_VA.**
+- Larian 2 tanpa `--events`: 15 PASS / 0 FAIL (`…T110343Z`). Larian 3–8 dengan `--events`: 17/17 PASS ×6 (`…T110344Z`, `…T110347Z`–`…T110351Z`).
+- Fakta disahkan: `/dev/mali0` `crw-rw-rw- gpu_device` boleh dibuka dari `shell`; GPU ID `0x90930010` → G57 r0p1 (PAN_PROD_ID 9.0.3); 2 teras (shader_present 0x5), JS 0x7, AS 0xff, VA 48 bit / PA 40 bit; UK **11.46** (sama dengan r54p1); prop 749 B / 83 entri, sama sebelum & selepas konteks; MEM_COMMIT grow OK; EXEC_INIT OK; timestamp GPU monotonic; atom 64 B diterima; event DONE + udata kembali, latensi 13–25 µs; susunan dependency betul.
+
+Penyekat terbuka:
+1. ~~adb/tailscale~~, ~~akses SELinux shell~~, ~~stride atom r56p0~~ — SELESAI (lihat bukti peranti).
+2. Belum diuji: konteks app (untrusted_app) — sasaran sebenar driver dalam Valhall Native; probe hanya dari `shell`.
+3. Belum diuji: job chain GPU sebenar (jc≠0), import dma-buf/AHB, sync-fd/fence kernel (SOFT_FENCE_*), JIT.
+4. Backend kbase `pan_kmod`, penemuan `/dev/mali*` PanVK, `util_sync_provider` kbase, v9 JM — semuanya dalam `src/panfrost` → mesti ditulis manusia (polisi upstream). Claude boleh semak, bina dan uji patch tersebut dengan probe ini sebagai kriteria penerimaan.
+5. **Keputusan pengguna 2026-12-15: kekal pada Mesa 26.3.1** (`.work/mesa-valkyrie` @ `50922cf` = 26.3.1 + 0001). Mesa 27 TIDAK dikejar; semua patch G1–G3 tulisan manusia mesti menyasarkan 26.3.1.
+
+Gate G1 (kerja dibenarkan): **LULUS 2026-12-15** — `verdict=PASS` G1-01..16 + G3-01/02 pada SM-A076B.
+
+### G2/G3 disediakan (arahan pengguna "siapkan all g1 hingga g3", 2026-12-15, kekal Mesa 26.3.1)
+- Probe 0.2.0 (`--all`): G2-01 WRITE_VALUE job v9 sebenar pada GPU (genxml v9, core_req CS) → event DONE + exception header DONE + nilai ditulis; G2-02 rantai 2 job (Next + dependency index). G3-03 STREAM_CREATE; G3-04 eksport sync_file (FENCE_TRIGGER digate EVENT_WAIT + SOFT_EVENT_UPDATE) — belum signal sebelum gate, signal selepas; G3-05 import (FENCE_WAIT pada sync_file belum signal) menahan atom merentas submit sehingga signal.
+- Peranti: **22/22 PASS, 7/7 larian** (`logs/g1/kbase-probe-20261215T110752Z/`, `…T110758Z/`–`…T110802Z/`, `…T110850Z/`). Binari `222fe7d9…c683a`. Tiada ralat Mali dalam logcat; SHA driver sistem `c9e12d1a…f1ad` tidak berubah. Berbeza dengan Noysz (TERMINATED 0x4): kita dapat DONE.
+- Fake kbase dikembangkan (penjadual atom, soft event, fence eventfd, rantai job); hos: 22/0 PASS, mod gagal dijangka masih gagal.
+- Penguatkuasaan polisi: `scripts/check-patch-policy.sh` baca senarai terhad dari `mesa/mesa-26.3.1/AGENTS.md`, TOLAK patch `Generated-by: LLM` yang sentuh laluan itu; kini dipanggil oleh `prepare-valkyrie-tree.sh` sebelum setiap patch. Diuji: 0001 OK; patch AI sintetik pada `src/panfrost` DITOLAK; patch manusia sintetik OK.
+- `scripts/g1g3-gate.sh` (kernel / policy / mesa / kbase_backend). Larian 2026-12-15 (`logs/g1/g1g3-gate-20261215.txt`): kernel PASS, policy PASS, mesa PASS (inkremental 26.3.1, `.so` `938710c1…9603`), kbase_backend ABSENT (dijangka).
+- Nota: SHA `.so` 26.3.1 kini `938710c1…` (pokok `50922cf`), bukan `1ea6a425…` lama — pokok dicipta semula selepas rekod Phase 3; belum direkonsiliasi.
+- Spesifikasi fakta untuk patch manusia: `docs/g1-kbase-probe.md` § "What this means for the human-written Mesa 26.3.1 patches".
+
+Status G1–G3 keseluruhan: semua kerja yang DIBENARKAN untuk Claude siap & disahkan pada peranti. Baki = kod dalam `src/panfrost` (backend kbase pan_kmod + penemuan `/dev/mali*`, `util_sync_provider` kbase, PanVK v9 JM) — mesti ditulis manusia; masuk melalui `patches/valkyrie/000N-*.patch` + `series`, kemudian `scripts/g1g3-gate.sh --prepare`.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

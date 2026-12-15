@@ -1,0 +1,9 @@
+host_sha256=9523830ea44dd5dac516a3d2760ef0a564b6c4e7947692d4c09e4bf477ddac88
+args=
+ro.product.model=SM-A076B
+ro.soc.model=MT6835
+ro.build.fingerprint=samsung/a07xxx/a07x:17/CP2A.260605.016/A076BXXU5CZJ5_OLM5CZJ5:user/release-keys
+ro.hardware.vulkan=mali
+kernel=6.18.21-android17-5-pe204580-abogkiA076BXXU5CZJ5-4k
+mali_nodes=crw-rw-rw- 1 system graphics u:object_r:gpu_device:s0  10, 295 2026-12-15 10:14 /dev/mali0;
+exit_code=1

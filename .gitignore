@@ -8,3 +8,4 @@ dmesg*.txt
 .work/
 mesa/builds/valkyrie-android-api35-patched/
 releases/*.zip
+tools/kbase-g1-probe/build/

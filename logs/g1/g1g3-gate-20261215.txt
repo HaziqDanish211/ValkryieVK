@@ -1,0 +1,514 @@
+== 1. kernel ABI gate
+test_gpuprops: all tests passed
+fake kbase mode g57: exit 0 as expected (RESULT pass=22 fail=0 warn=0 skip=0 verdict=PASS)
+fake kbase mode csf: exit 1 as expected (RESULT pass=5 fail=1 warn=0 skip=0 verdict=FAIL)
+fake kbase mode noprops: exit 1 as expected (RESULT pass=16 fail=1 warn=0 skip=1 verdict=FAIL)
+fake kbase mode badorder: exit 1 as expected (RESULT pass=20 fail=1 warn=0 skip=0 verdict=FAIL)
+/workspaces/ValkryieVK/tools/kbase-g1-probe/build/android-arm64/kbase-g1-probe: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, stripped
+222fe7d95a776d9b474a79b2345fa3af61e7e902860c90a73f49ad825f3c683a  /workspaces/ValkryieVK/tools/kbase-g1-probe/build/android-arm64/kbase-g1-probe
+[PASS] G1-01 open: /dev/mali0
+[PASS] G1-02 gpuprops-precontext: 749 bytes before VERSION_CHECK
+[PASS] G1-03 gpuprops-parse: 83 properties (0 ids above table)
+[PASS] G1-04 gpu-id: G57, Valhall v9 Job Manager
+[PASS] G1-05 core-props: cores=2 js_present=0x7 as_present=0xff va_bits=48 pa_bits=40
+[PASS] G1-06 version-check-jm: UK 11.46
+[PASS] G1-07 context: SET_FLAGS + tracking page
+[PASS] G1-08 gpuprops-stable: post-context blob identical
+[PASS] G1-10 mem-alloc: SAME_VA cpu=gpu=0x73d78b9000 size=16384 flags=0x200f cpu-pattern=ok
+[PASS] G1-11 mem-query: va_pages=4 commit_pages=4 flags=0x200f (expected 4/4)
+[PASS] G1-12 mem-free: munmap released region (MEM_QUERY now fails)
+[PASS] G1-13 mem-commit: growable region committed 1->8 pages
+[PASS] G1-14 exec-init: EXEC_VA zone of 65536 pages
+[PASS] G1-15 timeinfo: gpu_timestamp 416793342596 -> 416793370056 cpu_monotonic=31396.747258486
+[PASS] G3-01 event-submit: code=0x1 atom=1 udata=echoed latency_us=15
+[PASS] G3-02 event-order: first atom=2 code=0x1, dependent atom=3 code=0x1
+[PASS] G2-01 write-value: core_req=0x2 event=0x1 job_exception=0x1 target=0x2a2a2a2a
+[PASS] G2-02 job-chain: 2 jobs (job 2 depends on job 1) event=0x1 exceptions=0x1/0x1 targets=0x11111111/0x22222222
+[PASS] G3-03 stream-create: timeline fd=4
+[PASS] G3-04 fence-export: sync_file fd=5 unsignaled-before-gate=yes signaled-after=yes events=2 DONE (evbyte=1)
+[PASS] G3-05 fence-import: FENCE_WAIT on imported sync_file held 2 atoms until signal; events=4 order=0,1,2,3
+[PASS] G1-16 lifecycle: 3 open/handshake/context/close cycles
+RESULT pass=22 fail=0 warn=0 skip=0 verdict=PASS
+Saved: /workspaces/ValkryieVK/logs/g1/kbase-probe-20261215T110850Z (exit 0)
+== 2. policy gate
+POLICY-OK: 0001-vulkan-android-export-icd-entrypoints.patch (no restricted paths)
+== 3. Mesa 26.3.1 gate
+Requirement already satisfied: meson==1.5.0 in ./.tools/venv/lib/python3.14/site-packages (1.5.0)
+Requirement already satisfied: ninja==1.11.1.1 in ./.tools/venv/lib/python3.14/site-packages (1.11.1.1)
+1.5.0
+1.11.1.git.kitware.jobserver-1
+Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)
+Android NDK 30.0.16248370 ready at /workspaces/ValkryieVK/.tools/android-ndk-r30
+ninja: Entering directory `/workspaces/ValkryieVK/mesa/builds/valkyrie-host'
+[1/17] Generating src/git_sha1.h with a custom command
+ninja: Entering directory `/workspaces/ValkryieVK/mesa/builds/valkyrie-android-api35-patched'
+[0/1] Regenerating build files.
+Cleaning... 0 files.
+The Meson build system
+Version: 1.5.0
+Source dir: /workspaces/ValkryieVK/.work/mesa-valkyrie
+Build dir: /workspaces/ValkryieVK/mesa/builds/valkyrie-android-api35-patched
+Build type: cross build
+Project name: mesa
+Project version: 26.3.1
+C compiler for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang (clang 21.0.0 "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)")
+C linker for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang ld.lld 21.0.0
+C++ compiler for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -static-libstdc++ (clang 21.0.0 "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)")
+C++ linker for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -static-libstdc++ ld.lld 21.0.0
+C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C linker for the build machine: cc ld.bfd 2.42
+C++ compiler for the build machine: c++ (gcc 13.3.0 "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C++ linker for the build machine: c++ ld.bfd 2.42
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: aarch64
+Target machine cpu family: aarch64
+Target machine cpu: aarch64
+Checking for size of "void*" : 8 
+../../../.work/mesa-valkyrie/meson.build:647: WARNING: cannot auto-detect -mtls-dialect when cross-compiling, using compiler default
+Dependency libglvnd skipped: feature glvnd disabled
+Program glslangValidator found: YES (/usr/bin/glslangValidator)
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Found CMake: NO
+Run-time dependency libdrm found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency libdrm
+
+Executing subproject libdrm 
+
+libdrm| Project name: libdrm
+libdrm| Project version: 2.4.133
+libdrm| C compiler for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang (clang 21.0.0 "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)")
+libdrm| C linker for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang ld.lld 21.0.0
+libdrm| C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+libdrm| C linker for the build machine: cc ld.bfd 2.42
+libdrm| Dependency threads found: YES unknown (cached)
+libdrm| Checking for function "secure_getenv" : NO (cached)
+libdrm| Program symbols-check.py found: YES (/workspaces/ValkryieVK/.tools/venv/bin/python /workspaces/ValkryieVK/.work/mesa-valkyrie/subprojects/libdrm-2.4.133/symbols-check.py)
+libdrm| Program nm found: YES (/usr/bin/nm)
+libdrm| Program python3 found: YES (/workspaces/ValkryieVK/.tools/venv/bin/python)
+libdrm| Run-time dependency atomic_ops found: NO (tried pkgconfig and cmake)
+libdrm| Checking if "Intel Atomics" : links: YES (cached)
+libdrm| Dependency pciaccess skipped: feature intel disabled
+libdrm| Checking for function "dlsym" : YES (cached)
+libdrm| Checking for function "clock_gettime" : YES (cached)
+libdrm| Checking if "sys/sysctl.h works" compiles: NO (cached)
+libdrm| Check usable header "sys/select.h" : YES (cached)
+libdrm| Check usable header "alloca.h" : YES (cached)
+libdrm| Header "sys/sysmacros.h" has symbol "major" : YES (cached)
+libdrm| Header "sys/sysmacros.h" has symbol "minor" : YES (cached)
+libdrm| Header "sys/sysmacros.h" has symbol "makedev" : YES (cached)
+libdrm| Header "sys/mkdev.h" has symbol "major" : NO (cached)
+libdrm| Checking for function "open_memstream" : YES (cached)
+libdrm| Compiler for C supports arguments -Wsign-compare: YES (cached)
+libdrm| Compiler for C supports arguments -Werror=undef: YES (cached)
+libdrm| Compiler for C supports arguments -Werror=implicit-function-declaration: YES (cached)
+libdrm| Compiler for C supports arguments -Wpointer-arith: YES (cached)
+libdrm| Compiler for C supports arguments -Wwrite-strings: YES (cached)
+libdrm| Compiler for C supports arguments -Wstrict-prototypes: YES (cached)
+libdrm| Compiler for C supports arguments -Wmissing-prototypes: YES (cached)
+libdrm| Compiler for C supports arguments -Wmissing-declarations: YES (cached)
+libdrm| Compiler for C supports arguments -Wnested-externs: YES (cached)
+libdrm| Compiler for C supports arguments -Wpacked: YES (cached)
+libdrm| Compiler for C supports arguments -Wswitch-enum: YES (cached)
+libdrm| Compiler for C supports arguments -Wmissing-format-attribute: YES (cached)
+libdrm| Compiler for C supports arguments -Wstrict-aliasing=2: YES (cached)
+libdrm| Compiler for C supports arguments -Winit-self: YES (cached)
+libdrm| Compiler for C supports arguments -Winline: YES (cached)
+libdrm| Compiler for C supports arguments -Wshadow: YES (cached)
+libdrm| Compiler for C supports arguments -Wdeclaration-after-statement: YES (cached)
+libdrm| Compiler for C supports arguments -Wold-style-definition: YES (cached)
+libdrm| Compiler for C supports arguments -Wno-unused-parameter: YES (cached)
+libdrm| Compiler for C supports arguments -Wno-attributes: YES (cached)
+libdrm| Compiler for C supports arguments -Wno-long-long: YES (cached)
+libdrm| Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+libdrm| Run-time dependency cairo found: NO (tried pkgconfig and cmake)
+libdrm| Run-time dependency valgrind found: NO (tried pkgconfig)
+libdrm| Program rst2man rst2man.py found: NO
+libdrm| Compiler for C supports function attribute visibility:hidden: YES (cached)
+libdrm| Configuring config.h using configuration
+libdrm| Build targets in project: 19
+libdrm| Subproject libdrm finished.
+
+Dependency libdrm found: YES 2.4.133 (overridden)
+Dependency libva skipped: feature gallium-va disabled
+Program mesa_clc found: YES (/workspaces/ValkryieVK/mesa/builds/valkyrie-host/src/compiler/clc/mesa_clc)
+Program vtn_bindgen2 found: YES (/workspaces/ValkryieVK/mesa/builds/valkyrie-host/src/compiler/spirv/vtn_bindgen2)
+Program python3.16 found: NO
+Program python3.15 found: NO
+Program python3.14 found: YES 3.14.2 3.14.2 (/workspaces/ValkryieVK/.tools/venv/bin/python3.14)
+Program python3.13 found: NO
+Program python3.12 found: YES 3.12.3 3.12.3 (/usr/bin/python3.12)
+Fetching value of define "ETIME" : 62 (cached)
+Compiler for C supports arguments -gsplit-dwarf: YES (cached)
+Compiler for C supports link arguments -Wl,--gdb-index: YES (cached)
+Checking for function "bswap32" : YES (cached)
+Checking for function "bswap64" : YES (cached)
+Checking for function "clz" : YES (cached)
+Checking for function "clzll" : YES (cached)
+Checking for function "ctz" : YES (cached)
+Checking for function "expect" : YES (cached)
+Checking for function "ffs" : YES (cached)
+Checking for function "ffsll" : YES (cached)
+Checking for function "popcount" : YES (cached)
+Checking for function "popcountll" : YES (cached)
+Checking for function "unreachable" : YES (cached)
+Checking for function "types_compatible_p" : YES (cached)
+Checking for function "__builtin_add_overflow" : YES (cached)
+Checking for function "__builtin_add_overflow_p" : NO (cached)
+Checking for function "__builtin_sub_overflow_p" : NO (cached)
+Checking for function "__builtin_arm_get_fpscr" : NO (cached)
+Checking for function "__builtin_arm_set_fpscr" : NO (cached)
+Checking for function "__builtin_aarch64_get_fpcr" : NO (cached)
+Checking for function "__builtin_aarch64_set_fpcr" : NO (cached)
+Compiler for C supports function attribute const: YES (cached)
+Compiler for C supports function attribute flatten: YES (cached)
+Compiler for C supports function attribute malloc: YES (cached)
+Compiler for C supports function attribute pure: YES (cached)
+Compiler for C supports function attribute unused: YES (cached)
+Compiler for C supports function attribute warn_unused_result: YES (cached)
+Compiler for C supports function attribute weak: YES (cached)
+Compiler for C supports function attribute format: YES (cached)
+Compiler for C supports function attribute packed: YES (cached)
+Compiler for C supports function attribute returns_nonnull: YES (cached)
+Compiler for C supports function attribute alias: YES (cached)
+Compiler for C supports function attribute noreturn: YES (cached)
+Compiler for C supports function attribute optimize: NO (cached)
+Compiler for C supports function attribute cold: YES (cached)
+Compiler for C supports function attribute visibility:hidden: YES (cached)
+Checking if "__uint128_t" compiles: YES (cached)
+Checking for function "reallocarray" : YES (cached)
+Checking for function "fmemopen" : YES (cached)
+Checking for function "mallinfo2" : NO (cached)
+Checking if "gc-sections" : links: YES (cached)
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES (cached)
+Compiler for C supports arguments -Werror=missing-prototypes: YES (cached)
+Compiler for C supports arguments -Werror=return-type: YES (cached)
+Compiler for C supports arguments -Werror=empty-body: YES (cached)
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES (cached)
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Compiler for C supports arguments -Wimplicit-fallthrough: YES (cached)
+Compiler for C supports arguments -Wmisleading-indentation: YES (cached)
+Compiler for C supports arguments -Wno-error=maybe-uninitialized: NO (cached)
+Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+Compiler for C supports arguments -Wno-format-truncation: YES (cached)
+Compiler for C supports arguments -Wno-nonnull-compare: NO (cached)
+Compiler for C supports arguments -fno-math-errno: YES (cached)
+Compiler for C supports arguments -fno-trapping-math: YES (cached)
+Compiler for C supports arguments -Qunused-arguments: YES (cached)
+Compiler for C supports arguments -fno-common: YES (cached)
+Compiler for C supports arguments -Wno-unknown-pragmas: YES (cached)
+Compiler for C supports arguments -Wno-microsoft-enum-value: YES (cached)
+Compiler for C supports arguments -Wno-unused-function: YES (cached)
+Compiler for C supports arguments -Werror=format: YES (cached)
+Compiler for C supports arguments -Wformat-security: YES (cached)
+Compiler for C supports arguments -Werror=thread-safety: YES (cached)
+Compiler for C supports arguments -ffunction-sections: YES (cached)
+Compiler for C supports arguments -fdata-sections: YES (cached)
+Compiler for C supports arguments -Wno-unused-variable: YES (cached)
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES (cached)
+Compiler for C supports arguments /wd4189: NO (cached)
+Compiler for C++ supports arguments -Werror=return-type: NO (cached)
+Compiler for C++ supports arguments -Werror=empty-body: NO (cached)
+Compiler for C++ supports arguments -Wmisleading-indentation: NO (cached)
+Compiler for C++ supports arguments -Wno-error=maybe-uninitialized: NO (cached)
+Compiler for C++ supports arguments -Wno-non-virtual-dtor: NO (cached)
+Compiler for C++ supports arguments -Wno-missing-field-initializers: NO (cached)
+Compiler for C++ supports arguments -Wno-format-truncation: NO (cached)
+Compiler for C++ supports arguments -fno-math-errno: NO (cached)
+Compiler for C++ supports arguments -fno-trapping-math: NO (cached)
+Compiler for C++ supports arguments -Qunused-arguments: YES (cached)
+Compiler for C++ supports arguments -flifetime-dse=1: NO (cached)
+Compiler for C++ supports arguments -Wno-unknown-pragmas: NO (cached)
+Compiler for C++ supports arguments -Wno-microsoft-enum-value: NO (cached)
+Compiler for C++ supports arguments -Werror=format: NO (cached)
+Compiler for C++ supports arguments -Wformat-security: NO (cached)
+Compiler for C++ supports arguments -ffunction-sections: NO (cached)
+Compiler for C++ supports arguments -fdata-sections: NO (cached)
+Compiler for C++ supports arguments -Wno-unused-variable: NO (cached)
+Compiler for C++ supports arguments -Wno-unused-but-set-variable: NO (cached)
+Compiler for C++ supports arguments /wd4189: NO (cached)
+Compiler for C supports arguments -Wno-override-init: YES (cached)
+Compiler for C supports arguments -Wno-initializer-overrides: YES (cached)
+Compiler for C supports arguments -Werror=pointer-arith: YES (cached)
+Compiler for C supports arguments -Werror=vla: YES (cached)
+Compiler for C supports arguments -Werror=gnu-empty-initializer: YES (cached)
+Compiler for C supports arguments -Wgnu-pointer-arith: YES (cached)
+Compiler for C++ supports arguments -Werror=pointer-arith: NO (cached)
+Compiler for C++ supports arguments -Werror=vla: NO (cached)
+Compiler for C++ supports arguments -Werror=gnu-empty-initializer: NO (cached)
+Compiler for C++ supports arguments -Wgnu-pointer-arith: NO (cached)
+Compiler for C supports arguments -Werror=date-time: YES (cached)
+Compiler for C supports arguments -Werror=gnu-alignof-expression: YES (cached)
+Compiler for C supports arguments -Werror=ignored-qualifiers: YES (cached)
+Compiler for C supports arguments -Werror=implicit-fallthrough: YES (cached)
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Compiler for C supports arguments -Werror=missing-prototypes: YES (cached)
+Compiler for C supports arguments -Werror=pragma-pack: YES (cached)
+Compiler for C supports arguments -Werror=pragma-pack-suspicious-include: YES (cached)
+Compiler for C supports arguments -Werror=sizeof-array-div: YES (cached)
+Compiler for C supports arguments -Werror=string-plus-int: YES (cached)
+Compiler for C supports arguments -Werror=unreachable-code-loop-increment: YES (cached)
+Compiler for C++ supports arguments -D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS: NO (cached)
+Compiler for C++ supports arguments -Werror=date-time: NO (cached)
+Compiler for C++ supports arguments -Werror=gnu-alignof-expression: NO (cached)
+Compiler for C++ supports arguments -Werror=ignored-qualifiers: NO (cached)
+Compiler for C++ supports arguments -Werror=implicit-fallthrough: NO (cached)
+Compiler for C++ supports arguments -Werror=pragma-pack: NO (cached)
+Compiler for C++ supports arguments -Werror=pragma-pack-suspicious-include: NO (cached)
+Compiler for C++ supports arguments -Werror=sizeof-array-div: NO (cached)
+Compiler for C++ supports arguments -Werror=string-plus-int: NO (cached)
+Compiler for C++ supports arguments -Werror=unreachable-code-loop-increment: NO (cached)
+Compiler for C++ supports arguments -Werror=missing-prototypes: NO (cached)
+Checking for function "__builtin_ia32_clflushopt" : NO (cached)
+Checking if "GCC atomic builtins" compiles: YES (cached)
+Checking if "GCC atomic builtins required -latomic" : links: YES (cached)
+Checking if "GCC 64bit atomics" with dependency : links: YES (cached)
+Library ws2_32 found: NO
+Header "sys/sysmacros.h" has symbol "major" : YES (cached)
+Header "sys/sysmacros.h" has symbol "minor" : YES (cached)
+Header "sys/sysmacros.h" has symbol "makedev" : YES (cached)
+Header "sys/mkdev.h" has symbol "major" : NO (cached)
+Check usable header "sched.h" : YES (cached)
+Checking for function "sched_getaffinity" : YES (cached)
+Check usable header "sys/sysctl.h" : NO (cached)
+Check usable header "xlocale.h" : YES (cached)
+Check usable header "linux/futex.h" : YES (cached)
+Check usable header "endian.h" : YES (cached)
+Check usable header "dlfcn.h" : YES (cached)
+Check usable header "sys/shm.h" : YES (cached)
+Check usable header "cet.h" : YES (cached)
+Check usable header "pthread_np.h" : NO (cached)
+Check usable header "poll.h" : YES (cached)
+Check usable header "sys/inotify.h" : YES (cached)
+Check usable header "linux/udmabuf.h" : YES (cached)
+Checking for function "strtof" : YES (cached)
+Checking for function "mkostemp" : YES (cached)
+Checking for function "memfd_create" : YES (cached)
+Checking for function "random_r" : NO (cached)
+Checking for function "flock" : YES (cached)
+Checking for function "strtok_r" : YES (cached)
+Checking for function "getrandom" : YES (cached)
+Checking for function "qsort_s" : NO (cached)
+Checking for function "posix_fallocate" : YES (cached)
+Checking for function "secure_getenv" : NO (cached)
+Checking for function "sysconf" : YES (cached)
+Header "unistd.h" has symbol "_SC_PHYS_PAGES" : YES (cached)
+Compiler for C++ supports arguments -fno-permissive: NO (cached)
+Checking if "GNU qsort_r" : links: NO (cached)
+Checking if "BSD qsort_r" : links: NO (cached)
+Header "time.h" has symbol "struct timespec" : YES (cached)
+Checking for function "thrd_create" : YES (cached)
+Header "errno.h" has symbol "program_invocation_name" : NO (cached)
+Header "math.h" has symbol "issignaling" : NO (cached)
+Checking for function "posix_memalign" : YES (cached)
+Checking whether type "struct dirent" has member "d_type" : YES (cached)
+Checking if "strtod has locale support" : links: YES (cached)
+Checking if "Bsymbolic" : links: YES (cached)
+Checking if "version-script" : links: YES (cached)
+Checking if "dynamic-list" : links: YES (cached)
+Compiler for C supports link arguments -Wl,--build-id=sha1: YES (cached)
+Checking for function "dlopen" : YES (cached)
+Checking for function "dladdr" with dependency : YES (cached)
+Checking for function "dl_iterate_phdr" : YES (cached)
+Checking for function "clock_gettime" : YES (cached)
+Dependency zlib found: YES 1.3.2.1-motley (cached)
+Dependency libzstd skipped: feature zstd disabled
+Dependency threads found: YES unknown (cached)
+Checking for function "pthread_setaffinity_np" with dependency threads: NO (cached)
+Run-time dependency expat found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency expat
+
+Executing subproject expat 
+
+expat| Project name: expat
+expat| Project version: 2.5.0
+expat| C compiler for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang (clang 21.0.0 "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)")
+expat| C linker for the host machine: /workspaces/ValkryieVK/.tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang ld.lld 21.0.0
+expat| C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+expat| C linker for the build machine: cc ld.bfd 2.42
+expat| Run-time dependency libbsd-overlay found: NO (tried pkgconfig and cmake)
+expat| Checking for function "arc4random_buf" with dependency libbsd-overlay: YES (cached)
+expat| Checking for function "arc4random" with dependency libbsd-overlay: YES (cached)
+expat| Has header "dlfcn.h" : YES (cached)
+expat| Has header "fcntl.h" : YES (cached)
+expat| Has header "inttypes.h" : YES (cached)
+expat| Has header "memory.h" : YES (cached)
+expat| Has header "stdint.h" : YES (cached)
+expat| Has header "stdlib.h" : YES (cached)
+expat| Has header "strings.h" : YES (cached)
+expat| Has header "string.h" : YES (cached)
+expat| Has header "sys/stat.h" : YES (cached)
+expat| Has header "sys/types.h" : YES (cached)
+expat| Has header "unistd.h" : YES (cached)
+expat| Has header "stdlib.h" : YES (cached)
+expat| Has header "stdarg.h" : YES (cached)
+expat| Has header "string.h" : YES (cached)
+expat| Has header "float.h" : YES (cached)
+expat| Checking for function "getpagesize" : YES (cached)
+expat| Checking for function "mmap" : YES (cached)
+expat| Checking for function "getrandom" : YES (cached)
+expat| Header "sys/types.h" has symbol "off_t" : YES (cached)
+expat| Header "sys/types.h" has symbol "size_t" : YES (cached)
+expat| Header "sys/syscall.h" has symbol "SYS_getrandom" : YES (cached)
+expat| Configuring expat_config.h using configuration
+expat| Compiler for C supports arguments -fno-strict-aliasing: YES (cached)
+expat| Configuring libexpat.def using configuration
+expat| Build targets in project: 20
+expat| Subproject expat finished.
+
+Dependency expat from subproject subprojects/expat-2.5.0 found: YES 2.5.0
+Library m found: YES
+Run-time dependency libudev found: NO (tried pkgconfig and cmake)
+llvm-config found: NO need ['>= 8.0.0']
+Run-time dependency LLVM found: NO (tried config-tool)
+Looking for a fallback subproject for the dependency llvm (modules: bitwriter, engine, mcdisassembler, core, executionengine, scalaropts, transformutils, instcombine, native, mcjit)
+Building fallback subproject with default_library=shared
+Neither a subproject directory nor a llvm.wrap file was found.
+Subproject  llvm is buildable: NO (disabling)
+Dependency llvm (modules: bitwriter, engine, mcdisassembler, core, executionengine, scalaropts, transformutils, instcombine, native, mcjit) from subproject llvm found: NO (subproject failed to configure)
+Run-time dependency spirv-tools found: NO (tried pkgconfig and cmake)
+Run-time dependency lua54 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua5.4 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua-5.4 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua53 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua5.3 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua-5.3 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua found: NO (tried pkgconfig and cmake)
+Run-time dependency libelf found: NO (tried pkgconfig and cmake)
+Library elf found: NO
+Run-time dependency valgrind found: NO (tried pkgconfig)
+Program bison found: YES (/usr/bin/bison)
+Program bison found: YES 3.8.2 3.8.2 (/usr/bin/bison)
+Program flex found: YES (/usr/bin/flex)
+Program ln found: YES (/usr/bin/ln)
+Dependency libunwind skipped: feature libunwind disabled
+Library sensors found: NO
+Program nm found: YES (/usr/bin/nm)
+Program symbols-check.py found: YES (/workspaces/ValkryieVK/.tools/venv/bin/python /workspaces/ValkryieVK/.work/mesa-valkyrie/bin/symbols-check.py)
+Program install_megadrivers.py found: YES (/workspaces/ValkryieVK/.tools/venv/bin/python /workspaces/ValkryieVK/.work/mesa-valkyrie/bin/install_megadrivers.py)
+Compiler for C supports arguments -Wno-error: YES (cached)
+Program decode.py found: YES (/workspaces/ValkryieVK/.work/mesa-valkyrie/src/compiler/isaspec/decode.py)
+Program encode.py found: YES (/workspaces/ValkryieVK/.work/mesa-valkyrie/src/compiler/isaspec/encode.py)
+Program panfrost_compile found: YES (/workspaces/ValkryieVK/mesa/builds/valkyrie-host/src/panfrost/clc/panfrost_compile)
+Program sphinx-build skipped: feature html-docs disabled
+Build targets in project: 201
+
+libdrm 2.4.133
+
+    Intel         : false
+    Radeon        : true
+    AMDGPU        : false
+    Nouveau       : true
+    vmwgfx        : true
+    OMAP          : false
+    Freedreno     : true
+    Freedreon-kgsl: false
+    Tegra         : false
+    Etnaviv       : true
+    EXYNOS        : false
+    VC4           : true
+
+mesa 26.3.1
+
+  Directories
+    prefix                : /usr/local
+    libdir                : lib
+    includedir            : include
+
+  Common C and C++ arguments
+    c_cpp_args            : -fno-emulated-tls
+
+  OpenGL
+    OpenGL                : NO
+    ES1                   : NO
+    ES2                   : NO
+    GLVND                 : NO
+
+  DRI
+    Platform              : drm
+    Driver dir            : /usr/local/lib/dri
+
+  GLX
+    Enabled               : NO
+    Provider              : None
+
+  EGL
+    Enabled               : NO
+
+  GBM
+    Enabled               : NO
+
+  Vulkan
+    Drivers               : panfrost
+    Platforms             : android
+    ICD dir               : share/vulkan/icd.d
+    Intel Ray tracing     : NO
+
+  Video
+    Codecs                : all_free av1dec av1enc vp9dec mpeg12dec jpegdec
+    APIs                  : vulkan
+    Encoding              : YES
+
+  LLVM
+    Required              : auto
+
+  Gallium
+    Enabled               : NO
+
+  Perfetto
+    Enabled               : NO
+
+  Teflon (TensorFlow Lite delegate)
+    Enabled               : NO
+
+  Torx (PyTorch backend)
+    Enabled               : NO
+
+  Subprojects
+    expat                 : YES
+    libdrm                : YES
+    llvm                  : NO
+                            Neither a subproject directory nor a llvm.wrap file was found.
+
+  User defined options
+    Cross files           : /workspaces/ValkryieVK/.tools/android-aarch64-api35.ini
+    buildtype             : release
+    cpp_link_args         : -static-libstdc++
+    allow-fallback-for    : libdrm
+    android-stub          : true
+    egl                   : disabled
+    gallium-drivers       : 
+    gbm                   : disabled
+    gles1                 : disabled
+    gles2                 : disabled
+    glx                   : disabled
+    libunwind             : disabled
+    mesa-clc              : system
+    opengl                : false
+    platforms             : android
+    precomp-compiler      : system
+    vulkan-drivers        : panfrost
+    zstd                  : disabled
+    libdrm:default_library: static
+
+Found ninja-1.11.1.git.kitware.jobserver-1 at /workspaces/ValkryieVK/.tools/venv/bin/ninja
+[1/17] Generating src/git_sha1.h with a custom command
+  Class:                             ELF64
+  Machine:                           AArch64
+938710c1da8af536d658e52b4922426368843410dcd15a5b91c796755b219603  /workspaces/ValkryieVK/mesa/builds/valkyrie-android-api35-patched/src/panfrost/vulkan/libvulkan_panfrost.so
+  0x0000000000000001 (NEEDED)          Shared library: [libhardware.so]
+  0x0000000000000001 (NEEDED)          Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libnativewindow.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libsync.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libz.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+Android Mesa (valkyrie tree) built: /workspaces/ValkryieVK/mesa/builds/valkyrie-android-api35-patched/src/panfrost/vulkan/libvulkan_panfrost.so
+938710c1da8af536d658e52b4922426368843410dcd15a5b91c796755b219603  /workspaces/ValkryieVK/mesa/builds/valkyrie-android-api35-patched/src/panfrost/vulkan/libvulkan_panfrost.so
+== summary (Mesa 26.3.1)
+kernel         PASS
+policy         PASS
+mesa           PASS
+kbase_backend  ABSENT

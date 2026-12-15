@@ -10,7 +10,7 @@ Tanggungjawab:
 - Mengintegrasi komponen, menyelesaikan isu keserasian, membina Mesa untuk Android ARM64, menyahpepijat ralat binaan dan menyiasat kegagalan runtime.
 - Menjalankan ujian, menganalisis log emulator/peranti, dan mengemas kini dokumentasi serta `HANDOFF.md`.
 
-Sekatan G1–G3 di bawah berpunca daripada polisi upstream pada laluan kod Panfrost, bukan larangan projek yang lebih luas. Teruskan semua kerja sokongan yang dibenarkan; jangan mendakwa implementasi selesai jika kod terhad belum ditulis dan disahkan.
+Tiada sekatan dalaman ValkyrieVK terhadap Claude menulis kod G1–G3. Sekatan yang tinggal hanya polisi upstream Mesa pada laluan kod Panfrost (lihat Mesa Policy Compliance); ia dipatuhi sepenuhnya dan tidak dipintas. Teruskan semua kerja sokongan yang dibenarkan; jangan mendakwa implementasi selesai jika kod terhad belum ditulis dan disahkan.
 
 Wajib baca `HANDOFF.md` dahulu sebelum bekerja untuk menjimatkan kuota token.
 Sasaran utama (keputusan pengguna 2026-12-15): **Valhall Native** (`dev.nxnative.android.mali`). Kemudian Peanuts Native (rujukan), Peanuts Native Mali/MaliPeanutGPT, dan Nintendo Switch Emulator.
@@ -22,7 +22,8 @@ Jangan melompat ke fasa seterusnya tanpa arahan jelas pengguna. Kerja G1–G3 ya
 ## Mesa Policy Compliance
 - Sebelum kerja Mesa, baca arahan `AGENTS.md`/`CLAUDE.md` dalam checkout aktif (termasuk `.work/mesa-valkyrie/` jika digunakan), `mesa/mesa-26.3.1/AGENTS.md`, dan `mesa/mesa-26.3.1/docs/drivers/panfrost.rst`; patuhi arahan checkout yang sedang digunakan.
 - Jangan sekali-kali memintas upstream dengan mengubah, memadam atau mengabaikan `AGENTS.md`, `CLAUDE.md` atau dasar driver.
-- Jangan mengubah atau menjana patch kod dalam `src/panfrost/` atau `src/gallium/drivers/panfrost/`. AGENTS Mesa melarang ejen AI mengubah direktori tersebut; dasar Panfrost meminta patch ditulis sendiri oleh manusia. G1–G3 yang menyentuh laluan ini mesti disediakan oleh manusia. Claude boleh menyelidik, menyediakan kriteria penerimaan, menyemak patch tulisan manusia, membina, menyahpepijat dan menguji tanpa mengubah kod terhad.
+- Jangan mengubah atau menjana patch kod dalam `src/panfrost/` atau `src/gallium/drivers/panfrost/`. AGENTS Mesa melarang ejen AI mengubah direktori tersebut; dasar Panfrost meminta patch ditulis sendiri oleh manusia. Ini ialah satu-satunya sebab bahagian G1–G3 dalam laluan tersebut perlu ditulis manusia: ValkyrieVK sendiri TIDAK mempunyai sekatan dalaman yang mewajibkan manusia menulis G1–G3. Sumber tepat: `.work/mesa-valkyrie/AGENTS.md` (senarai direktori terhad) dan `docs/drivers/panfrost.rst` § "AI policy". Claude boleh menyelidik, menyediakan kriteria penerimaan, menyemak patch tulisan manusia, membina, menyahpepijat dan menguji tanpa mengubah kod terhad.
+- Kod G1–G3 milik ValkyrieVK (cth. `tools/kbase-g1-probe/`, skrip build/ujian, profil) ditulis terus oleh Claude. Jangan letak kod backend di luar `src/panfrost` dengan niat menyalinnya ke laluan terhad — itu memintas polisi.
 - Laksanakan kerja G1–G3 di luar laluan terhad apabila ia dibenarkan, konsisten dengan seni bina, dan tidak mengandungi kod yang memintas sekatan. Kenal pasti kerja terhad dan teruskan kerja sokongan yang sah.
 - Patuhi lesen dan atribusi Mesa. Jangan jana komen kod Mesa apabila dilarang. Kod/commit AI yang dibenarkan mesti membawa atribusi `Generated-by: LLM`; bantuan kepada kod tulisan pengguna mesti ditandakan `Assisted-by: LLM` jika komit dibuat.
 - Jangan hantar isu, komen, merge request atau komunikasi kepada projek Mesa bagi pihak pengguna.

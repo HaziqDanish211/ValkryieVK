@@ -1,0 +1,7 @@
+test_gpuprops: all tests passed
+fake kbase mode g57: exit 0 as expected (RESULT pass=17 fail=0 warn=0 skip=0 verdict=PASS)
+fake kbase mode csf: exit 1 as expected (RESULT pass=5 fail=1 warn=0 skip=0 verdict=FAIL)
+fake kbase mode noprops: exit 1 as expected (RESULT pass=11 fail=1 warn=0 skip=1 verdict=FAIL)
+fake kbase mode badorder: exit 1 as expected (RESULT pass=15 fail=1 warn=0 skip=0 verdict=FAIL)
+/workspaces/ValkryieVK/tools/kbase-g1-probe/build/android-arm64/kbase-g1-probe: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, stripped
+d500d1c931e4e8a8e084b5629a1506ec5cb97c0d85d19bb8069a77ea8e718f71  /workspaces/ValkryieVK/tools/kbase-g1-probe/build/android-arm64/kbase-g1-probe

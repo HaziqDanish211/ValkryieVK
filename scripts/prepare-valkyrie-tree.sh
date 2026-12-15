@@ -31,6 +31,7 @@ while IFS= read -r name; do
     [[ -z "$name" || "$name" == \#* ]] && continue
     patch="$series_dir/$name"
     [[ -f "$patch" ]] || { echo "Missing patch: $patch" >&2; exit 1; }
+    "$repo_root/scripts/check-patch-policy.sh" --mesa "$base" "$patch"
     if ! out="$(git -C "$work" apply --check -v "$patch" 2>&1)"; then
         echo "$out" >&2
         echo "PATCH-DRIFT: $name does not apply" >&2

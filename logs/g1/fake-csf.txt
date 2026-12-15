@@ -1,0 +1,17 @@
+kbase-g1-probe 0.1.0 device=/fake/mali0 events=1 atom_stride=64
+[PASS] G1-01 open: /fake/mali0
+[PASS] G1-02 gpuprops-precontext: 69 bytes before VERSION_CHECK
+[PASS] G1-03 gpuprops-parse: 8 properties (0 ids above table)
+[INFO] prop product_id=0x9093
+[INFO] prop freq_khz_max=0x10c8e0
+[INFO] prop l2_slices=0x1
+[INFO] prop shader_present=0x5
+[INFO] prop mmu_features=0x2830
+[INFO] prop as_present=0xff
+[INFO] prop js_present=0x7
+[INFO] gpu raw_gpu_id=0x90930010 arch=9.0.9 product_major=3 r0p1 status=0 prod_id=0x090003 model=G57
+[PASS] G1-04 gpu-id: G57, Valhall v9 Job Manager
+[PASS] G1-05 core-props: cores=2 js_present=0x7 as_present=0xff va_bits=48 pa_bits=40
+[FAIL] G1-06 version-check-jm: Operation not permitted
+[INFO] G1-06 kernel answers CSF VERSION_CHECK 1.22 (not a JM driver)
+RESULT pass=5 fail=1 warn=0 skip=0 verdict=FAIL

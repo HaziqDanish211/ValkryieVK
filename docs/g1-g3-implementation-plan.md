@@ -1,7 +1,8 @@
 # G1-G3 implementation plan
 
 **Audit date:** 2026-12-15  
-**Status:** Research and plan recorded; no G1-G3 code has been generated or integrated.
+**Baseline decision (user, 2026-12-15):** stay on Mesa 26.3.1; Mesa 27 is not a target.  
+**Status:** Plan recorded. Update 2026-12-15: the ValkyrieVK-side G1 acceptance probe is written and built (`docs/g1-kbase-probe.md`); no Mesa source was changed.
 
 ## Policy and scope
 

@@ -1,0 +1,48 @@
+kbase-g1-probe 0.2.0 device=/dev/mali0 events=1 gpu_jobs=1 sync=1 atom_stride=64 job_core_req=0x2
+[PASS] G1-01 open: /dev/mali0
+[PASS] G1-02 gpuprops-precontext: 749 bytes before VERSION_CHECK
+[PASS] G1-03 gpuprops-parse: 83 properties (0 ids above table)
+[INFO] prop product_id=0x9093
+[INFO] prop major_revision=0x0
+[INFO] prop minor_revision=0x1
+[INFO] prop freq_khz_max=0x10c8e0
+[INFO] prop l2_log2_cache_size=0x12
+[INFO] prop l2_slices=0x1
+[INFO] prop max_threads=0x400
+[INFO] prop shader_present=0x5
+[INFO] prop tiler_present=0x1
+[INFO] prop l2_present=0x1
+[INFO] prop core_features=0x0
+[INFO] prop mem_features=0x1
+[INFO] prop mmu_features=0x2830
+[INFO] prop as_present=0xff
+[INFO] prop js_present=0x7
+[INFO] prop tiler_features=0x809
+[INFO] prop thread_features=0x48000
+[INFO] prop coherency_mode=0x1f
+[INFO] prop num_exec_engines=0x0
+[INFO] prop thread_tls_alloc=0x0
+[INFO] prop gpu_features=0x0
+[INFO] gpu raw_gpu_id=0x90930010 arch=9.0.9 product_major=3 r0p1 status=0 prod_id=0x090003 model=G57
+[PASS] G1-04 gpu-id: G57, Valhall v9 Job Manager
+[PASS] G1-05 core-props: cores=2 js_present=0x7 as_present=0xff va_bits=48 pa_bits=40
+[PASS] G1-06 version-check-jm: UK 11.46
+[PASS] G1-07 context: SET_FLAGS + tracking page
+[INFO] G1-09 context id=516
+[PASS] G1-08 gpuprops-stable: post-context blob identical
+[PASS] G1-10 mem-alloc: SAME_VA cpu=gpu=0x76b144d000 size=16384 flags=0x200f cpu-pattern=ok
+[PASS] G1-11 mem-query: va_pages=4 commit_pages=4 flags=0x200f (expected 4/4)
+[INFO] G1-12 MEM_FREE on mapped SAME_VA region: Invalid argument
+[PASS] G1-12 mem-free: munmap released region (MEM_QUERY now fails)
+[PASS] G1-13 mem-commit: growable region committed 1->8 pages
+[PASS] G1-14 exec-init: EXEC_VA zone of 65536 pages
+[PASS] G1-15 timeinfo: gpu_timestamp 416108712988 -> 416108740564 cpu_monotonic=31344.083451637
+[PASS] G3-01 event-submit: code=0x1 atom=1 udata=echoed latency_us=14
+[PASS] G3-02 event-order: first atom=2 code=0x1, dependent atom=3 code=0x1
+[PASS] G2-01 write-value: core_req=0x2 event=0x1 job_exception=0x1 target=0x2a2a2a2a
+[PASS] G2-02 job-chain: 2 jobs (job 2 depends on job 1) event=0x1 exceptions=0x1/0x1 targets=0x11111111/0x22222222
+[PASS] G3-03 stream-create: timeline fd=4
+[PASS] G3-04 fence-export: sync_file fd=5 unsignaled-before-gate=yes signaled-after=yes events=2 DONE (evbyte=1)
+[PASS] G3-05 fence-import: FENCE_WAIT on imported sync_file held 2 atoms until signal; events=4 order=0,1,2,3
+[PASS] G1-16 lifecycle: 3 open/handshake/context/close cycles
+RESULT pass=22 fail=0 warn=0 skip=0 verdict=PASS
