@@ -90,10 +90,12 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - 4.3-F1 **LULUS**: Peanuts Native + `…-ALT-faux123-universal-v2.0.0` → placed + timeline lulus, prewarm 556/556, frame 518 (80 s), ~32–34 fps, tiada crash. Glitch grafik (pengguna; tidak kelihatan dalam screenshot, tiada telefon kedua untuk rakam). Bukti `logs/phase4/4.3-V2-F1-20261215T080453Z/`.
 - 4.3-V2: zip malisx2 ValkyrieVK tidak bermula dalam Valhall Native (tiada log selepas 15:41); zip asal boleh. Zip kita lulus semakan `DriverZip`; .so sama. Punca belum diketahui — perlu mesej pada skrin.
 
+- Driver baharu (permintaan pengguna): `profiles/drivers/malisx2-0.7.0-valhall-fix-v4.json` (zip dari keluaran Valhall Native v2.1.0, MIT). Zip asal + zip ValkyrieVK untuk valhall-fix-v4 dan malisx2 0.7.1 semua di `/sdcard/Download/` (SHA disahkan) untuk ujian sebelah-menyebelah.
+
 ## Langkah Seterusnya
 1. 4.3-F1 SIAP (lulus).
 2. 4.3-F2: Valhall Native + zip yang sama.
-3. 4.3-V2: Valhall Native + `…-ALT-malisx2-v0.7.1`.
+3. 4.3-V2: Valhall Native, FC 27: zip asal vs zip ValkyrieVK bagi malisx2 0.7.1 dan valhall-fix-v4 (asingkan isu pembungkusan).
 4. Jika F1/F2 lulus: cadang tukar driver lalai Zenithblue → faux123 (keputusan pengguna).
 5. Glitch visual (dual-source, MaliPeanutGPT CP2) ditangguh.
 

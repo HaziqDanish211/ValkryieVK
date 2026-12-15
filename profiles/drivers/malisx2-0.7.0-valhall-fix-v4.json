@@ -1,0 +1,23 @@
+{
+  "id": "malisx2-0.7.0-valhall-fix-v4",
+  "role": "alternative",
+  "displayName": "MaliSX2 0.7.0 (Valhall Fix v4), as shipped with Valhall Native v2.1.0",
+  "upstream": "https://github.com/NeeKinG-bot/valhall-native/releases/tag/v2.1.0",
+  "sourceCommit": "65a6e6c6959aa2ad3aa2bbea59c636753eb85f91",
+  "mesaBase": "bmdhacks/malisx2 0.7.0 patched by NeeKinG-bot (fork NeeKinG-bot/malisx2, nearest public source: branch valhall-afbc-astc-gpl @ 65a6e6c6; the exact build commit of v4 is not stated)",
+  "archive": "mesa/releases/NeeKinG-bot/valhall-native-v2.1.0/malisx2-0.7.0-valhall-fix-v4.zip",
+  "archiveSha256": "a9aeae64e92c940bd7f868f204cd41a79022e603e29748a3f86c037c42438119",
+  "library": "libvulkan_malisx2.so",
+  "vendor": "malisx2",
+  "files": {
+    "libvulkan_malisx2.so": "d54412b13cfa4ed22506eb0db02c4f5cd9b4cac6ee6f6fa6ce436159bce173c0"
+  },
+  "minApi": 29,
+  "driverVersion": "44.1.0 (malisx2 0.7.0+valhall-v4)",
+  "licenseFiles": {
+    "LICENSE-malisx2.txt": "mesa/references/bmdhacks/malisx2/LICENSE",
+    "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
+  },
+  "upstreamEvidence": "Valhall Native states the build for Mali G310-G720 (v10+), not G57. A Valhall-bundled malisx2 0.7.0 build initialized on SM-A076B with AHB alias on (pre-4.1 log 20261214-142049). Not verified by ValkyrieVK.",
+  "reason": "Requested by the user: the driver zip Valhall Native ships in its release. MIT (fork LICENSE identical to bmdhacks). NEEDED only libc/libm/libdl/liblog; exports HMI and vk_icd*."
+}

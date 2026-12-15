@@ -10,6 +10,7 @@ driver binary, unchanged. ValkyrieVK verifies, credits, packages and tests it.
 | `noysz-fourfectvk-test9.json` | alternative | G57/G99-specific test build; bundles its own libraries |
 | `malisx2-v0.7.1.json` | alternative | Independent clean-room kbase driver (bmdhacks/malisx2, MIT); `libvulkan_malisx2.so`, needs only libc/libm/libdl/liblog |
 | `faux123-universal-v2.0.0.json` | alternative | PanVK faux123 universal (MIT), Zenithblue rc4 kbase series + faux123 fixes; only PanVK build seen passing placed memory and the timeline check on SM-A076B |
+| `malisx2-0.7.0-valhall-fix-v4.json` | alternative | MaliSX2 0.7.0 patched for Valhall Native (as shipped in its v2.1.0 release), MIT; stated for G310–G720 |
 
 Not used: FristOneRR v1.2.0-beta (`minApi` 36, needs `libdrm.so`,
 `libzstd.so.1` and `libc++_shared.so`, none of them bundled), and

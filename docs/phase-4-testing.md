@@ -411,3 +411,36 @@ library is byte-identical to the original. The differences are only
 `meta.json` fields (`name`, `driverVersion`, `packageVersion`, `description`)
 and three extra files (`LICENSE-Mesa.rst`, `LICENSE-malisx2.txt`,
 `PROVENANCE.json`). Cause not found yet; needs the on-screen message.
+
+### Driver source added: MaliSX2 0.7.0 (Valhall Fix v4)
+
+Requested by the user: the driver zip that Valhall Native ships in its v2.1.0
+release, next to bmdhacks/malisx2.
+
+- Record: `profiles/drivers/malisx2-0.7.0-valhall-fix-v4.json`; archive
+  `mesa/releases/NeeKinG-bot/valhall-native-v2.1.0/malisx2-0.7.0-valhall-fix-v4.zip`,
+  SHA-256 `a9aeae64…c119` (matches the release digest); library
+  `d54412b1…73c0`; NEEDED only libc/libm/libdl/liblog; HMI and `vk_icd*`.
+- License: MIT; `NeeKinG-bot/malisx2` `LICENSE` at `65a6e6c6` is identical to
+  bmdhacks'.
+- Source: patches over malisx2 0.7.0. The nearest public source is
+  `NeeKinG-bot/malisx2` branch `valhall-afbc-astc-gpl` (`65a6e6c6`), which is
+  1 commit ahead and 1 behind bmdhacks v0.7.1. The exact build commit of v4 is
+  not stated.
+- `NeeKinG-bot/malisx2` publishes no releases of its own; its `main` is
+  already inside bmdhacks v0.7.1.
+- Packages: `releases/*-ALT-malisx2-0.7.0-valhall-fix-v4.zip` (hashes in
+  `logs/release-sha256-phase4.txt`).
+
+On the phone (`/sdcard/Download/`, SHA-256 checked on the device), for a
+side-by-side test that separates the driver from the ValkyrieVK packaging:
+
+| File | SHA-256 |
+|---|---|
+| `malisx2-0.7.0-valhall-fix-v4.zip` (original) | `a9aeae64…c119` |
+| `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4.zip` | `3766565f…384b` |
+| `malisx2-0.7.1-11f03ca291.zip` (original) | `0bbaebb4…162f` |
+| `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-v0.7.1.zip` | `6459a6c6…6166` |
+
+The `(1)` copies of the ValkyrieVK zips in `Download/` have the same SHA-256
+as the originals.
