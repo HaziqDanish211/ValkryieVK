@@ -32,7 +32,7 @@
 > ValkyrieVK selects and verifies these drivers, credits their authors,
 > packages them for emulators and tests them. It does not write the driver
 > code: Mesa's Panfrost AI policy reserves that code for human authors.
-> Device testing (Phase 4) has started on **one phone only**; no package is
+> Device testing (Phase 4) is done on **one phone only**; no package is
 > validated. See [the Phase 4 record](docs/phase-4-testing.md).
 
 > [!WARNING]
