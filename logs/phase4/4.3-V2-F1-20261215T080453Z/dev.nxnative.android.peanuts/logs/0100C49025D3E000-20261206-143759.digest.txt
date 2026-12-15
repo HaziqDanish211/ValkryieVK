@@ -1,0 +1,33 @@
+== log digest: 0100C49025D3E000-20261206-143759.log (718 lines, 0.1 MB)
+-- error
+  crash: The game crashed.
+  do: Start the game again. Share log helps fix it.
+  tech: crash: SIGSEGV
+  fact: crash sig=11 fault=accerr access=read pc=- lr=- addr=- ready=pass
+-- Settings changed from the defaults (5)
+  DM_LSFG_MIN_FPS=60 (Advanced, game)
+  DM_MII_DB=<path> (Extra environment)
+  DM_SHARED_FONT=<path> (Extra environment)
+  DM_SHARED_FONT_EXT=<path> (Extra environment)
+  DM_MII_MODEL=<path> (Extra environment)
+-- verdict
+  crashed: The game ran into an error and crashed.
+  likely cause [crash-segv, L420]: The game crashed reading or writing memory it should not (SIGSEGV). (docs/agents/05-debugging.md#reading-a-crash-report)
+-- crash
+  L414: [dm] [RED] vk: texture copy 0x36 → 0x34 needs a draw (integer, compressed, multisampled, stencil, or into a format that is no blit destination, VkFormat 126)
+  L415: [dm] UnmapMemory 0x41653ce000 -> 0x4170013000 +0x14000 (contents copied back)
+  L416: [dm] UnmapMemory 0x416795b000 -> 0x4170461000 +0x14000 (contents copied back)
+  L420: [dm] CRASH sig=11[dm] [vk] texture serial 524 1280x720 format 0x25 (VkFormat 37) flags 0x8: bound as a shader image without the image flag, remade with storage use (content copied, 4 texture IDs rewr…
+  guest: not a guest thread; main build <hex>
+  bt: 0x7537539c28 (libvulkan_panfrost.so+0xce3c28) 0x753753800c (libvulkan_panfrost.so+0xce200c) 0x753e7e7328 (libnxhost.so+0x3bf328) 0x789f6cc288 (libc.so+0x92288)
+-- [RED] / error lines (8 in 4 groups)
+  ×1 L320: [dm] [RED] vk: GPU time: the queue has no timestamps
+  ×1 L414: [dm] [RED] vk: texture copy 0x36 → 0x34 needs a draw (integer, compressed, multisampled, stencil, or into a format that is no blit destination, VkFormat 126)
+  ×1 L420: [dm] CRASH sig=11[dm] [vk] texture serial 524 1280x720 format 0x25 (VkFormat 37) flags 0x8: bound as a shader image without the image flag, remade with storage use (content copied, 4 texture IDs rewr…
+  ×5 L699–L717: [dm] [RED] vk: command encoder: the replay thread has waited 1.0 s for the encoder (tail 2208640, want 2247144, head 2247144, encoder awake, in record 3)
+  expected stubs ("not yet on Android/Vulkan"): 10 lines in 10 groups
+-- rules
+  [heat-throttle] perf ×1 L78: The phone was hot and slowed its CPU or GPU down; frame rate drops follow.
+  [dlc-none] info ×1 L221: The game sees no DLC; if you own some, check the dump's dlc folder. (docs/reference/packing.md#dlc-links-in-shared-storage-android)
+  [crash-segv] crash ×1 L420: The game crashed reading or writing memory it should not (SIGSEGV). (docs/agents/05-debugging.md#reading-a-crash-report)
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)

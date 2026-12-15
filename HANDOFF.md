@@ -87,8 +87,11 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - Driver baharu: `profiles/drivers/faux123-universal-v2.0.0.json` (MIT). Log Valhall pra-4.1: placed + timeline lulus, frame 386, tiada crash. Zip `releases/*-ALT-faux123-universal-v2.0.0.zip`; zip Peanuts sudah di `/sdcard/Download/` (SHA sepadan).
 - Laporan pengguna: malisx2 asal & valhall-fix boleh lancar (Peanuts/Valhall). Log: Valhall + malisx2 0.7.0 valhall → init + AHB alias ON, tamat semasa prewarm; Peanuts + 0.7.1 → init, draw dimatikan. "Missing" = baris readiness `VK_KHR_map_memory2`/`VK_EXT_map_memory_placed`, bukan driver hilang. Fork NeeKinG-bot/malisx2 `main` sudah termasuk dalam v0.7.1.
 
+- 4.3-F1 **LULUS**: Peanuts Native + `…-ALT-faux123-universal-v2.0.0` → placed + timeline lulus, prewarm 556/556, frame 518 (80 s), ~32–34 fps, tiada crash. Glitch grafik (pengguna; tidak kelihatan dalam screenshot, tiada telefon kedua untuk rakam). Bukti `logs/phase4/4.3-V2-F1-20261215T080453Z/`.
+- 4.3-V2: zip malisx2 ValkyrieVK tidak bermula dalam Valhall Native (tiada log selepas 15:41); zip asal boleh. Zip kita lulus semakan `DriverZip`; .so sama. Punca belum diketahui — perlu mesej pada skrin.
+
 ## Langkah Seterusnya
-1. 4.3-F1: Peanuts Native + `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-faux123-universal-v2.0.0` pada FC 27 (lancar + main).
+1. 4.3-F1 SIAP (lulus).
 2. 4.3-F2: Valhall Native + zip yang sama.
 3. 4.3-V2: Valhall Native + `…-ALT-malisx2-v0.7.1`.
 4. Jika F1/F2 lulus: cadang tukar driver lalai Zenithblue → faux123 (keputusan pengguna).

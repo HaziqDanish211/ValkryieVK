@@ -378,3 +378,36 @@ G310–G720.
 
 Open question for 4.3-V2: does malisx2 draw and play in Valhall Native,
 where the AHB alias replaces placed memory?
+
+### 4.3-F1 — Peanuts Native 0.1.11 + ValkyrieVK faux123 package, FC 27
+
+Evidence: `logs/phase4/4.3-V2-F1-20261215T080453Z/`, log `dev.nxnative.android.peanuts/logs/0100C49025D3E000-20261215-160213.log` (842 lines).
+
+| Item | Value |
+|---|---|
+| Package | `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-faux123-universal-v2.0.0` (SHA-256 `51e3cb49…7d465`, checked on device before import) |
+| Driver (as logged) | `panvk (panvk_faux123 v2.0.0 (Mesa 26.3.0-devel (git-30dedff8e1)))`, ID 20, Vulkan 1.3.363 |
+| Readiness | PASS (custom driver named in the per-game report) |
+| Startup | guest placed memory **passed**; timelines check **passed** (the step where Zenithblue hangs); prewarm 556/556 in 56.1 s |
+| Session | last frame 518 at 80.3 s; "stopped by the user"; **no crash**; 15 `[RED]` lines, 12 of them host stubs ("not yet on Android") |
+| Frame rate | 5-s windows 31.8–34.3 fps, GPU busy p50 18–19 ms |
+| User observation | launches and plays; a graphics glitch on screen that does not appear in screenshots (the user has no second phone to film it) |
+
+Result: **pass — first ValkyrieVK driver package that launches and plays FC 27
+on SM-A076B.** Visual glitch recorded as user-reported; deferred per the
+driver-first priority. A glitch that is visible on the panel but absent from
+screenshots points at presentation (swapchain/compositor timing) rather than
+at the rendered image; this is a lead for 4.6, not a finding.
+
+### 4.3-V2 — Valhall Native + ValkyrieVK malisx2 package: did not start
+
+User report: the ValkyrieVK malisx2 zip does not work in Valhall Native while
+the original malisx2 release zip launches. No Valhall Native log exists after
+15:41, so the failure happened before a game started (import or start
+dialog). The ValkyrieVK zip passes every check in Valhall Native's
+`DriverZip.unpack` (flat entries, `meta.json` present, `libraryName`
+`libvulkan_malisx2.so` present) and matches no `KnownDrivers` row, and its
+library is byte-identical to the original. The differences are only
+`meta.json` fields (`name`, `driverVersion`, `packageVersion`, `description`)
+and three extra files (`LICENSE-Mesa.rst`, `LICENSE-malisx2.txt`,
+`PROVENANCE.json`). Cause not found yet; needs the on-screen message.
