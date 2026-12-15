@@ -100,6 +100,9 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - 4.3-V2 **LULUS**: Valhall Native + `…-ALT-malisx2-0.7.0-valhall-fix-v4` → lancar & main FC 27, 15 min, frame 4693, tiada crash, 20.9 fps purata. Prewarm pertama 676 s (~11 min). Bukti `logs/phase4/4.3-V2-valhall-valhallfix-20261215T083052Z/`.
 - README.md: amaran keserasian per-app ditambah (permintaan pengguna) + status projek dikemas kini (lalai faux123, ujian satu telefon).
 
+- Laporan pengguna: glitch faux123 dalam Peanuts Native, MaliPeanutGPT, Valhall Native. Log: Peanuts (F1) & Valhall (12 Dis) ada; MaliPeanutGPT tiada log sejak 11 Dis. Petunjuk 4.6: glitch juga dengan driver sistem ARM (V1) → kemungkinan host/profil game, bukan faux123. Perlu tahu: ada glitch sama dengan malisx2 di Valhall?
+- Keputusan pengguna diperlukan: host/repo sasaran utama (cadangan Claude: Valhall Native).
+
 ## Langkah Seterusnya
 1. 4.3-F1 SIAP (lulus).
 2. 4.3-F2: Valhall Native + zip yang sama.

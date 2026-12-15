@@ -540,3 +540,22 @@ agrees with the logs for malisx2 (no AHB alias in Peanuts Native) but not
 for Zenithblue/Noysz, which fail the same way in Valhall Native.
 
 `README.md` now carries a per-app compatibility warning (2026-12-15).
+
+### User report: faux123 glitch in three hosts (2026-12-15)
+
+The user reports the faux123 driver shows the graphics glitch in Peanuts
+Native, MaliPeanutGPT and Valhall Native. Logged evidence (`logs/phase4/4.3-faux123-3hosts-20261215T083329Z/`):
+
+| Host | faux123 run logged | Note |
+|---|---|---|
+| Peanuts Native 0.1.11 | yes — 4.3-F1 (`20261215-160213`, ValkyrieVK package) | glitch user-reported |
+| Valhall Native | yes — pre-4.1 `20261212-160051` (original faux123 v2.0.0, frame 386, kept in `logs/phase4/4.2-post-install-*/`); rotated off the phone since | glitch user-reported |
+| MaliPeanutGPT CP2 | **no** — no game log or report since 2026-12-11 on the phone | user report only |
+
+Triage lead (4.6): the user also saw a player-model glitch in Valhall
+Native with the **system ARM driver** (4.3-V1). A glitch seen with two
+unrelated drivers (ARM r56p0 and faux123 PanVK) in hosts that share the
+Peanuts NVN→Vulkan code points first at the host/game profile (for example
+the dual-source blend lines logged in both runs), not at faux123. The
+deciding check: whether the same glitch appears with malisx2 in Valhall
+Native (4.3-V2).
