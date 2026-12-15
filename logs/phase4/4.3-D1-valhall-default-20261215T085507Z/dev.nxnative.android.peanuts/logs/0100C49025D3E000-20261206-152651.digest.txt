@@ -1,0 +1,37 @@
+== log digest: 0100C49025D3E000-20261206-152651.log (1206 lines, 0.3 MB)
+-- error
+  crash-driver: The GPU driver crashed.
+  do: Pick another GPU driver in ⋯ › Game settings › GPU driver.
+  tech: crash-driver: SIGSEGV, read of 0x74769f9000 (accerr), pc libc.so+0x70a94, lr libvulkan_panfrost.so+0xb05164
+  fact: crash sig=11 fault=accerr access=read pc=system:libc.so lr=driver:libvulkan_panfrost.so addr=stack ready=pass
+-- Settings changed from the defaults (5)
+  DM_LSFG_MIN_FPS=60 (Advanced, game)
+  DM_MII_DB=<path> (Extra environment)
+  DM_SHARED_FONT=<path> (Extra environment)
+  DM_SHARED_FONT_EXT=<path> (Extra environment)
+  DM_MII_MODEL=<path> (Extra environment)
+-- verdict
+  crashed: The game ran into an error and crashed.
+  likely cause [crash-segv, L901]: The game crashed reading or writing memory it should not (SIGSEGV). (docs/agents/05-debugging.md#reading-a-crash-report)
+-- crash
+  L891: [dm] [vk] sparse texture serial 2325 256x256 format 0x44: its mappings or pages changed, re-uploaded
+  L892: [dm] [vk] sparse texture serial 2324 256x256 format 0x48: its mappings or pages changed, re-uploaded
+  L899: [dm] [vk] sparse texture serial 2352 512x512 format 0x42: its mappings or pages changed, re-uploaded
+  L901: [dm] CRASH sig=11 addr=0x74769f9000 pc=0x789f6aaa94 (libc.so+0x70a94) lr=0x752f782164 (libvulkan_panfrost.so+0xb05164) sp=0x74769f3df0
+  guest: not a guest thread; main build <hex>
+  bt: 0x753d1e8328 (libnxhost.so+0x3bf328) 0x789f6cc288 (libc.so+0x92288) 0x789f6bc018 (libc.so+0x82018) 0
+-- [RED] / error lines (24 in 8 groups)
+  ×1 L320: [dm] [RED] vk: GPU time: the queue has no timestamps
+  ×1 L440: [dm] [RED] vk: texture copy 0x36 → 0x34 needs a draw (integer, compressed, multisampled, stencil, or into a format that is no blit destination, VkFormat 126)
+  ×5 L686–L825: [dm] [RED] vk: NVN format 0x4b has no Vulkan format on this device (VkFormat 141)
+  ×8 L749–L757: [dm] [RED] vk: shader 659f921de92f984e binding 261: texture ID 2753 has no view of shape 0x1: it reads as unbound (serial 2114 target 1 format 0x50 4x8x1 levels 1 flags 0; view target 1 layers 0+0 fo…
+  ×1 L885: [dm] [RED] vk: indirect draws: outside vertex shaders, the driver segment's base instance (c0 + 0x644) reads the record's, not the GPU's
+  ×1 L901: [dm] CRASH sig=11 addr=0x74769f9000 pc=0x789f6aaa94 (libc.so+0x70a94) lr=0x752f782164 (libvulkan_panfrost.so+0xb05164) sp=0x74769f3df0
+  ×6 L1187–L1206: [dm] [RED] vk: command encoder: the replay thread has waited 1.0 s for the encoder (tail 204189448, want 204317104, head 204317104, encoder awake, in record 12)
+  ×1 L1203: [dm] [RED] audio #0: the device has not called back for 3046 ms while playing: the silent sink stands in, retrying the AudioUnit
+  expected stubs ("not yet on Android/Vulkan"): 14 lines in 14 groups
+-- rules
+  [heat-throttle] perf ×1 L78: The phone was hot and slowed its CPU or GPU down; frame rate drops follow.
+  [dlc-none] info ×1 L204: The game sees no DLC; if you own some, check the dump's dlc folder. (docs/reference/packing.md#dlc-links-in-shared-storage-android)
+  [crash-segv] crash ×1 L901: The game crashed reading or writing memory it should not (SIGSEGV). (docs/agents/05-debugging.md#reading-a-crash-report)
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)

@@ -1,0 +1,11 @@
+Peanuts session report
+Game: EA SPORTS FC 27 (0100C49025D3E000, 1.8d.f570)
+App: Peanuts Native 2.0.0
+Device: samsung SM-A076B, Android 17
+GPU driver: System
+Played: 15m
+Frame rate: 18.9 fps on average, 1% low 10 fps
+Stutters: 430
+Power: 3.4 W on average, 0.9 Wh used
+Settings: 60 fps cap, Balanced, save guard
+Written: 2026-12-12 12:26

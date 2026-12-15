@@ -582,3 +582,20 @@ Disk cleanup (workspace 98% full): removed the NDK archive (already
 extracted), the local copy of the 4.3-V1 video (original still on the phone
 at `DCIM/SRecorder/Recording at December15-033348pm..mp4`, same size) and the
 downloaded APKs. Record: `logs/phase4/deleted-local-copies.txt`.
+
+### 4.3-D1 — Valhall Native 2.1.0 + default package (MaliSX2 Valhall Fix v4), FC 27
+
+Evidence: `logs/phase4/4.3-D1-valhall-default-20261215T085507Z/`, log `dev.nxnative.android.mali/logs/0100C49025D3E000-20261215-164100.log` (2635 lines), app report `reports/latest.txt`.
+
+| Item | Value |
+|---|---|
+| Package | `ValkyrieVK-MaliG57-Switch-Peanuts` (default, SHA `5cb25c6a…`) |
+| Driver (as logged) | `Mali-G57 (v1.r44p1-malisx2.0.7.0.s29156aed4552)` |
+| Memory | AHB guest memory alias on; draws not turned off |
+| Shaders | new driver name → new cache: prewarm 731/731 in 559.6 s; cache written (11.6 MB) |
+| Session | last frame 4659 at 829.3 s; stopped by the user; **no crash**; 20 `[RED]` (same kinds as 4.3-V2) |
+| App report | played 13 min; 18.1 fps average, 1% low 10 fps; 299 stutters; 3.4 W |
+| User observation | launches |
+
+Result: **pass** — the default ValkyrieVK package launches and plays FC 27 in
+the primary target app. The second-start cache check moves to 4.4.
