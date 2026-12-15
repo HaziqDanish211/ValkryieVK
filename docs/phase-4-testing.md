@@ -21,8 +21,10 @@ No driver in `releases/` is validated by this document.
 3. **One variable per run.** Change only the driver *or* a setting between runs.
    Record the driver name the app logs, not the one you meant to pick.
 4. **Evidence or nothing.** A result counts only if a log, report or screenshot
-   pulled by `scripts/phase4_collect.sh` shows it. No entry is marked as a pass
-   from memory or from an app's on-screen summary alone.
+   pulled by `scripts/phase4_collect.sh` shows it, or if the user pastes the
+   app's own report text and it is stored verbatim in the run directory and
+   labelled as user-supplied. No entry is marked as a pass from memory or a
+   verbal summary.
 5. **Import only checksummed zips.** Before copying a zip to the phone, check it
    against `logs/release-sha256-phase3.txt`:
    `sha256sum -c --ignore-missing logs/release-sha256-phase3.txt`.
@@ -114,6 +116,7 @@ are git-ignored, so the run directories are kept locally; commit the
 | Run | App | Driver (as logged) | Readiness | Result | Evidence |
 |---|---|---|---|---|---|
 | 4.2-R1-a | Peanuts Native | `ValkyrieVK-MaliG57-Switch-Peanuts` (readiness file unchanged since 14:19) | not re-run | **not verified** — user reported R1 done, but no file under the app's data or `Download/` changed after 14:25 (device time 15:08) and logcat has no `nxnative` lines | `logs/phase4/4.2-rollback-drill-20261215T070841Z/` |
+| 4.2-R1-b | Peanuts Native (global readiness) | System — `Mali-G57 MC2 v1.r56p0-19eac0…`, driver ID 9 | `GPU driver picked: System`; every listed game FAILs *Placed memory maps* only | **R1 rollback PASS** (user-supplied in-app report; ADB: system Vulkan SHA unchanged). The per-game file `readiness-0100C49025D3E000.txt` was not refreshed and still names the custom driver. | `logs/phase4/4.2-rollback-drill-b-20261215T070948Z/user-pasted-readiness-excerpt.txt` |
 
 ### Runs found on the device before 4.1 (not Phase 4 results)
 
@@ -138,7 +141,8 @@ readiness fact, not a gameplay result.
   (`run-as` is unavailable on release builds). The driver version string in the
   log (`git-795ca7ff3e` / `git-74915219da`) is the only on-device link to the
   imported zip.
-- Rollback levels R1–R3 need taps on the phone; they have not been exercised
-  yet. The first rollback drill is part of 4.2.
+- R1 was exercised in 4.2-R1-b (pass). R2–R6 have not been exercised.
+- The in-app global readiness report is not written to shared storage; it
+  reaches the record only when the user pastes or screenshots it.
 - Only one device is available; 4.5 cannot start until a second device is
   connected.

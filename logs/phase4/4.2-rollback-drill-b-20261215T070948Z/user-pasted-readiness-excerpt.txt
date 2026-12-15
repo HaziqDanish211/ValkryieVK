@@ -1,0 +1,38 @@
+# Source: Peanuts Native in-app readiness report, pasted by the user into the
+# Claude session on 2026-12-15 (~15:09 device time). Not written to shared
+# storage, so not pulled over ADB. Verbatim excerpt; the paste itself was
+# truncated by the user's clipboard after the 16th game section.
+nxnative readiness report: peanuts-native-0.1.11
+Signer: 91e91c79fa67c0e0 (SHA-256 of the signing certificate, first 16 hex digits)
+Phone: samsung SM-A076B (Mediatek MT6835), Android 17 (SDK 37), arm64-v8a
+[PASS] Phone: samsung SM-A076B, Android 17, 64-bit ARM
+[INFO] Memory: 7.3 GiB as Android reports it (less than the label), 3.2 GiB free now.
+[PASS] All files access: Granted.
+[PASS] Free storage: 105.0 GB free.
+[PASS] Battery: No restriction.
+[WARNING] Last game exit: The last game ended (a signal), 49 minutes ago. Settings › Share log sends its log.
+[PASS] Memory kills: None in the last 7 days.
+[INFO] Diagnostic switches: None in env.txt.
+[INFO] GPU and driver: Mali-G57 MC2, Vulkan 1.4.343; driver Mali-G57 MC2 (v1.r56p0-19eac0.0995095d97c86405bd65beb5f50ec96a), driver ID 9, version 0xe000000, the system's driver
+[INFO] GPU driver picked: System (Settings › GPU driver).
+-- Settings changed from the defaults (every game): none --
+-- game 01007EF00011E000 --
+[PASS] Android 13 or newer: Present (Android SDK 37, needs 33).
+[PASS] Vulkan 1.3 loader: Present (vk.instance: 1.4.0, needs 1.3).
+[PASS] Vulkan 1.3 GPU driver: Present (vk.api: 1.4.343, needs 1.3).
+[PASS] A graphics and compute queue: Present (queue.graphicsCompute: 1, needs 1).
+[PASS] Timeline semaphores: Present (feature.timelineSemaphore: 1, needs 1).
+[PASS] Dynamic rendering: Present (feature.dynamicRendering: 1, needs 1).
+[PASS] Swapchain: Present (ext.VK_KHR_swapchain: 1, needs 1).
+[PASS] Memory map 2: Present (ext.VK_KHR_map_memory2: 1, needs 1).
+[FAIL] Placed memory maps: This device lacks it; this game needs it. The game's GPU memory is mapped at the game's own addresses; without them nothing is drawn. (ext.VK_EXT_map_memory_placed: not reported, needs 1)
+[PASS] Texture tables (update after bind): Present (feature.descriptorBindingSampledImageUpdateAfterBind: 1, needs 1).
+[PASS] Texture tables (partially bound): Present (feature.descriptorBindingPartiallyBound: 1, needs 1).
+[PASS] Texture tables (runtime arrays): Present (feature.runtimeDescriptorArray: 1, needs 1).
+# The 15 further game sections in the paste (0100000000010000, 0100000011D90000,
+# 010015100B514000, 0100152000022000, 010018E011D92000, 01001B300B9BE000,
+# 01001F5010DFA000, 010028600EBDA000, 01002DA013484000, 01003E601E324000,
+# 0100453019AA8000, 01004D300C5AE000, 010051F0207B2000, 01005270232F2000,
+# 010055D009F78000, 01005CA01580E000) are identical to the one above:
+# 11 PASS, 1 FAIL (Placed memory maps). 0100C49025D3E000 was not in the
+# visible part of the paste.

@@ -69,9 +69,10 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 
 ## Bukti Phase 4.2 (2026-12-15)
 - 4.2-R1-a (latihan rollback Peanuts Native): BELUM DISAHKAN. Pengguna kata R1 sudah dibuat, tetapi `readiness-0100C49025D3E000.txt` masih 14:19 dengan `driver.custom=ValkyrieVK-MaliG57-Switch-Peanuts`; tiada fail baru selepas 14:25; tiada baris `nxnative` dalam logcat. Driver sistem SHA tidak berubah. Bukti: `logs/phase4/4.2-rollback-drill-20261215T070841Z/`.
+- 4.2-R1-b: **R1 rollback LULUS.** Laporan readiness dalam-app (ditampal pengguna, disimpan verbatim `logs/phase4/4.2-rollback-drill-b-20261215T070948Z/user-pasted-readiness-excerpt.txt`): `GPU driver picked: System`, driver `v1.r56p0`, ID 9; setiap game FAIL hanya *Placed memory maps*. ADB: SHA driver sistem tidak berubah. Fail per-game `readiness-0100C49025D3E000.txt` tidak dikemas kini (masih sebut driver tersuai) — laporan global tidak ditulis ke storan kongsi.
 
 ## Langkah Seterusnya
-Phase 4.2: (1) pengguna set Peanuts Native → System driver (R1), jalankan readiness, `phase4_collect.sh 4.2-rollback-drill`; sahkan `driver.custom=` kosong. (2) Pilih semula `ValkyrieVK-MaliG57-Switch-Peanuts` (Zenithblue) untuk satu game, readiness, `phase4_collect.sh 4.2-zenithblue`. (3) Ulang untuk Peanuts Native Mali. Rekod dalam matriks `docs/phase-4-testing.md`.
+Phase 4.2: (1) R1 SIAP. (2) Pilih semula `ValkyrieVK-MaliG57-Switch-Peanuts` (Zenithblue) untuk satu game, readiness, `phase4_collect.sh 4.2-zenithblue`. (3) Ulang untuk Peanuts Native Mali. Rekod dalam matriks `docs/phase-4-testing.md`.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

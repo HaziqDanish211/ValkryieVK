@@ -1,0 +1,32 @@
+== log digest: 0100C49025D3E000-20261206-115655.log (725 lines, 0.1 MB)
+-- error
+  crash-driver: The GPU driver crashed.
+  do: Pick another GPU driver in ⋯ › Game settings › GPU driver.
+  tech: crash-driver: SIGSEGV, read of 0x74db7fc000 (accerr), pc libc.so+0x70a9c, lr libvulkan_panfrost.so+0xbf721c
+  fact: crash sig=11 fault=accerr access=read pc=system:libc.so lr=driver:libvulkan_panfrost.so addr=stack ready=pass
+-- Settings changed from the defaults (5)
+  DM_LSFG_MIN_FPS=60 (Advanced, game)
+  DM_MII_DB=<path> (Extra environment)
+  DM_SHARED_FONT=<path> (Extra environment)
+  DM_SHARED_FONT_EXT=<path> (Extra environment)
+  DM_MII_MODEL=<path> (Extra environment)
+-- verdict
+  crashed: The game ran into an error and crashed.
+  likely cause [crash-segv, L425]: The game crashed reading or writing memory it should not (SIGSEGV). (docs/agents/05-debugging.md#reading-a-crash-report)
+-- crash
+  L419: [dm] [RED] vk: texture copy 0x36 → 0x34 needs a draw (integer, compressed, multisampled, stencil, or into a format that is no blit destination, VkFormat 126)
+  L421: [dm] UnmapMemory 0x416b115000 -> 0x4170013000 +0x14000 (contents copied back)
+  L423: [dm] UnmapMemory 0x4169cff000 -> 0x4170461000 +0x14000 (contents copied back)
+  L425: [dm] CRASH sig=11 addr=0x74db7fc000 pc=0x789f6aaa9c (libc.so+0x70a9c) lr=0x75303f921c (libvulkan_panfrost.so+0xbf721c) sp=0x74db7f7390
+  guest: not a guest thread; main build <hex>
+  bt: 0x75305edc18 (libvulkan_panfrost.so+0xdebc18) 0x75305ebf8c (libvulkan_panfrost.so+0xde9f8c) 0x753d1d7328 (libnxhost.so+0x3bf328) 0x789f6cc288 (libc.so+0x92288)
+-- [RED] / error lines (7 in 3 groups)
+  ×1 L419: [dm] [RED] vk: texture copy 0x36 → 0x34 needs a draw (integer, compressed, multisampled, stencil, or into a format that is no blit destination, VkFormat 126)
+  ×1 L425: [dm] CRASH sig=11 addr=0x74db7fc000 pc=0x789f6aaa9c (libc.so+0x70a9c) lr=0x75303f921c (libvulkan_panfrost.so+0xbf721c) sp=0x74db7f7390
+  ×5 L707–L725: [dm] [RED] vk: command encoder: the replay thread has waited 1.0 s for the encoder (tail 2103208, want 2141712, head 2141712, encoder awake, in record 3)
+  expected stubs ("not yet on Android/Vulkan"): 10 lines in 10 groups
+-- rules
+  [heat-throttle] perf ×1 L78: The phone was hot and slowed its CPU or GPU down; frame rate drops follow.
+  [dlc-none] info ×1 L192: The game sees no DLC; if you own some, check the dump's dlc folder. (docs/reference/packing.md#dlc-links-in-shared-storage-android)
+  [crash-segv] crash ×1 L425: The game crashed reading or writing memory it should not (SIGSEGV). (docs/agents/05-debugging.md#reading-a-crash-report)
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)

@@ -1,0 +1,3 @@
+List of devices attached
+100.104.68.4:34903     device product:a07xxx model:SM_A076B device:a07x transport_id:1
+
