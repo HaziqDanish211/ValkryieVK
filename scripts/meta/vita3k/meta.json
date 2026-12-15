@@ -1,0 +1,9 @@
+{
+  "name": "ValkyrieVK Mali-G57 Vita3K",
+  "description": "Vita3K and Vita3K-Plus profile",
+  "package": "ValkyrieVK-MaliG57-Vita3K",
+  "driver": "libvulkan_panfrost.so",
+  "profiles": ["vita3k", "vita3k-plus"],
+  "architecture": "arm64-v8a",
+  "mesa": "26.x"
+}

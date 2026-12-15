@@ -1,0 +1,9 @@
+{
+  "name": "ValkyrieVK Mali-G57 Winlator",
+  "description": "Winlator and WinlatorMali profile",
+  "package": "ValkyrieVK-MaliG57-Winlator",
+  "driver": "libvulkan_panfrost.so",
+  "profiles": ["winlator", "winlator-mali"],
+  "architecture": "arm64-v8a",
+  "mesa": "26.x"
+}

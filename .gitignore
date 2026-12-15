@@ -1,3 +1,8 @@
 .tools/
 mesa/builds/valkyrie-host/
 mesa/builds/valkyrie-android-api35/
+*.log
+*.png
+logcat*.txt
+dmesg*.txt
+releases/*.zip

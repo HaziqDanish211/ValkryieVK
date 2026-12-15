@@ -1,0 +1,9 @@
+{
+  "name": "ValkyrieVK Mali-G57 Switch/Peanuts",
+  "description": "Nintendo Switch Emulator, Peanuts Native, Valhall Native and Peanuts Native Mali profile",
+  "package": "ValkyrieVK-MaliG57-Switch-Peanuts",
+  "driver": "libvulkan_panfrost.so",
+  "profiles": ["switch-emulator", "peanuts-native", "peanuts-native-mali", "valhall-native"],
+  "architecture": "arm64-v8a",
+  "mesa": "26.x"
+}
