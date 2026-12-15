@@ -51,8 +51,8 @@ def tool(name, *args):
     return subprocess.run([str(exe), *args], check=True, capture_output=True, text=True).stdout
 
 
-def check_driver(staging):
-    so = staging / "libvulkan_panfrost.so"
+def check_driver(staging, library):
+    so = staging / library
     if "AArch64" not in tool("llvm-readelf", "-h", str(so)):
         die("driver is not AArch64")
     exports = tool("llvm-nm", "-D", "--defined-only", str(so)).split()
@@ -131,7 +131,8 @@ def main():
             src = json.loads(rec.read_text())
             stage_third_party(src, base)
 
-        needed, has_kbase = check_driver(base)
+        library = src.get("library", "libvulkan_panfrost.so")
+        needed, has_kbase = check_driver(base, library)
         if not has_kbase and not (args.local_build and args.allow_no_kbase):
             die("driver has no Mali kbase backend; it cannot find a Mali-G57 on Android")
 
@@ -143,7 +144,7 @@ def main():
         else:
             suffix = "-ALT-" + src["id"]
 
-        driver_sha = sha256(base / "libvulkan_panfrost.so")
+        driver_sha = sha256(base / library)
         for prof_path in profiles:
             prof = json.loads(prof_path.read_text())
             name = prof["package"] + suffix
@@ -157,10 +158,10 @@ def main():
                                f"{prof['displayName']}. LOADER TEST ONLY: no Mali kbase backend.",
                 "author": "ValkyrieVK (packaging); driver by its upstream authors",
                 "packageVersion": "0.1.0",
-                "vendor": "Mesa",
+                "vendor": src.get("vendor", "Mesa"),
                 "driverVersion": src["driverVersion"],
                 "minApi": src["minApi"],
-                "libraryName": "libvulkan_panfrost.so",
+                "libraryName": library,
             }
             prov = {
                 "profile": prof["id"],

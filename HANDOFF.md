@@ -70,9 +70,12 @@ Rekod penuh: `docs/phase-3-integration.md`. Log: `logs/build-valkyrie-android-ap
 ## Bukti Phase 4.2 (2026-12-15)
 - 4.2-R1-a (latihan rollback Peanuts Native): BELUM DISAHKAN. Pengguna kata R1 sudah dibuat, tetapi `readiness-0100C49025D3E000.txt` masih 14:19 dengan `driver.custom=ValkyrieVK-MaliG57-Switch-Peanuts`; tiada fail baru selepas 14:25; tiada baris `nxnative` dalam logcat. Driver sistem SHA tidak berubah. Bukti: `logs/phase4/4.2-rollback-drill-20261215T070841Z/`.
 - 4.2-R1-b: **R1 rollback LULUS.** Laporan readiness dalam-app (ditampal pengguna, disimpan verbatim `logs/phase4/4.2-rollback-drill-b-20261215T070948Z/user-pasted-readiness-excerpt.txt`): `GPU driver picked: System`, driver `v1.r56p0`, ID 9; setiap game FAIL hanya *Placed memory maps*. ADB: SHA driver sistem tidak berubah. Fail per-game `readiness-0100C49025D3E000.txt` tidak dikemas kini (masih sebut driver tersuai) — laporan global tidak ditulis ke storan kongsi.
+- 4.2-Z1 (Peanuts Native, FC 27, Zenithblue `795ca7ff3e`): **GAGAL — tersangkut loading.** Log `…20261215-151123.log` berhenti selepas `guest placed memory: passed`; pipeline cache/prewarm tidak bermula; tiada crash; proses masih hidup. Sama seperti larian `141932` (2/2). Noysz ALT pergi lebih jauh (placed memory GAGAL, ada frame, kemudian SIGSEGV). Bukti: `logs/phase4/4.2-zenithblue-fc27-20261215T071354Z/`.
+- Pembetulan: larian `122310` ialah Noysz, bukan Zenithblue.
+- Driver baharu (permintaan pengguna): `profiles/drivers/malisx2-v0.7.1.json` (bmdhacks/malisx2 v0.7.1, `libvulkan_malisx2.so`, kbase bersih, bukan PanVK). `package_drivers.py` kini sokong medan `library`/`vendor`. Zip `releases/*-ALT-malisx2-v0.7.1.zip`, hash `logs/release-sha256-phase4.txt`. Zip Peanuts sudah di-push ke `/sdcard/Download/` (SHA disahkan di peranti). Pembetulan malisx2 TIDAK di-port ke Zenithblue/Noysz (binari pihak ketiga + polisi Panfrost).
 
 ## Langkah Seterusnya
-Phase 4.2: (1) R1 SIAP. (2) Pilih semula `ValkyrieVK-MaliG57-Switch-Peanuts` (Zenithblue) untuk satu game, readiness, `phase4_collect.sh 4.2-zenithblue`. (3) Ulang untuk Peanuts Native Mali. Rekod dalam matriks `docs/phase-4-testing.md`.
+Phase 4.2: (1) R1 SIAP. (1b) Z1 Zenithblue GAGAL (hang). (1c) Uji `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-v0.7.1` pada FC 27: readiness + lancar, `phase4_collect.sh 4.2-malisx2-fc27`. (2) Pilih semula `ValkyrieVK-MaliG57-Switch-Peanuts` (Zenithblue) untuk satu game, readiness, `phase4_collect.sh 4.2-zenithblue`. (3) Ulang untuk Peanuts Native Mali. Rekod dalam matriks `docs/phase-4-testing.md`.
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

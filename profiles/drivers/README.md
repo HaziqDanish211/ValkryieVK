@@ -8,6 +8,7 @@ driver binary, unchanged. ValkyrieVK verifies, credits, packages and tests it.
 |---|---|---|
 | `zenithblue-v26.3.1.json` | default | minApi 29, no libdrm/libc++ dependency, published source pin and license notice |
 | `noysz-fourfectvk-test9.json` | alternative | G57/G99-specific test build; bundles its own libraries |
+| `malisx2-v0.7.1.json` | alternative | Independent clean-room kbase driver (bmdhacks/malisx2, MIT); `libvulkan_malisx2.so`, needs only libc/libm/libdl/liblog |
 
 Not used: FristOneRR v1.2.0-beta (`minApi` 36, needs `libdrm.so`,
 `libzstd.so.1` and `libc++_shared.so`, none of them bundled), and

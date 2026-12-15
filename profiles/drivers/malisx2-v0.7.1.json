@@ -1,0 +1,23 @@
+{
+  "id": "malisx2-v0.7.1",
+  "role": "alternative",
+  "displayName": "malisx2 0.7.1 (bmdhacks/malisx2, clean-room kbase Vulkan driver)",
+  "upstream": "https://github.com/bmdhacks/malisx2/releases/tag/v0.7.1",
+  "sourceCommit": "11f03ca291aa19fe2c26e88abe80a50e3ba20859",
+  "mesaBase": "Mesa sources from bmdhacks/armsx2-turnip branch malisx2 (commit pinned in malisx2 meson.build); shared Vulkan runtime and kraid compiler only",
+  "archive": "mesa/releases/bmdhacks/malisx2/v0.7.1/malisx2-0.7.1-11f03ca291.zip",
+  "archiveSha256": "0bbaebb4cad149abd194b0d285d9f9c5f938294a08121544124bda1ef172162f",
+  "library": "libvulkan_malisx2.so",
+  "vendor": "malisx2",
+  "files": {
+    "libvulkan_malisx2.so": "005dc1ea09c1699afcf742049bfcb394f7b1973b08015d190fb33ed6fe377e99"
+  },
+  "minApi": 29,
+  "driverVersion": "44.1.0 (malisx2 0.7.1+11f03ca291)",
+  "licenseFiles": {
+    "LICENSE-malisx2.txt": "mesa/references/bmdhacks/malisx2/LICENSE",
+    "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
+  },
+  "upstreamEvidence": "Maintainer runs Vulkan CTS on G52, G57 and G615 and lists Eden and Vita3K-Plus as supported loaders; G57 tried on Anbernic RG 476H. Not verified by ValkyrieVK.",
+  "reason": "Independent kbase driver (not PanVK), so it does not share Zenithblue's or Noysz's failure modes. NEEDED only libc/libm/libdl/liblog. Exports HMI and vk_icd*."
+}

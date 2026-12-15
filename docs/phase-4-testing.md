@@ -1,7 +1,7 @@
 # Phase 4 — Device testing record
 
 **Record date:** 2026-12-15
-**Status:** 4.1 complete (procedure and baseline). 4.2–4.7 not started.
+**Status:** 4.1 complete (procedure and baseline). 4.2 in progress. 4.3–4.7 not started.
 No driver in `releases/` is validated by this document.
 
 ---
@@ -117,6 +117,7 @@ are git-ignored, so the run directories are kept locally; commit the
 |---|---|---|---|---|---|
 | 4.2-R1-a | Peanuts Native | `ValkyrieVK-MaliG57-Switch-Peanuts` (readiness file unchanged since 14:19) | not re-run | **not verified** — user reported R1 done, but no file under the app's data or `Download/` changed after 14:25 (device time 15:08) and logcat has no `nxnative` lines | `logs/phase4/4.2-rollback-drill-20261215T070841Z/` |
 | 4.2-R1-b | Peanuts Native (global readiness) | System — `Mali-G57 MC2 v1.r56p0-19eac0…`, driver ID 9 | `GPU driver picked: System`; every listed game FAILs *Placed memory maps* only | **R1 rollback PASS** (user-supplied in-app report; ADB: system Vulkan SHA unchanged). The per-game file `readiness-0100C49025D3E000.txt` was not refreshed and still names the custom driver. | `logs/phase4/4.2-rollback-drill-b-20261215T070948Z/user-pasted-readiness-excerpt.txt` |
+| 4.2-Z1 | Peanuts Native, EA SPORTS FC 27 `0100C49025D3E000` | `ValkyrieVK-MaliG57-Switch-Peanuts` — panvk `795ca7ff3e` p0175 (Zenithblue) | PASS (`memory.placedUsable=1`) | **FAIL — hang at loading.** Log `…-20261215-151123.log` (124 lines) stops after `guest placed memory: passed` and the Frostbite/thread-placement lines; the pipeline-cache and prewarm steps never start, so no `vk_pipelines-ValkyrieVK-MaliG57-Switch-Peanuts-*` cache file exists. No crash record. Process still alive (PID 9632, state S) at 15:13. Same stop point as the pre-4.1 run `141932` → 2/2. User reports Noysz ALT gets further on the same game. | `logs/phase4/4.2-zenithblue-fc27-20261215T071354Z/` |
 
 ### Runs found on the device before 4.1 (not Phase 4 results)
 
@@ -126,9 +127,14 @@ procedure; they are **not** counted as Phase 4 results.
 
 | Log | Driver (as logged) | Observed |
 |---|---|---|
-| `0100C49025D3E000-20261215-122310.log` | `ValkyrieVK-MaliG57-Switch-Peanuts` — panvk, Mesa 26.3.0-devel `795ca7ff3e` p0175 (matches Zenithblue profile) | readiness PASS |
-| `0100C49025D3E000-20261215-141829.log` | `…-ALT-noysz-fourfectvk-test9` — panvk `74915219da` | readiness PASS; SIGSEGV, `lr` in `libvulkan_panfrost.so+0xb41700` |
-| `0100C49025D3E000-20261215-141932.log` | `…-ALT-noysz-fourfectvk-test9` | short run, not analysed |
+| `selftest-20261215-122058.log` | `…-ALT-noysz-fourfectvk-test9` | graphics selftest, left by the user |
+| `0100C49025D3E000-20261215-122310.log` | `…-ALT-noysz-fourfectvk-test9` — panvk `74915219da` | guest placed memory **failed** (-5); prewarm ran; stopped by the user |
+| `0100C49025D3E000-20261215-141829.log` | `…-ALT-noysz-fourfectvk-test9` | guest placed memory failed; frames presented; SIGSEGV, `lr` in `libvulkan_panfrost.so+0xb41700` |
+| `0100C49025D3E000-20261215-141932.log` | `ValkyrieVK-MaliG57-Switch-Peanuts` — panvk `795ca7ff3e` p0175 (Zenithblue) | guest placed memory passed; no pipeline-cache line; stopped by the user |
+
+(Correction 2026-12-15: an earlier version of this table named `122310` as the
+Zenithblue run. The driver line in that log says Noysz; `141932` is the
+Zenithblue run.)
 
 The readiness report for the Zenithblue driver lists `VK_EXT_map_memory_placed`
 and `memoryMapPlaced=1`, which the system driver lacks (Peanuts Native Mali
@@ -146,3 +152,18 @@ readiness fact, not a gameplay result.
   reaches the record only when the user pastes or screenshots it.
 - Only one device is available; 4.5 cannot start until a second device is
   connected.
+
+---
+
+## Driver candidates added during Phase 4
+
+| Record | Added | Why |
+|---|---|---|
+| `profiles/drivers/malisx2-v0.7.1.json` | 2026-12-15 | Requested by the user after 4.2-Z1. Independent clean-room kbase driver (not PanVK), so it does not share the Zenithblue hang or the Noysz crash path. Built with `scripts/package_drivers.sh --driver-source malisx2-v0.7.1`; hashes in `logs/release-sha256-phase4.txt`. |
+
+malisx2's fixes are not ported into the Zenithblue or Noysz binaries:
+those are unmodified third-party PanVK builds, and changing PanVK code is
+outside what this project may generate (Panfrost policy, G1–G3). malisx2 is
+offered as a separate driver instead. The library contains the string
+`VK_EXT_map_memory_placed`, but whether it advertises that extension on
+this phone is only known once Peanuts' readiness check runs with it.
