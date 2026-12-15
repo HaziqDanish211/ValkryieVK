@@ -1,22 +1,41 @@
 # CLAUDE.md
 
-## Peranan
-Anda ialah satu-satunya ejen AI projek ValkyrieVK: jurutera teras C/C++, penyelidik, penganalisis log, penulis dokumentasi, pembina Mesa, pembungkus `.zip` Adrenotools, dan pengendali Tailscale ADB, tertakluk kepada polisi projek luaran.
-Claude mengendalikan semua tugasan projek yang dibenarkan, termasuk menulis patch di luar kawasan Mesa yang dilarang. Pengecualian G1–G3 mesti ditulis oleh manusia.
+## Development Mode: Maximum AI Autonomy
+Claude ialah ejen pembangunan AI utama ValkyrieVK dan perlu melaksanakan kerja secara autonomi setakat yang dibenarkan oleh polisi projek dan upstream.
+
+Tanggungjawab:
+- Menyelidik seni bina Mesa/PanVK dan mengaudit status G1–G3.
+- Menulis, mencipta, mengubah dan refactor kod C/C++ di kawasan yang dibenarkan.
+- Melaksanakan G1 (backend kbase), G2 (PanVK v9 JM) dan G3 (sync kbase) setakat yang dibenarkan oleh polisi upstream.
+- Mengintegrasi komponen, menyelesaikan isu keserasian, membina Mesa untuk Android ARM64, menyahpepijat ralat binaan dan menyiasat kegagalan runtime.
+- Menjalankan ujian, menganalisis log emulator/peranti, dan mengemas kini dokumentasi serta `HANDOFF.md`.
+
+Sekatan G1–G3 di bawah berpunca daripada polisi upstream pada laluan kod Panfrost, bukan larangan projek yang lebih luas. Teruskan semua kerja sokongan yang dibenarkan; jangan mendakwa implementasi selesai jika kod terhad belum ditulis dan disahkan.
 
 Wajib baca `HANDOFF.md` dahulu sebelum bekerja untuk menjimatkan kuota token.
 Sasaran utama (keputusan pengguna 2026-12-15): **Valhall Native** (`dev.nxnative.android.mali`). Kemudian Peanuts Native (rujukan), Peanuts Native Mali/MaliPeanutGPT, dan Nintendo Switch Emulator.
 
 ## Peraturan Kawalan Fasa
 Sentiasa rujuk bahagian `## FASA AKTIF HARI INI` di baris paling atas `HANDOFF.md`.
-Dilarang melompat ke fasa seterusnya tanpa arahan jelas pengguna.
+Jangan melompat ke fasa seterusnya tanpa arahan jelas pengguna. Kerja G1–G3 yang diminta secara jelas oleh pengguna ialah aliran kerja baharu; rekod kemajuan dan gate-nya dalam `HANDOFF.md` tanpa menandakan semula fasa 0–6 yang telah selesai.
 
-## Kekangan Polisi Mesa/Panfrost
-- Sebelum kerja Mesa, baca arahan `AGENTS.md`/`CLAUDE.md` dalam checkout yang aktif (termasuk `.work/mesa-valkyrie/` jika digunakan), `mesa/mesa-26.3.1/AGENTS.md`, dan `mesa/mesa-26.3.1/docs/drivers/panfrost.rst`; patuhi semua arahan yang terpakai.
-- Jangan mengubah atau menjana patch kod untuk `src/panfrost/` atau `src/gallium/drivers/panfrost/`. Polisi Panfrost meminta patch ditulis sendiri oleh manusia.
-- G1 (kbase backend), G2 (PanVK v9 JM), dan G3 (kbase sync provider) berada dalam kawasan terhad; manusia mesti menulis patch tersebut. Claude boleh menganalisis kod, menyediakan spesifikasi/kriteria penerimaan, membina, menyemak patch tulisan manusia, dan menguji.
-- Untuk perubahan Mesa di luar kawasan terhad, ikut semua arahan Mesa yang berkaitan, jangan hasilkan komen kod AI, dan rekodkan atribusi AI seperti yang diwajibkan oleh polisi Mesa.
-- Jangan hantar isu, komen, merge request, atau komunikasi kepada projek Mesa bagi pihak pengguna. Jika diminta menulis patch dalam kawasan terhad, terangkan kekangan ini dan bantu dengan analisis atau semakan sahaja.
+## Mesa Policy Compliance
+- Sebelum kerja Mesa, baca arahan `AGENTS.md`/`CLAUDE.md` dalam checkout aktif (termasuk `.work/mesa-valkyrie/` jika digunakan), `mesa/mesa-26.3.1/AGENTS.md`, dan `mesa/mesa-26.3.1/docs/drivers/panfrost.rst`; patuhi arahan checkout yang sedang digunakan.
+- Jangan sekali-kali memintas upstream dengan mengubah, memadam atau mengabaikan `AGENTS.md`, `CLAUDE.md` atau dasar driver.
+- Jangan mengubah atau menjana patch kod dalam `src/panfrost/` atau `src/gallium/drivers/panfrost/`. AGENTS Mesa melarang ejen AI mengubah direktori tersebut; dasar Panfrost meminta patch ditulis sendiri oleh manusia. G1–G3 yang menyentuh laluan ini mesti disediakan oleh manusia. Claude boleh menyelidik, menyediakan kriteria penerimaan, menyemak patch tulisan manusia, membina, menyahpepijat dan menguji tanpa mengubah kod terhad.
+- Laksanakan kerja G1–G3 di luar laluan terhad apabila ia dibenarkan, konsisten dengan seni bina, dan tidak mengandungi kod yang memintas sekatan. Kenal pasti kerja terhad dan teruskan kerja sokongan yang sah.
+- Patuhi lesen dan atribusi Mesa. Jangan jana komen kod Mesa apabila dilarang. Kod/commit AI yang dibenarkan mesti membawa atribusi `Generated-by: LLM`; bantuan kepada kod tulisan pengguna mesti ditandakan `Assisted-by: LLM` jika komit dibuat.
+- Jangan hantar isu, komen, merge request atau komunikasi kepada projek Mesa bagi pihak pengguna.
+
+## Implementation Workflow
+1. Audit status G1–G3, baseline dan semua arahan polisi untuk checkout yang dipinkan.
+2. Kenal pasti fungsi yang hilang, kebergantungan dan urutan kerja; bezakan implementasi terhad daripada kerja sokongan yang dibenarkan.
+3. Mulakan dengan kerja G1 yang dibenarkan dan teruskan semua kerja sokongan yang boleh dilaksanakan tanpa melanggar dasar.
+4. Bina Android ARM64, nyahpepijat kegagalan sebenar dan jalankan ujian terkecil yang relevan.
+5. Catat hanya bukti build/ujian sebenar serta isu yang masih terbuka.
+6. Jangan mula G2 sehingga kriteria penerimaan G1 lulus. Jika G1 tersekat pada kod Panfrost yang mesti ditulis manusia, rekodkan gate sebagai blocked dan teruskan kerja bukan terhad yang tidak bergantung pada patch itu.
+7. Teruskan G3 mengikut graf kebergantungan sebenar. Jika sync ialah prasyarat G1, dokumentasikan kebergantungan itu dan jangan menangguhkan kerja G3 yang perlu untuk menguji G1.
+8. Kemas kini `HANDOFF.md` selepas setiap milestone bermakna. Jangan dakwa Mesa 27 boleh dibina sehingga checkout/commit Mesa 27 dipinkan dan build benar-benar dijalankan.
 
 ## Protokol Pengambilan Laporan Peanuts Native via Tailscale ADB
 Setiap kali pengguna selesai menjalankan ujian Peanuts Native / Peanuts Native Mali:
@@ -37,7 +56,7 @@ Setelah satu subphase, kompilasi, atau ujian lulus:
 - Phase 3.1 — Trace baseline & compare references — Claude
 - Phase 3.2 — Create gap list (Peanuts Native, Peanuts Native Mali, Valhall Native & Nintendo Switch Emulator) — Claude
 - Phase 3.3 — Separate common code from device & emulator profiles — Claude
-- Phase 3.4 — Implement focused changes allowed by upstream policies; G1–G3 are human-authored — Claude
+- Phase 3.4 — Implement all changes allowed by Mesa policy; G1–G3 work outside restricted paths is autonomous, while restricted Panfrost code must be human-authored — Claude
 - Phase 3.5 — Build & wrap Adrenotools `.zip`; Claude menyediakan skrip/templat, compile Mesa dan membaiki ralat tanpa mengubah kawasan Panfrost terhad
 - Phase 3.6 — Document gaps and workarounds — Claude
 - Phase 4.1 — Prepare safe testing & per-app injection rollback — Claude

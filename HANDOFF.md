@@ -114,6 +114,13 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 2. Pilihan terbuka: `DM_FPS_TARGET=30` (belum diuji); uji Vita3K/Eden/Winlator; MaliPeanutGPT; peranti kedua; sesi >15 min; ujian semula selepas binaan deterministik.
 3. Pantau upstream (malisx2, valhall-native, Mesa 26.3.x) — lihat `docs/phase-6-release.md`.
 
+## Audit Permintaan G1–G3 (2026-12-15)
+- Audit dan pelan implementasi: [`docs/g1-g3-implementation-plan.md`](docs/g1-g3-implementation-plan.md). Status: penyelidikan/pelan sahaja; tiada kod G1–G3 dijana atau disepadukan.
+- Arahan Mesa dalam checkout aktif dan `docs/drivers/panfrost.rst` melarang ejen AI mengubah `src/panfrost`; permintaan untuk membuang sekatan dalaman tidak mengatasi polisi upstream. Patch G1–G3 perlu ditulis manusia; AI boleh membantu analisis, semakan, build dan ujian.
+- Checkout aktif `.work/mesa-valkyrie` kini pada `50922cf618e2747a4de0b0e40e9a7c03327a49fd` (26.3.1 + 0001), berbeza daripada hash lama yang dicatat di atas. Mesa 27 tiada dalam checkout atau build tempatan; target versi/commit perlu dipinkan sebelum build baharu.
+- G3 merangkumi dua API berbeza: `util_sync_provider` wajib untuk `pan_kmod_dev_init()`, dan `vk_sync_type` untuk semantik Vulkan. Rujukan CPU sync kbase sahaja tidak menyelesaikan keperluan provider kmod.
+- `CLAUDE.md` dikemas kini kepada mod autonomi maksimum untuk kerja yang dibenarkan, dengan larangan upstream Panfrost dikekalkan. Tiada kod G1–G3 atau build baharu dibuat dalam kemas kini arahan ini.
+
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude
 - Phase 3.2 — Create gap list — Claude
