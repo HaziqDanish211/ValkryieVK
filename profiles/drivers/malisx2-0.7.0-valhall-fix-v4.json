@@ -1,6 +1,6 @@
 {
   "id": "malisx2-0.7.0-valhall-fix-v4",
-  "role": "alternative",
+  "role": "default",
   "displayName": "MaliSX2 0.7.0 (Valhall Fix v4), as shipped with Valhall Native v2.1.0",
   "upstream": "https://github.com/NeeKinG-bot/valhall-native/releases/tag/v2.1.0",
   "sourceCommit": "65a6e6c6959aa2ad3aa2bbea59c636753eb85f91",

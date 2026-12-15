@@ -1,0 +1,6 @@
+b844456eebedfebab957972031e7b401678d2605feefe259bbe794b95aa26685  .work/apks/malipeanutgpt-cp2/MaliPeanutGPT-CommunityPreview-2.apk
+236bbd0852e2c2348bebab6a7f340d060c276245850941579b9dad41141e00b6  .work/apks/valhall-native-2.1.0/valhall-native-2.1.0.apk
+# 2026-12-15 deleted to free disk (98% full). Originals elsewhere:
+# video: phone /sdcard/DCIM/SRecorder/Recording at December15-033348pm..mp4 (643831366 bytes), local copy sha 945c1f5b...c9db
+# NDK zip: extracted in .tools/android-ndk-r30; re-download from developer.android.com
+# APKs above: GitHub releases of Valhall Native 2.1.0 and MaliPeanutGPT CP2

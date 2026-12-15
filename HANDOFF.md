@@ -4,7 +4,9 @@
 
 ## KEPUTUSAN HALA TUJU (2026-12-15, dipersetujui pengguna)
 ValkyrieVK = projek UJI & PAKEJ. Pakej membawa driver G57 pihak ketiga yang TIDAK diubah:
-- Lalai (sejak 2026-12-15): PanVK faux123 universal v2.0.0 (`profiles/drivers/faux123-universal-v2.0.0.json`), minApi 29. Sebab: Zenithblue hang pada semakan timeline di SM-A076B (2 host); faux123 lulus 4.3-F1. Hash pakej baharu: `logs/release-sha256-default-faux123.txt`.
+- **Sasaran utama: Valhall Native** (keputusan pengguna 2026-12-15). Peanuts Native = rujukan kedua.
+- Lalai (sejak 2026-12-15, kedua): MaliSX2 0.7.0 Valhall Fix v4 (`profiles/drivers/malisx2-0.7.0-valhall-fix-v4.json`). Sebab: satu-satunya pakej ValkyrieVK yang lancar & main FC 27 di Valhall Native (4.3-V2). Tiada imej di Peanuts Native upstream. Hash: `logs/release-sha256-default-valhallfix.txt`.
+- faux123 universal v2.0.0: **DIABAIKAN** (keputusan pengguna) — glitch grafik warna kelabu di 3 host; kekal sebagai `*-ALT-faux123-universal-v2.0.0.zip` untuk rujukan sahaja.
 - Alternatif: Zenithblue 26.3.1 build 122i (`*-ALT-zenithblue-v26.3.1.zip`, bekas lalai), malisx2 0.7.1, malisx2 0.7.0 valhall-fix-v4.
 - Alternatif: Noysz FourFectVK test9 (`profiles/drivers/noysz-fourfectvk-test9.json`), nama zip `*-ALT-noysz-fourfectvk-test9.zip`.
 - Ditolak: FristOneRR v1.2.0-beta (minApi 36, libdrm/libzstd/libc++ tidak dibundel), JimVulkan v1.3.0 (tiada v9).
@@ -101,14 +103,13 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 - README.md: amaran keserasian per-app ditambah (permintaan pengguna) + status projek dikemas kini (lalai faux123, ujian satu telefon).
 
 - Laporan pengguna: glitch faux123 dalam Peanuts Native, MaliPeanutGPT, Valhall Native. Log: Peanuts (F1) & Valhall (12 Dis) ada; MaliPeanutGPT tiada log sejak 11 Dis. Petunjuk 4.6: glitch juga dengan driver sistem ARM (V1) → kemungkinan host/profil game, bukan faux123. Perlu tahu: ada glitch sama dengan malisx2 di Valhall?
-- Keputusan pengguna diperlukan: host/repo sasaran utama (cadangan Claude: Valhall Native).
+- Keputusan pengguna 2026-12-15: sasaran utama Valhall Native; faux123 diabaikan (glitch = warna kelabu pada grafik, bukan model pemain); padam fail tidak penting (disk 98%). Dipadam: zip NDK (705 MB, sudah diekstrak), salinan video V1 (644 MB, asal masih di telefon), APK `.work/apks` (261 MB). Senarai: `logs/phase4/deleted-local-copies.txt`.
 
 ## Langkah Seterusnya
-1. 4.3-F1 SIAP (lulus).
-2. 4.3-F2: Valhall Native + zip yang sama.
-3. 4.3-V2 SIAP (valhall-fix-v4 lulus). Pilihan: V2b/V2c (malisx2 0.7.1 asal, ValkyrieVK 0.7.0) di Valhall.
-4. Driver lalai SUDAH ditukar ke faux123 (2026-12-15; pengguna serahkan keputusan). F2 akan mengesahkan dalam host kedua.
-5. Glitch visual (dual-source, MaliPeanutGPT CP2) ditangguh.
+1. 4.3-D1: Valhall Native + `ValkyrieVK-MaliG57-Switch-Peanuts.zip` lalai baharu (Valhall Fix v4; di telefon, SHA `5cb25c6a…`) — lancar & main FC 27. Larian kedua → semak cache shader (tiada prewarm 11 min).
+2. Kemudian tutup 4.3 dan masuk 4.4 (ulang kestabilan di Valhall Native).
+3. F2 (faux123 di Valhall) DIBATALKAN — faux123 diabaikan.
+4. Glitch visual ditangguh (4.6).
 
 ## Pembahagian Tugasan Phase 3–6
 - Phase 3.1 — Trace baseline & compare references — Claude

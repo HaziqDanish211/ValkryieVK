@@ -5,7 +5,7 @@ Anda ialah satu-satunya ejen AI projek ValkyrieVK: jurutera teras C/C++, penyeli
 Claude mengendalikan semua tugasan projek yang dibenarkan, termasuk menulis patch di luar kawasan Mesa yang dilarang. Pengecualian G1–G3 mesti ditulis oleh manusia.
 
 Wajib baca `HANDOFF.md` dahulu sebelum bekerja untuk menjimatkan kuota token.
-Utamakan Peanuts Native, Peanuts Native Mali, Valhall Native, dan Nintendo Switch Emulator.
+Sasaran utama (keputusan pengguna 2026-12-15): **Valhall Native** (`dev.nxnative.android.mali`). Kemudian Peanuts Native (rujukan), Peanuts Native Mali/MaliPeanutGPT, dan Nintendo Switch Emulator.
 
 ## Peraturan Kawalan Fasa
 Sentiasa rujuk bahagian `## FASA AKTIF HARI INI` di baris paling atas `HANDOFF.md`.

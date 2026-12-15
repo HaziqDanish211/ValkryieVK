@@ -559,3 +559,26 @@ Peanuts NVN→Vulkan code points first at the host/game profile (for example
 the dual-source blend lines logged in both runs), not at faux123. The
 deciding check: whether the same glitch appears with malisx2 in Valhall
 Native (4.3-V2).
+
+### Decision: Valhall Native is the primary target; faux123 not pursued (2026-12-15)
+
+User decisions:
+- **Valhall Native is the primary target app.** Peanuts Native stays as a
+  second reference host.
+- **faux123 is not pursued.** The user clarifies its glitch is not on player
+  models but in the graphics as a whole, "like grey colours", and is hard to
+  describe further. 4.3-F2 (faux123 in Valhall Native) is cancelled.
+
+Consequence: the default package is now MaliSX2 0.7.0 Valhall Fix v4
+(`profiles/drivers/malisx2-0.7.0-valhall-fix-v4.json`); its library is
+byte-identical to the `*-ALT-malisx2-0.7.0-valhall-fix-v4` package that passed
+4.3-V2. Hashes: `logs/release-sha256-default-valhallfix.txt`. The default
+Switch/Peanuts zip on the phone was replaced (SHA `5cb25c6a…`); importing it
+replaces any older `ValkyrieVK-MaliG57-Switch-Peanuts` driver in that app.
+The faux123 ALT zips were rebuilt (new zip hashes, same library); the copy
+on the phone used in 4.3-F1 is the earlier build.
+
+Disk cleanup (workspace 98% full): removed the NDK archive (already
+extracted), the local copy of the 4.3-V1 video (original still on the phone
+at `DCIM/SRecorder/Recording at December15-033348pm..mp4`, same size) and the
+downloaded APKs. Record: `logs/phase4/deleted-local-copies.txt`.

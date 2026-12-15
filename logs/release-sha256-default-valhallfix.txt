@@ -1,0 +1,9 @@
+# 2026-12-15 default = malisx2-0.7.0-valhall-fix-v4 (Valhall Native primary target); faux123 rebuilt as ALT
+5cb25c6a42a08dcb07f3904df15a1976b31c7e1b1309fd36727097ed98aebc6e  releases/ValkyrieVK-MaliG57-Switch-Peanuts.zip
+41b753e8f4ff9d7fbefde69c0cb2191e909f8867e40e96325ceb6cec0f7320ff  releases/ValkyrieVK-MaliG57-Winlator.zip
+0ead8a919b4ffd918b998feecd3c284debba2db7caf288b83a79f2b548b40a7e  releases/ValkyrieVK-MaliG57-Vita3K.zip
+42297d25ce387a57f1802ced094a74e4ea5fdeb36885c3a611b4dfadcb87ae1f  releases/ValkyrieVK-MaliG57-MaliSX2.zip
+8bf38e5c0a2d648ea676b5cae21b2bcb9bd290111b1af9415cedd1f9fc4fa70c  releases/ValkyrieVK-MaliG57-MaliSX2-ALT-faux123-universal-v2.0.0.zip
+6d884b382a9e37350e19c28fb14711bd114c41450374f5081bd8bb76ce1cbdbc  releases/ValkyrieVK-MaliG57-Switch-Peanuts-ALT-faux123-universal-v2.0.0.zip
+a35dde345330de5d5588ae87274f874f8ee739d13aaaab44f420ce4357e4df4a  releases/ValkyrieVK-MaliG57-Vita3K-ALT-faux123-universal-v2.0.0.zip
+aa362143d5fc2143a343b9283b2697265afaec72d7a00b920e8f38c20e74e1c7  releases/ValkyrieVK-MaliG57-Winlator-ALT-faux123-universal-v2.0.0.zip

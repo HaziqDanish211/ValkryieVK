@@ -1,6 +1,6 @@
 {
   "id": "faux123-universal-v2.0.0",
-  "role": "default",
+  "role": "alternative",
   "displayName": "PanVK faux123 universal v2.0.0 (faux123)",
   "upstream": "https://github.com/faux123/panvk-faux123-driver-rg556/releases/tag/v2.0.0",
   "sourceCommit": "59ba7584074e0917cfeed9b35e7bfbab7bffb7e0",
@@ -17,5 +17,6 @@
     "LICENSE-Mesa.rst": "mesa/mesa-26.3.1/docs/license.rst"
   },
   "upstreamEvidence": "Maintainer builds one universal library for G57 (Anbernic RG556), G77, G610, G615, G710; v1.1.9 notes a fixed startup hang in Peanuts Native. Pre-4.1 Valhall Native log on SM-A076B (20261212-160051): placed maps yes, timelines pass, prewarm 630/630, frame 386, no crash. Not verified by ValkyrieVK.",
-  "reason": "Only PanVK build seen on SM-A076B that passes placed memory AND the timeline check where Zenithblue hangs. NEEDED only system libraries. Exports HMI and vk_icd*. MIT."
+  "reason": "Only PanVK build seen on SM-A076B that passes placed memory AND the timeline check where Zenithblue hangs. NEEDED only system libraries. Exports HMI and vk_icd*. MIT.",
+  "status": "Not pursued since 2026-12-15 (user decision): grey-colour graphics glitch in Peanuts Native, MaliPeanutGPT and Valhall Native that the user cannot describe further. Kept for reference only."
 }
