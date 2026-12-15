@@ -183,3 +183,26 @@ emulators that do not (Eden, Vita3K-Plus).
 No driver currently gives a working FC 27 in Peanuts Native on this phone.
 Zenithblue is the only one that passes every readiness check, so its hang is
 the blocker to triage (4.6).
+
+---
+
+## Emulator-side Mali fixes (references, 2026-12-15)
+
+Requested by the user after 4.2-M1. These projects fix the *emulator*, not
+the driver: they let Peanuts-based hosts run on Mali drivers that lack
+`VK_EXT_map_memory_placed`. ValkyrieVK does not copy their code; it adds
+them as test targets and records where they come from.
+
+| Project | Pin | Release used | Mali fix relevant to SM-A076B |
+|---|---|---|---|
+| Valhall Native (`NeeKinG-bot/valhall-native`) | `db974fa5dfae2a427a5d65c61653f3614fb73ab4` | v2.1.0, `valhall-native-2.1.0.apk` SHA-256 `236bbd0852e2c2348bebab6a7f340d060c276245850941579b9dad41141e00b6`; package `dev.nxnative.android.mali` (installs beside the other apps) | AHardwareBuffer dmabuf guest-memory aliasing as a `VK_EXT_map_memory_placed` fallback; based on Peanuts Native 0.2.0. Its bundled `malisx2-0.7.0-valhall-fix-v4` is stated for G310–G720, not G57. Repo description says GPL-3.0, `LICENSE` file says MIT. |
+| MaliPeanutGPT (`Elphari97/MaliPeanutGPT`, was `peanuts-native-mali`) | `6a7563f172cd1a39a29ee43e1e7ce06e4d815be2` | community-preview-2, `MaliPeanutGPT-CommunityPreview-2.apk` SHA-256 `b844456eebedfebab957972031e7b401678d2605feefe259bbe794b95aa26685`; package `dev.nxnative.peanutmali.m9b4.test` (upgrades the installed preview.1) | Stock-driver path: copy-mode shadow sync (`DM_VK_MALI_STAGING`), host-pointer import, uncached staging (`HOST_CACHED=0`). FC 27 listed Playable on Mali-G925 `r49p1` only; maintainer states G57 is untested. Asks for a clean shader rebuild when upgrading. |
+
+Both APKs were downloaded from the GitHub release pages and checked against
+the release digests; they are kept in `.work/apks/` (git-ignored).
+
+The original, unwrapped malisx2 release pack
+(`mesa/releases/bmdhacks/malisx2/v0.7.1/malisx2-0.7.1-11f03ca291.zip`,
+SHA-256 `0bbaebb4…162f`) was pushed to `/sdcard/Download/` and verified on the
+device, so it can be imported as published. Its `libvulkan_malisx2.so` is
+byte-identical to the one in the `-ALT-malisx2-v0.7.1` ValkyrieVK zips.
