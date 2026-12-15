@@ -514,3 +514,29 @@ Peanuts-based hosts it is usable only in **Valhall Native**, whose AHB alias
 supplies guest-address memory. In Peanuts Native it initializes but draws
 nothing. Hosts that do not need placed memory (Eden, Vita3K-Plus, ARMSX2 —
 listed by malisx2 upstream) are untested here and belong to Phase 5.
+
+### 4.3-V2 — Valhall Native 2.1.0 + ValkyrieVK valhall-fix-v4 package, FC 27
+
+Evidence: `logs/phase4/4.3-V2-valhall-valhallfix-20261215T083052Z/`, log `dev.nxnative.android.mali/logs/0100C49025D3E000-20261215-161437.log` (2585 lines), app report `reports/latest.txt`.
+
+| Item | Value |
+|---|---|
+| Package | `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-malisx2-0.7.0-valhall-fix-v4` |
+| Driver (as logged) | `Mali-G57 (v1.r44p1-malisx2.0.7.0.s29156aed4552)`, ID 9 |
+| Memory | AHB guest memory alias on; timelines check passed; draws not turned off |
+| Shaders | empty cache for this driver: prewarm 731/731 took **676 s** (~11 min) on first start |
+| Session | last frame 4693 at 910.7 s; "stopped by the user"; **no crash**; 20 `[RED]`, 16 of them the dual-source blend lines seen with the system driver |
+| App report | played 15 min; 20.9 fps average, 1% low 10 fps; 279 stutters; 3.5 W |
+| Frame rate | late 5-s windows 9.6–43.4 fps |
+| User observation | launches and plays |
+
+Result: **pass** — a ValkyrieVK malisx2 package launches and plays FC 27 in
+Valhall Native. The 11-minute first-start shader build is a known cost; a
+second start should read the cache (to check in 4.4).
+
+User report (not logged by ValkyrieVK): MaliPeanutGPT also runs; the user
+attributes the failures to upstream Peanuts Native, not the drivers. This
+agrees with the logs for malisx2 (no AHB alias in Peanuts Native) but not
+for Zenithblue/Noysz, which fail the same way in Valhall Native.
+
+`README.md` now carries a per-app compatibility warning (2026-12-15).

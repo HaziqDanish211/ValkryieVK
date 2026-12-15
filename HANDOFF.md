@@ -97,10 +97,13 @@ Driver dahulu: pakej driver ValkyrieVK mesti boleh lancar & main; glitch visual 
 
 - 4.3-V2d: Valhall Native + pakej ValkyrieVK `…-ALT-malisx2-0.7.0-valhall-fix-v4` → readiness LULUS semua (AHB alias). Pembungkusan kita diterima Valhall. Kesimpulan skop: pakej malisx2 hanya sesuai untuk Valhall Native di antara host berasaskan Peanuts; Peanuts Native tiada draw. Bukti `/workspaces/ValkryieVK/logs/phase4/4.3-V2d-readiness-valhallfix-valkyrie-20261215T081418Z/`.
 
+- 4.3-V2 **LULUS**: Valhall Native + `…-ALT-malisx2-0.7.0-valhall-fix-v4` → lancar & main FC 27, 15 min, frame 4693, tiada crash, 20.9 fps purata. Prewarm pertama 676 s (~11 min). Bukti `logs/phase4/4.3-V2-valhall-valhallfix-20261215T083052Z/`.
+- README.md: amaran keserasian per-app ditambah (permintaan pengguna) + status projek dikemas kini (lalai faux123, ujian satu telefon).
+
 ## Langkah Seterusnya
 1. 4.3-F1 SIAP (lulus).
 2. 4.3-F2: Valhall Native + zip yang sama.
-3. 4.3-V2b: Valhall + zip asal malisx2 0.7.1; 4.3-V2c: Valhall + `…-ALT-malisx2-v0.7.0` (FC 27, lancar + main).
+3. 4.3-V2 SIAP (valhall-fix-v4 lulus). Pilihan: V2b/V2c (malisx2 0.7.1 asal, ValkyrieVK 0.7.0) di Valhall.
 4. Driver lalai SUDAH ditukar ke faux123 (2026-12-15; pengguna serahkan keputusan). F2 akan mengesahkan dalam host kedua.
 5. Glitch visual (dual-source, MaliPeanutGPT CP2) ditangguh.
 

@@ -20,14 +20,47 @@
 ---
 
 > **Project status:** ValkyrieVK is an early-stage **testing and packaging**
-> project for Mali-G57 Vulkan drivers. Since 2026-12-15 its packages carry an
-> **unmodified third-party driver**: Mesa PanVK-kbase 26.3.1 build 122i by
-> [zenithblue-oss](https://github.com/zenithblue-oss/panvk-kbase-android), with
-> FourFectVK test9 by [Noysz](https://github.com/Noysz/panvk-g99-jm) as an
-> alternative. ValkyrieVK selects and verifies these drivers, credits their
-> authors, packages them for emulators and tests them. It does not write the
-> driver code: Mesa's Panfrost AI policy reserves that code for human authors.
-> **Nothing has been tested on a device by ValkyrieVK yet** (Phase 4).
+> project for Mali-G57 Vulkan drivers. Its packages carry **unmodified
+> third-party drivers**. Since 2026-12-15 the default is
+> [PanVK faux123 universal v2.0.0](https://github.com/faux123/panvk-faux123-driver-rg556);
+> alternatives are [malisx2](https://github.com/bmdhacks/malisx2) 0.7.0 / 0.7.1,
+> MaliSX2 0.7.0 Valhall Fix v4 (from
+> [Valhall Native](https://github.com/NeeKinG-bot/valhall-native)),
+> [Zenithblue](https://github.com/zenithblue-oss/panvk-kbase-android) PanVK-kbase
+> 26.3.1 and [Noysz](https://github.com/Noysz/panvk-g99-jm) FourFectVK test9.
+> ValkyrieVK selects and verifies these drivers, credits their authors,
+> packages them for emulators and tests them. It does not write the driver
+> code: Mesa's Panfrost AI policy reserves that code for human authors.
+> Device testing (Phase 4) has started on **one phone only**; no package is
+> validated. See [the Phase 4 record](docs/phase-4-testing.md).
+
+> [!WARNING]
+> **Which package works in which app depends on the app, not only the driver.**
+> Results on one phone (Samsung Galaxy A07 5G, SM-A076B, MT6835 / Mali-G57 MC2,
+> Android 17), EA SPORTS FC 27, 2026-12-15:
+>
+> | ValkyrieVK package | Peanuts Native 0.1.11 | Valhall Native 2.1.0 |
+> |---|---|---|
+> | **Default** (`ValkyrieVK-MaliG57-*.zip`, faux123) | ✅ launches and plays; graphics glitch | not tested yet |
+> | `*-ALT-malisx2-*` (malisx2 0.7.0, 0.7.1, Valhall Fix v4) | ❌ starts, **draws nothing** | ✅ launches and plays (Valhall Fix v4; first start compiles shaders for ~11 min) |
+> | `*-ALT-zenithblue-v26.3.1` | ❌ hangs at loading | ❌ hangs at loading |
+> | `*-ALT-noysz-fourfectvk-test9` | ❌ crashes in the driver | ❌ crashes in the driver |
+>
+> - **malisx2 packages need an app that supplies guest-address memory
+>   itself.** malisx2 has no `VK_EXT_map_memory_placed`; Valhall Native
+>   provides it through an AHardwareBuffer dmabuf alias, Peanuts Native does
+>   not, so Peanuts Native turns drawing off. In Peanuts Native use the
+>   default package.
+> - The Peanuts Native readiness check marks *Memory map 2* / *Placed memory
+>   maps* as missing with malisx2: that is the reason above, not a missing
+>   driver.
+> - Peanuts-based forks with their own Mali fixes (Valhall Native,
+>   MaliPeanutGPT) can run where upstream Peanuts Native cannot; the user
+>   reports MaliPeanutGPT also runs, which is not yet logged by ValkyrieVK.
+> - One phone, one game. Other devices, kernels and games may behave
+>   differently. A visual glitch on player models is known and not yet fixed.
+> - Packages are imported per app and never replace the system driver;
+>   see [rollback](docs/phase-4-testing.md#rollback-in-order-stop-at-the-first-that-works).
 
 ## The vision
 
