@@ -18,9 +18,11 @@ for human authors.
 - Default driver: **MaliSX2 0.7.0 Valhall Fix v4** (as shipped with Valhall
   Native v2.1.0). It plays FC 27 in **Valhall Native 2.1.0**, the primary
   target app.
-- Alternative packages (`*-ALT-<id>.zip`): malisx2 0.7.0 and 0.7.1, PanVK
-  faux123 universal v2.0.0, Zenithblue PanVK-kbase 26.3.1, Noysz FourFectVK
-  test9.
+- Only the default driver is released. The alternative packages (malisx2
+  0.7.0 and 0.7.1, PanVK faux123, Zenithblue, Noysz) and the loader-test
+  builds of ValkyrieVK's own Mesa were removed on 2026-12-15: none of them
+  plays without a problem on the test phone. The table below keeps their
+  results.
 - Four profiles per driver: `Switch-Peanuts`, `Winlator`, `Vita3K`,
   `MaliSX2`. They hold the same driver and differ only in name and
   metadata.

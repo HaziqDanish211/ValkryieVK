@@ -22,11 +22,13 @@ Mali-G57 MC2, Android 17). On other phones it may not work. See
 | App | Package | Status on the test phone |
 |---|---|---|
 | **Valhall Native 2.1.0** (recommended) | `ValkyrieVK-MaliG57-Switch-Peanuts.zip` (MaliSX2 0.7.0 Valhall Fix v4) | plays EA SPORTS FC 27 at 12–18 fps |
-| Peanuts Native 0.1.11 | **do not use the default**: it draws nothing there. `ValkyrieVK-MaliG57-Switch-Peanuts-ALT-faux123-universal-v2.0.0.zip` runs, with a grey-colour graphics glitch | see the [compatibility warning](../README.md) |
+| Peanuts Native 0.1.11 | **not supported**: the default draws nothing there | see the [compatibility warning](../README.md) |
 | MaliPeanutGPT, Eden, Vita3K, Winlator, ARMSX2 | the `-Vita3K`, `-Winlator` and `-MaliSX2` zips exist | **not tested** |
 
-The `*-ALT-zenithblue-*` and `*-ALT-noysz-*` packages hang or crash on the
-test phone. They are kept for research only.
+Only the default driver is released. Packages with other drivers (faux123,
+malisx2 0.7.0/0.7.1, Zenithblue, Noysz) were removed on 2026-12-15 because
+they hang, crash, draw nothing or show a graphics glitch on the test phone.
+They can still be rebuilt with `scripts/package_drivers.sh --driver-source <id>`.
 
 ## 3. Verify the download
 

@@ -42,6 +42,10 @@ update 1.8d.f570. Not tested: MaliPeanutGPT CP2, Eden, Vita3K-Plus, Winlator, AR
 
 ## Packages
 
+Since 2026-12-15 only the **default** zips are released. The other sections
+are kept as records; their zips were removed and can be rebuilt byte-identically
+with `scripts/package_drivers.sh --driver-source <id>` (hashes below).
+
 ### MaliSX2 0.7.0 (Valhall Fix v4), as shipped with Valhall Native v2.1.0 — **default**
 
 - Source record: `profiles/drivers/malisx2-0.7.0-valhall-fix-v4.json`; upstream https://github.com/NeeKinG-bot/valhall-native/releases/tag/v2.1.0
@@ -136,7 +140,7 @@ update 1.8d.f570. Not tested: MaliPeanutGPT CP2, Eden, Vita3K-Plus, Winlator, AR
 - JimVulkan v1.3.0: no Mali v9 support in its Mesa 26 line.
 - Local Mesa 26.3.1 builds (`*-LOCAL-*`): loader tests only; upstream Mesa 26.3.1 has no Mali v9 kbase backend.
 
-## ValkyrieVK's own Mesa 26.3.1 build (loader test only)
+## ValkyrieVK's own Mesa 26.3.1 build (loader test only; removed from the release 2026-12-15)
 
 - Source: Mesa tag `mesa-26.3.1` (`fec8830e9c94b1d67f3d8469467d5529fb2978cd`) plus
   `patches/valkyrie/series` (0001: export the Android ICD entry points; outside

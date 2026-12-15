@@ -43,11 +43,11 @@
 >
 > | ValkyrieVK package | Valhall Native 2.1.0 (**primary**) | Peanuts Native 0.1.11 |
 > |---|---|---|
-> | **Default** (`ValkyrieVK-MaliG57-*.zip`, MaliSX2 Valhall Fix v4) | ✅ launches and plays (tested as the identical `*-ALT-malisx2-0.7.0-valhall-fix-v4`; first start compiles shaders for ~11 min) | ❌ starts, **draws nothing** |
-> | `*-ALT-malisx2-v0.7.0` / `-v0.7.1` | readiness passes (0.7.0); play not logged | ❌ starts, draws nothing |
-> | `*-ALT-faux123-universal-v2.0.0` (not pursued) | launches (pre-Phase-4 log); grey-colour graphics glitch | ✅ launches and plays; grey-colour graphics glitch |
-> | `*-ALT-zenithblue-v26.3.1` | ❌ hangs at loading | ❌ hangs at loading |
-> | `*-ALT-noysz-fourfectvk-test9` | ❌ crashes in the driver | ❌ crashes in the driver |
+> | **Default** (`ValkyrieVK-MaliG57-*.zip`, MaliSX2 Valhall Fix v4) | ✅ launches and plays (first start compiles shaders for ~9–11 min) | ❌ starts, **draws nothing** |
+> | malisx2 0.7.0 / 0.7.1 (removed) | readiness passes (0.7.0); play not logged | ❌ starts, draws nothing |
+> | faux123 (removed) | launches (pre-Phase-4 log); grey-colour graphics glitch | ✅ launches and plays; grey-colour graphics glitch |
+> | Zenithblue (removed) | ❌ hangs at loading | ❌ hangs at loading |
+> | Noysz (removed) | ❌ crashes in the driver | ❌ crashes in the driver |
 >
 > - **malisx2 packages need an app that supplies guest-address memory
 >   itself.** malisx2 has no `VK_EXT_map_memory_placed`; Valhall Native

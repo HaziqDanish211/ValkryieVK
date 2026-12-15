@@ -62,3 +62,13 @@ no Mali v9 kbase backend, so 26.3.2 cannot be packaged for Mali-G57 on
 Android; the fixes matter only if a PanVK-based third-party driver rebases
 on it. The pinned baseline stays 26.3.1. The default driver (MaliSX2) is not
 Mesa-based. Nothing was sent to the Mesa project.
+
+## Release trimmed (2026-12-15, user request)
+Only packages that run are kept. Removed from `releases/` and from the
+GitHub release v0.1.0: all `*-ALT-*` zips (faux123: glitch; malisx2 0.7.0 /
+0.7.1: draw nothing in Peanuts Native, not played in Valhall Native;
+Zenithblue: hangs; Noysz: crashes; Valhall Fix v4 ALT: duplicate of the
+default) and the four `*-LOCAL-NO-KBASE-TEST.zip` (cannot find the GPU).
+Kept: the four default zips (MaliSX2 0.7.0 Valhall Fix v4). Driver records
+in `profiles/drivers/` stay, so every removed zip can be rebuilt
+byte-identically with `scripts/package_drivers.sh --driver-source <id>`.
